@@ -14,13 +14,14 @@ import test_dialpad as dialpad
 import verify_secretcodes as verify
 
 ROOT = Path(__file__).resolve().parent
-ACTIONS = ("android.telephony.action.SECRET_CODE", "android.provider.Telephony.SECRET_CODE")
+ACTIONS = ("android.telephony.action.SECRET_CODE", "android.provider.Telephony.SECRET_CODE",
+           "com.samsung.android.action.SECRET_CODE")
 COMPONENT = re.compile(r"[A-Za-z][A-Za-z0-9_.]*/[A-Za-z0-9_.$]+\Z")
 HEADER = re.compile(r"\d+ receivers? found:?\Z", re.I)
 FIELDS = ("code", "classification", "reported_package", "export_evidence", "risk",
           "function_hypothesis", "research_evidence", "sources", "manufacturer",
           "model", "android_version", "build", "receiver_status", "modern_receivers",
-          "legacy_receivers", "observed_utc")
+          "legacy_receivers", "samsung_receivers", "observed_utc")
 
 
 def parse_receivers(output):
@@ -75,7 +76,7 @@ def create_rows(result, metadata, research, include_overlaps):
                              function_hypothesis=item.get("hypothesis", package_category(package)),
                              research_evidence=item.get("evidence", "package_association_only"),
                              sources="; ".join(item.get("sources", [])), **metadata,
-                             receiver_status="not_checked", modern_receivers="", legacy_receivers="",
+                             receiver_status="not_checked", modern_receivers="", legacy_receivers="", samsung_receivers="",
                              observed_utc=""))
     return rows
 
@@ -96,16 +97,20 @@ def inspect(device, user, rows, report):
     for i, (code, group) in enumerate(grouped.items(), 1):
         host = compare.numeric_key(code)
         results = []
-        for action in ACTIONS:
+        actions = ACTIONS if group[0]["manufacturer"].casefold() == "samsung" else ACTIONS[:2]
+        for action in actions:
             try:
                 results.append(query(device, user, host, action))
             except (RuntimeError, ValueError):
                 results.append(None)
+        all_failed = all(value is None for value in results)
+        if len(results) == 2:
+            results.append(set())  # Samsung-specific action not queried on other manufacturers.
         for row in group:
             pkg = row["reported_package"]
             matches = [None if values is None else sorted(v for v in values if v.split("/", 1)[0] == pkg)
                        for values in results]
-            row["modern_receivers"], row["legacy_receivers"] = (
+            row["modern_receivers"], row["legacy_receivers"], row["samsung_receivers"] = (
                 "; ".join(m or []) for m in matches)
             row["receiver_status"] = ("matching_receiver" if any(matches) else
                                       "query_error" if None in matches else "not_resolved")
@@ -113,7 +118,7 @@ def inspect(device, user, rows, report):
         save(report, rows)
         print("[{}/{}] {} — {}".format(i, len(grouped), code,
               ", ".join(sorted({r["receiver_status"] for r in group}))), flush=True)
-        failures = failures + 1 if all(v is None for v in results) else 0
+        failures = failures + 1 if all_failed else 0
         if failures >= 3:
             raise RuntimeError("Repeated receiver-query errors; stopping. Existing report retained.")
 
