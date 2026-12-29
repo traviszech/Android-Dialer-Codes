@@ -6,7 +6,7 @@
 
 **Original developer:** [Douglas Fresh Habian / Fresh Forensics, LLC](https://github.com/DouglasFreshHabian/SecretCodes).  
 **Companion fork:** [traviszech/SecretCodes](https://github.com/traviszech/SecretCodes), with wireless ADB support and a Windows batch edition.  
-**Pinned version:** [`683a5d7`](https://github.com/traviszech/SecretCodes/commit/683a5d755d9d5578b5aa3af4b81af70201a26061).
+**Pinned version:** [`fbf1d00`](https://github.com/traviszech/SecretCodes/commit/fbf1d005ab9930c0430edc9acf7862edc4c09806).
 
 Thank you, Douglas, for creating SecretCodes and making it available to the Android research community. It provides a useful way for device owners and authorized technicians to discover candidates for the master catalog.
 
@@ -59,7 +59,7 @@ For Windows PowerShell, prefix the script path with a dot and backslash (`.\`). 
 
 For wireless debugging, complete the phone's ADB pairing first; the script can connect to a specified debugging endpoint using `-wireless HOST:PORT` after pairing. Use the pairing and connection instructions in the [SecretCodes README](https://github.com/traviszech/SecretCodes#-wireless-adb). Pairing and connection ports are different. Disconnect ADB and disable debugging when finished.
 
-Both extractors create timestamped `Secret_Codes_*.csv` or `.json` in your current working directory by default. Bash supports `--output-dir DIR`, verifies completed writes and reports the absolute path unless quiet mode is selected. Bash returns exit code 2 for a partial export; package dump failures are reported. Keep raw exports local.
+Both extractors create timestamped `Secret_Codes_*.csv` or `.json` in your current working directory by default. Bash supports `--output-dir DIR`, verifies completed writes and reports the absolute path unless quiet mode is selected. Bash reports the number of system packages scanned and package/code records exported (unless quiet mode is selected), returns exit code 2 for a partial export, and reports package dump failures. An empty system-package list is treated as an error. Keep raw exports local.
 
 ## 3. Compare against the catalog (optional, Python 3)
 

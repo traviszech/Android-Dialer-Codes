@@ -2,6 +2,12 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — ADB scan regression fix
+
+- Maintainer's Galaxy S21 (Android 15) wireless test exposed a scan that stopped after the first package. Reproduced this with a mock ADB subprocess consuming stdin; isolated ADB stdin and added a regression test in the companion fork.
+- Added system-package scan counts and an error when no valid package list is returned; advanced the companion submodule to [fbf1d00](https://github.com/traviszech/SecretCodes/commit/fbf1d005ab9930c0430edc9acf7862edc4c09806).
+- Simulated regression test passes; physical retest is pending. Catalog and Python comparator are unchanged.
+
 ## 2026-12-29 — Termux field-test refinements
 
 - After maintainer testing over wireless ADB and Termux, advanced the companion submodule to [683a5d7](https://github.com/traviszech/SecretCodes/commit/683a5d755d9d5578b5aa3af4b81af70201a26061).
