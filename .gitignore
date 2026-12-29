@@ -4,3 +4,7 @@ Secret_Codes_*.json
 Secret_Codes_*.txt
 secretcodes-candidates.md
 __pycache__/
+
+# Generated verification sessions remain local
+SecretCodes_Verification_*/
+findings*.csv
