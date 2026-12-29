@@ -471,6 +471,20 @@ Carrier service short codes for test calls; implementation depends on the subscr
 
 ## Research sources
 
+### Reference availability review
+
+The first automated check returned HTTP 200 for 58 of 73 URLs. A separate web review of the other 15 found the following evidence. Retrieved pages may be cached. These checks establish source availability only. They do not validate every claim or confirm device behavior.
+
+| Follow-up result | Reference labels | Limitations |
+| --- | --- | --- |
+| Page retrieved (8) | [guide][guide], [ftl2][ftl2], [patent][patent], [lg][lg], [honorOfficial][honorOfficial], [alcatel][alcatel], [askvg][askvg], [sonyManual][sonyManual] | The original automated requests failed or timed out. |
+| Alternate publisher URL retrieved (1) | [ccn][ccn] | The Spanish URL returned the guide PDF. The previous English path returned HTTP 403. |
+| Matching indexed thread (3) | [gsmforum][gsmforum], [mcd][mcd], [blackberry][blackberry] | Direct retrieval failed. Search records confirm the thread titles and URLs. |
+| Matching indexed document (2) | [uwb][uwb], [zte][zte] | The original TLS checks failed. The thesis and manual were indexed, but the cited passages remain unchecked. Do not bypass certificate warnings. |
+| Thread only (1) | [note][note] | Other pages of the Note20 discussion were indexed. The cited offset returned HTTP 429. Treat claims relying solely on this page as unverified. |
+
+### Source directory
+
 The reference links below include primary documentation, model-specific service manuals, secondary reports and publicly posted firmware excerpts. Firmware excerpts and community reports are not manufacturer endorsements. For unverified entries, the link provides comparative evidence or background only.
 
 - [samsung][samsung] — How Do I perform a hardware test on my Samsung Galaxy S5? – Samsung South Africa
@@ -607,7 +621,7 @@ The reference links below include primary documentation, model-specific service 
 [wikigain]: https://www.wikigain.com/wp-content/uploads/2022/11/Samsung-Secret-Codes.pdf#page=3
 [iqoo]: https://community.iqoo.com/in/thread/14692
 [diagnose]: https://www.diagnosemyphone.com/secret-codes/android
-[ccn]: https://www.ccn-cert.cni.es/en/pdf/guias/series-ccn-stic/guias-de-acceso-publico-ccn-stic/11-ccn-stic-453-seguridad-en-android/file.html#page=11
+[ccn]: https://www.ccn-cert.cni.es/es/pdf/guias/series-ccn-stic/guias-de-acceso-publico-ccn-stic/11-ccn-stic-453-seguridad-en-android/file.html#page=11
 [pixelSim]: https://support.google.com/pixelphone/answer/7107188?hl=en
 [poco]: https://www.mi.com/global/support/faq/details/KA-11604/
 [miWifi]: https://www.mi.com/pk/support/faq/details/KA-92746/
