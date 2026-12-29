@@ -2,6 +2,11 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## Unreleased
+
+- Added offline checks for duplicate catalog entries, literal index consistency and published entry and reference counts.
+- Added a GitHub Actions workflow for the Python 3.11 test suite on Windows and Linux. Documented the local command in the contributor guide.
+
 ## 2026-12-29 — Resumable discovery verification
 
 - Added a separate verifier with timestamped session directories, known-code filtering, distinct syntax overlaps and local review/working CSVs.

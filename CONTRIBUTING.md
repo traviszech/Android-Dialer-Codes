@@ -74,6 +74,18 @@ A device-specific observation can supplement any evidence level. It does not mak
 - [ ] If counts or evidence totals change, the summary tables and badges in the README and master list are updated.
 - [ ] Meaningful changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
+## Run the offline checks
+
+From the repository root, run the same command as the Windows and Linux CI jobs with Python 3.11.
+
+```sh
+python -B -m unittest discover -s tools/tests -v
+```
+
+The tests use fixtures and simulated devices. They require no phone, ADB connection, private export or submodule checkout. Some simulations print device prompts and example results.
+
+For catalog edits, keep the literal sequences in `KNOWN_CODES.txt` synchronized with the catalog. Check the entry and reference totals in the catalog and README badges. The tests check counts and duplicates. Review source quality and device-specific claims separately.
+
 ## License and attribution
 
 Contributions to the original catalog text are intended to be shared under the project's existing [CC BY 4.0 license](LICENSE). Credit contributors and sources appropriately; linked third-party material remains subject to its own terms.
