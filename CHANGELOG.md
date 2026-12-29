@@ -2,6 +2,12 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — Resumable discovery verification
+
+- Added a separate verifier with timestamped session directories, known-code filtering, distinct syntax overlaps and local review/working CSVs.
+- Reuses reviewed exact-code ADB entry with an explicit known-reference retest option, OEM and device metadata checks, 250 ms taps, interactive observations, and saved/resumable progress. Unreviewed candidates are never dialed.
+- Seven offline regression tests passed, including simulated ADB and interrupted-session continuation. Hardware validation pending.
+
 ## 2026-12-29 — Controlled two-code Samsung workflow
 
 - Added fixed `--workflow` mode: the previously tested `*#06#` followed by the reported read-only Samsung software-version code `*#9999#`. Both use the OEM-role checks and allowlist; no arbitrary CSV code execution.
