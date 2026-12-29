@@ -19,6 +19,15 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(ENTRIES), len(set(ENTRIES)))
         self.assertIn("duplicate_entries-0-", README)
 
+    def test_reference_links(self):
+        definitions = re.findall(r"^\[([^\]]+)\]: (https?://\S+)", CATALOG, re.MULTILINE)
+        labels = [label.casefold() for label, _ in definitions]
+        urls = [url for _, url in definitions]
+        self.assertEqual(len(labels), len(set(labels)))
+        self.assertEqual(len(urls), len(set(urls)))
+        cited = re.findall(r"\]\[([^\]\n]+)\]", CATALOG)
+        self.assertSetEqual(set(labels), {label.casefold() for label in cited})
+
     def test_published_counts(self):
         sources = re.findall(r"^\[([^\]]+)\]: https?://", CATALOG, re.MULTILINE)
         self.assertTrue(sources)

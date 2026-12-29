@@ -5,7 +5,7 @@
 **Android repair · Device diagnostics · Network engineering · Technical research**
 
 [![Catalog entries](https://img.shields.io/badge/catalog-212_entries-2563eb)](ANDROID_SECRET_CODES_MASTER_LIST.md)
-[![Research sources](https://img.shields.io/badge/research-74_sources-0d9488)](ANDROID_SECRET_CODES_MASTER_LIST.md#research-sources)
+[![Research sources](https://img.shields.io/badge/research-73_sources-0d9488)](ANDROID_SECRET_CODES_MASTER_LIST.md#research-sources)
 [![Duplicates](https://img.shields.io/badge/duplicate_entries-0-16a34a)](ANDROID_SECRET_CODES_MASTER_LIST.md)
 [![License](https://img.shields.io/badge/license-CC_BY_4.0-eab308)](LICENSE)
 

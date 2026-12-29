@@ -4,6 +4,8 @@ This changelog records notable changes to the Android Dialer Codes reference. Da
 
 ## Unreleased
 
+- Merged two citations pointing to the same PDF page. The catalog has 73 distinct reference URLs and 212 entries. Added checks for duplicate URLs and unresolved reference labels.
+
 - Added offline checks for duplicate catalog entries, literal index consistency and published entry and reference counts.
 - Added a GitHub Actions workflow for the Python 3.11 test suite on Windows and Linux. Documented the local command in the contributor guide.
 

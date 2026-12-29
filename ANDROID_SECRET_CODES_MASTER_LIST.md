@@ -3,7 +3,7 @@
 A categorized, deduplicated reference of Android dialer sequences, MMI (Man-Machine Interface), USSD, manufacturer-specific diagnostics, hidden menus, and testing tools. Entries originate from the original list, contributed source files and subsequent web research; device-level behavior has not been independently verified except where a firsthand observation is attributed.
 
 > [!IMPORTANT]
-> **212 catalog entries • 74 research references • 0 duplicate entries.** This is a reference catalog, not a guaranteed list of executable commands. Review the risk and evidence columns before using any entry.
+> **212 catalog entries • 73 research references • 0 duplicate entries.** This is a reference catalog, not a guaranteed list of executable commands. Review the risk and evidence columns before using any entry.
 
 ## Catalog navigation
 
@@ -177,7 +177,7 @@ Menus that may expose diagnostic information, logging, or configuration changes.
 | `*#*#4636#*#*` | AOSP Testing Settings shortcut; handset/network information and other diagnostic pages vary by Android build. Not an ADB enable command. | Mixed | **Documented** | [settings][settings], [dial][dial] | 1.txt, 4.txt, 5.txt, To Add.txt |
 | `*#1575#` | Legacy Samsung GPS control/test menu used to inspect or adjust positioning diagnostics. | Mixed | **Reported** | [guru][guru], [pdf][pdf] | Prior master list |
 | `*#73#` | Reported engineering/service entry on select US carrier Galaxy builds, including radio-band options; firmware registration does not guarantee user access. | Mixed | **Reported** | [tech][tech], [a56][a56] | 1.txt, 4.txt, To Add.txt |
-| `*#0514#` | Reported legacy alternate entry to system dump/log diagnostics; current availability unknown. | Mixed | **Reported** | [sysalt][sysalt] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#0514#` | Reported legacy alternate entry to system dump/log diagnostics; current availability unknown. | Mixed | **Reported** | [pdf][pdf] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
 | `*#35789#` | Samsung factory diagnostic entry commonly identified as MCD test; reported password-protected. Exact subtests and acronym expansion not established. | Mixed | **Reported** | [a56][a56], [mcd][mcd] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
 | `*#77467#` | IMS information or registration-test entry used in a documented telecom test workflow. Available menus vary by firmware; not guaranteed to enable VoLTE or RCS. | Mixed | **Reported** | [patent][patent] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
 | `*#2683662#` | Advanced Samsung service-mode entry for radio/engineering diagnostics; menus and modification privileges depend on firmware. | Mixed | **Reported** | [tech][tech], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
@@ -487,13 +487,12 @@ The reference links below include primary documentation, model-specific service 
 - [knox][knox] — How to Collect Dumpstate Logs on Samsung Phone – Samsung Gulf
 - [settings][settings] — AndroidManifest.xml - platform/packages/apps/Settings - Git at Google
 - [dial][dial] — java/com/android/dialer/dialpadview/SpecialCharSequenceMgr.java - platform/packages/apps/Dialer - Git at Google
-- [pdf][pdf] — - *#526# → WLAN Engineering Mode
+- [pdf][pdf] — Technastic, *Samsung Secret Codes List* (PDF, page 3)
 - [fcm][fcm] — Secret Short Codes For Android, Explained: What They're For
 - [legacy][legacy] — Working Android Secret Codes - Samsung Members
 - [smart][smart] — ‫Smart view‬ – ‫Samsung MENA Community‬
 - [smartold][smartold] — Smart view developer option - Samsung Members
 - [note][note] — Samsung Galaxy Note20 / Note20 Ultra (Snapdragon) - Обсуждение - 4PDA
-- [sysalt][sysalt] — - *#526# → WLAN Engineering Mode
 - [contrast][contrast] — Samsung SGH-2100:
 - [ftl2][ftl2] — 三星手机测试指令大全，整理常用拨号指令模式解析（适用于工程调试） – ROM中国
 - [cmas][cmas] — CellBroadcast  –  Android OS core topics  –  Android Open Source Project
@@ -569,7 +568,6 @@ The reference links below include primary documentation, model-specific service 
 [smart]: https://community.samsung.com/ae/conversations/galaxy-s/Smart-view/r2_15215655
 [smartold]: https://r2.community.samsung.com/t5/Galaxy-S/Smart-view-developer-option/td-p/14019215
 [note]: https://4pda.to/forum/index.php?showtopic=1004281&st=2440
-[sysalt]: https://technastic.com/wp-content/uploads/2020/08/Samsung-Secret-Codes-List.pdf#page=3
 [contrast]: https://www.mined.gob.ni/biblioteca/wp-content/uploads/2025/10/Manual-de-Reparacion-de-Celulares.pdf#page=102
 [ftl2]: https://www.cnroms.com/samsung-factory-ftl.html
 [cmas]: https://source.android.google.cn/docs/core/ota/modular-system/cellbroadcast?hl=en
