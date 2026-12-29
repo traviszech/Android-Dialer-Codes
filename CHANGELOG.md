@@ -1,0 +1,41 @@
+# Changelog
+
+This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
+
+## 2026-12-28 — Documentation and navigation refresh
+
+### Improved
+
+- Reorganized Samsung/general-platform entries by their existing operational risk classification, with a browsable index and section navigation.
+- Added a README landing section with catalog statistics, quick links, evidence summaries, and instructions for interpreting entries.
+- Added contribution guidelines, issue templates for reports and corrections, this changelog, and a standalone license notice referring to the existing CC BY 4.0 terms.
+
+### Preserved
+
+- All **155** exact catalog rows and their definitions, risk ratings, evidence classifications, source links, and import provenance.
+- All **56** research reference definitions.
+- Existing project attribution, scope, safety warnings and liability language.
+- No entries added, removed, physically tested, or reclassified in this documentation refresh.
+
+## 2026-12-28 — Research and evidence audit
+
+[Commit 054d531](https://github.com/traviszech/Android-Dialer-Codes/commit/054d5314010edeb31258ac6a9875409c6d897be2)
+
+- Reviewed all 155 retained entries against published sources.
+- Added researched definitions, risk classifications, evidence labels, and 56 linked research references.
+- Recorded 26 documented, 61 reported, 11 firmware-only, and 57 unverified entries.
+- Kept uncertain variants as research records, without claiming they work.
+- Updated README to explain the distinction between code mechanisms and discourage interchangeable syntax assumptions.
+
+## 2026-12-28 — Consolidation and deduplication
+
+[Commit d7117e8](https://github.com/traviszech/Android-Dialer-Codes/commit/d7117e8403da65465b193ac75918bc69398236b8)
+
+- Merged 130 unique input strings from six contributed files with 59 unique entries from the earlier catalog.
+- Removed 34 overlapping codes and three repeated occurrences from the previous catalog.
+- Added 96 distinct entries and produced a deduplicated list of 155.
+- Preserved original descriptions, alternate spellings, and source provenance.
+
+## Prior catalog
+
+[Original master list](https://github.com/traviszech/Android-Dialer-Codes/blob/bc9ced779803b9d337bc3f19038cf6201fbddccc/ANDROID_SECRET_CODES_MASTER_LIST.md) — earlier 62-row reference containing 59 unique code strings.

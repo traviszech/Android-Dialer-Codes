@@ -1,10 +1,36 @@
 # 📱 Android Secret Codes (MMI/USSD/Dialer Codes) Master List
 
+<div align="center">
+
+**Android repair · Device diagnostics · Network engineering · Technical research**
+
+[![Catalog entries](https://img.shields.io/badge/catalog-155_entries-2563eb)](ANDROID_SECRET_CODES_MASTER_LIST.md)
+[![Research sources](https://img.shields.io/badge/research-56_sources-0d9488)](ANDROID_SECRET_CODES_MASTER_LIST.md#research-sources)
+[![Duplicates](https://img.shields.io/badge/duplicate_entries-0-16a34a)](ANDROID_SECRET_CODES_MASTER_LIST.md)
+[![License](https://img.shields.io/badge/license-CC_BY_4.0-eab308)](LICENSE)
+
+[**Browse the catalog**](ANDROID_SECRET_CODES_MASTER_LIST.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
+
+</div>
+
+
 A continuously curated, comprehensive archive of hidden **MMI (Man-Machine Interface)** and **USSD codes** for Android devices, including manufacturer-specific diagnostics, hidden service menus, and deep system controls.
 
 The catalog includes local Android secret codes, manufacturer keystrings, network supplementary-service MMI/USSD requests, and a small number of non-dialer inputs or templates. They are not all interchangeable.
 
 ---
+
+## Quick navigation
+
+| Resource | Description |
+| :--- | :--- |
+| [Master code list](ANDROID_SECRET_CODES_MASTER_LIST.md) | Complete searchable reference, with definitions, risk, evidence, and sources |
+| [Samsung code index](ANDROID_SECRET_CODES_MASTER_LIST.md#samsung-code-index) | Browse by type of risk and operation |
+| [Manufacturer-specific entries](ANDROID_SECRET_CODES_MASTER_LIST.md#ii-manufacturer-specific-engineering-and-diagnostic-codes) | Google Pixel, ASUS, Xiaomi, OnePlus, LG, Huawei, Honor, Motorola, and more |
+| [Network supplementary service codes](ANDROID_SECRET_CODES_MASTER_LIST.md#iii-network-supplementary-service-mmi-codes) | Carrier-dependent call management |
+| [Research sources](ANDROID_SECRET_CODES_MASTER_LIST.md#research-sources) | Sources used in the verification audit |
+| [Contribution guide](CONTRIBUTING.md) | How to report findings and submit corrections |
+| [Changelog](CHANGELOG.md) | Catalog and documentation revision history |
 
 ## 🔍 Overview & Scope
 
@@ -19,7 +45,18 @@ The scope has been expanded **beyond Samsung** to include Google, Xiaomi, LG, an
 
 ---
 
+## How to use the catalog
+
+1. Search for the exact sequence rather than only its numeric portion.
+2. Read the definition, applicable device context, risk and evidence columns.
+3. Review the linked source for the exact syntax and supported model or software.
+4. Do not execute unknown, configuration-changing, or destructive entries casually.
+5. Report the result with the device model, firmware/build and carrier if applicable, without including identifying device information.
+
 ## ⚠️ CRITICAL WARNINGS & DISCLAIMER
+
+> [!WARNING]
+> Hidden commands may execute immediately. A menu's presence does not guarantee authorization or safe operation.
 
 ### 🛑 Safety First: Use With Caution
 Some codes will reboot your phone, reset network configurations, or access secure hardware menus. **Do not execute any code you do not fully understand.**
@@ -39,10 +76,13 @@ Some codes will reboot your phone, reset network configurations, or access secur
 
 All **155 entries** have been reviewed against public documentation and each now has a definition, risk rating, evidence status, and linked sources:
 
-- **26 Documented** — official documentation, standard, source code or model-specific service manual.
-- **61 Reported** — secondary technical or community report.
-- **11 Firmware only** — keystring registration confirmed in a published firmware excerpt; operation not confirmed.
-- **57 Unverified** — exact syntax or function not established; included for provenance, not as recommendations.
+| Evidence level | Entries | Meaning |
+| :--- | ---: | :--- |
+| 🟢 **Documented** | 26 | Official documentation, standard, source code or model-specific service manual. |
+| 🔵 **Reported** | 61 | Secondary technical or community report. |
+| 🟡 **Firmware only** | 11 | Keystring registration confirmed in a published firmware excerpt; operation not confirmed. |
+| ⚪ **Unverified** | 57 | Exact syntax or function not established; included for provenance, not as recommendations. |
+| **Total** | **155** | All source strings retained. |
 
 No entries were physically tested during this research. We welcome model-, carrier-, and software-build-specific test results.
 
@@ -58,6 +98,8 @@ The single source of truth containing all categorized and documented codes resid
 
 ## 📢 Contributions Welcome
 
+Please see the [contribution guide](CONTRIBUTING.md) or [open an issue](https://github.com/traviszech/Android-Dialer-Codes/issues/new/choose) to submit a new entry or correction, including your evidence and device/build details.
+
 This project aims to be the most complete archive available. If you have a working code that is not listed, know a manufacturer menu I missed, or find an error, please reach out!
 
 * **Author:** Travis L. Zech
@@ -71,4 +113,6 @@ This project aims to be the most complete archive available. If you have a worki
 This list is provided under the **Creative Commons Attribution 4.0 International (CC BY 4.0) License**.
 
 **Original Source Credit:** Travis L. Zech
+
+See [LICENSE](LICENSE) for the canonical license reference and suggested attribution format.
 
