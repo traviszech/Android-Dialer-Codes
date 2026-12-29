@@ -33,133 +33,147 @@ This list is provided under the **Creative Commons Attribution 4.0 International
 
 ***
 
-## Merge and verification notes
+## Research audit — 2026-12-28
 
-- 155 unique code strings/templates: 59 from the prior repository master list and 130 from the six supplied files, with 34 exact overlaps. The original repository included three repeated entries; every code now has one row.
-- Imported source filenames refer to the user's supplied text files (`1.txt` through `5.txt` and `To Add.txt`); they are provenance labels, not additional repository files.
-- A reported engineering menu is not proof that ADB can be enabled through it. Use authorized device-service workflows only.
-- Sources mention stock dialer, carrier restrictions, Samsung Auto Blocker, and Galaxy S21 family / One UI version differences. Individual compatibility remains unverified.
-- Alternate or conflicting descriptions are retained in the Notes column as reported claims, not confirmed behavior. Codes marked DANGEROUS may wipe data or affect configuration without a confirmation prompt.
+All **155** previously catalogued input strings/templates have been reviewed against public technical documentation, standards, source code, service manuals, firmware excerpts and repair/community reports. None were physically executed during this audit. Exact spelling matters: a matching numeric portion does not establish that the original string works.
+
+| Evidence status | Entries | Meaning |
+| :--- | ---: | :--- |
+| Documented | 26 | A relevant standard, official software or vendor/carrier documentation, or a model-specific service manual supports the definition (sometimes a template rather than an executable string). |
+| Reported | 61 | Public technical or community reports describe this exact form; not equivalent to independent device testing or OEM certification. |
+| Firmware only | 11 | Exact keystring appears in a community-published firmware excerpt; the registration or target package is evidence of existence, not proof of the claimed operation or accessibility. |
+| Unverified | 57 | Exact spelling or claimed functionality could not be substantiated; references, where supplied, are comparisons or context, **not** evidence that the entry works. |
+| **Total** | **155** | No source-code strings removed or silently corrected. |
+
+Risk: **View** = information display; **Test** = diagnostic action; **Mixed** = may expose writable settings or sensitive information; **Change** = modifies settings, logging or network service; **Destructive** = possible data loss/reset; **Unknown** = actual effect not established. No category guarantees safety.
+
+### Data provenance
+
+- All 155 distinct source strings/templates from the prior master are retained once. Reported syntax errors are explicitly identified; documented alternatives appear in the definitions for comparison, not as additional rows.
+- The Import column retains the contributed filenames where available (source labels, not files in this repository). The [pre-audit master list](https://github.com/traviszech/Android-Dialer-Codes/blob/d7117e8403da65465b193ac75918bc69398236b8/ANDROID_SECRET_CODES_MASTER_LIST.md) preserves the original wording and detailed contributor claims.
+- AOSP secret-code dispatch uses a specific syntax; manufacturer keystrings, Calculator passwords, carrier MMI/USSD, and templates are different mechanisms. See [Android dialer source][dial] and [3GPP MMI standard][std].
+- Model, carrier, region, dialer, and build can block or change behavior. Engineering menu access does not establish ADB access or service authorization.
 - Additional contributor contact in the supplied list: traviszech@gmail.com; https://github.com/traviszech.
 
 ***
 
 ## I. Samsung / General Android Codes
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `*#0*#` | **General Test Mode** (LCD, Sensor, Touch, Speaker, etc.) | Hardware/System Diagnostics | Primary comprehensive test menu. Imported description: General hardware diagnostics: display, vibration, receiver, speakers, camera, touch, sensors and RGB tests. Imported sources: 1.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#0011#` | Serving Cell Info / Service Mode Tests | Network/Service Menu | Detailed signal and network status. Imported description: Service Mode (Main Menu) Shows detailed Serving Cell Information (Signal strength, RSRP, RSRQ, band information, CA status, etc.) for network analysis. Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#0228#` | **Battery Status** (Voltage, Temp, Calibration Info) | Power/Diagnostics | Provides health and technical battery data. Imported description: Battery Status & Info Displays battery statistics, including real-time voltage, temperature, internal battery state, and may access a quick-start calibration menu (use with caution). Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#06#` | Show **IMEI Number(s)** (International Mobile Equipment Identity) | Universal Info | Universal code to retrieve your unique device ID. Imported description: Show IMEI, MEID, and Serial Number Displays the device's International Mobile Equipment Identity (IMEI) number(s), MEID, and serial number. Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#0808#` | USB Configuration Settings (MTP, ADB, Modem) | Configuration | Changes how the device connects to a PC. Imported description: USB Configuration Menu Accesses a hidden menu to change USB connectivity settings (MTP, PTP, RNDIS, Mass Storage) and debug logging. Imported sources: 5.txt. |
-| `*#1234#` | Show PDA / Firmware Version (AP, CP, CSC) | Firmware/Info | Displays the main software, phone, and region code versions. Imported description: View Software Version Displays the device's firmware details, including PDA (AP/Application Processor), CSC (Country Specific Code), and CP (Modem/Baseband) versions. Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#12580*369#` | Detailed Software/Hardware Version + RF CAL date | Firmware/Info | Shows internal hardware revision and calibration details. Imported description: Detailed hardware/software versions and RF calibration date. Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#197328640#` | Service Mode Tests (Main) | Service Menu | Access to the main service test index. Imported description: Service Mode (Main Root) The main entry point to the deepest Service and Engineering menus for diagnostics and settings modification. Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#2663#` | Device Firmware (TSP/Touch, Bootloader, etc.) | Firmware/Update | Displays and manages hardware component firmware. Imported description: Device Firmware (TSP/TSK) Displays or allows updating of the TouchScreen Panel (TSP) firmware and other embedded hardware firmware. Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#34971539#` | Camera Firmware Version and Settings | Firmware/Update | Detailed information about the camera modules. Imported description: Camera Firmware Menu Accesses the menu to check or update the Camera Firmware version and related settings. Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#44336#` | Builds Date, Changelist, Time Info | Firmware/Info | Shows compilation details of the current build. Imported description: Software Version Info Displays detailed software build information, including the Build Date, Changelist Number, and Build Time. Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#7353#` | Quick Test Menu (Alternate #0#) | Hardware/System Diagnostics | Faster access to common component tests. Imported description: Quick Test Menu Accesses a quick list of 12 common tests for device functionality, sometimes used as an alternative to *#0*#. Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#9090#` | Diagnostic Configuration / Service Menu | Debugging/Configuration | Advanced configuration for engineers. Imported description: Diagnostic Configuration Accesses the Diagnostic Configuration menu, mainly for logging and debugging system services. Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#9900#` | **SysDump** (Access Debug Logs, Cache Clean) | Debugging | Allows deletion of system logs and dumps. Imported description: System Dump Mode (SysDump) Opens the System Dump menu for collecting system logs, dumping state files, cleaning temporary files, and other debugging tasks. Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*2767*3855#` | **Full Factory Reset** (Immediate Wipe) | **DANGEROUS / Reset** | Performs an immediate, irreversible full wipe and firmware reinstall. Existing report is unverified; do not assume a confirmation prompt will appear. |
-| `*#*#4636#*#*` | Phone Information / Testing Menu (Usage Stats, Battery, Network) | Universal Diagnostics | Standard Android hidden menu. Imported description: Android testing/phone information menu (Lenovo also listed); battery, usage statistics and network information reported. ADB enablement not established. Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#*#7780#*#*` | Factory Soft Reset (with Confirmation) | Reset | Initiates a factory data reset with a prompt for confirmation. Existing report is unverified; do not assume a confirmation prompt will appear. |
-| `#0#` | Testing: display, vibration, speaker, cam (Alt) | Hardware/System Diagnostics | Imported description: General hardware diagnostics: display, vibration, receiver, speakers, camera, touch, sensors and RGB tests. Imported sources: 2.txt, 5.txt, To Add.txt. |
-| `*#0283#` | Audio Loopback Test | Hardware/System Diagnostics | Imported description: Audio Loopback Test Initiates a menu to test the audio path (speaker, microphone) and packet loopback control for diagnosing sound hardware. Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#0289#` | Melody Test Mode | Hardware/System Diagnostics |  |
-| `*#0673#` | Audio Test Mode | Hardware/System Diagnostics |  |
-| `*#07#` | SAR (Radiation) Information; Regulatory Labels (SAR, etc.) | Universal Info | Displays compliance and regulatory information. Also listed in the original ASUS (Zenfone / ROG Phone) section(s). Imported description: SAR (Radiation) Info Displays the Specific Absorption Rate (SAR) value for the device, required for compliance. Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. Also reported for ASUS regulatory labels. |
-| `*#1575#` | Full GPS Test Settings | Location/Diagnostics |  |
-| `*#232331#` | Bluetooth Test Mode | Hardware/System Diagnostics | Imported description: Bluetooth Test Mode Initiates the test menu for the device's Bluetooth radio and connectivity. Imported sources: 5.txt. |
-| `*#232337#` | Display Bluetooth Device Address | Universal Info |  |
-| `*#232338#` | Display WLAN MAC Address | Universal Info | Imported description: WLAN MAC Address Displays the Wi-Fi MAC Address and other related network details. Imported sources: 5.txt. |
-| `*#232339#` | WLAN Test Mode | Hardware/System Diagnostics | Imported description: WLAN Test Mode Initiates the test menu for the device's WLAN (Wi-Fi) radio. Imported sources: 5.txt. |
-| `*#301279#` | HSDPA/HSUPA (3G Data) Control Menu | Network/Configuration |  |
-| `*#3264#` | RAM Version Check | Universal Info | Imported description: RAM Version Check Displays the version information and status of the device's RAM (Random Access Memory). Imported sources: 5.txt. |
-| `*#*#426#*#*` | FCM Diagnostics / Google Play Services Info; FCM Diagnostics / Google Play Services | Debugging | Shows Firebase Cloud Messaging status. Also listed in the original Google Pixel (Stock Android) section(s). Also reported for Google Pixel. |
-| `*#*#0842#*#*` | Vibration and Backlight Test | Hardware/System Diagnostics |  |
-| `*#*#2664#*#*` | Touch Screen Test | Hardware/System Diagnostics |  |
-| `#00rtsp00` | Smart View Debug Menu — reported One UI 5.1 and newer. | Debugging | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `#00sv00` | Smart View Debug Menu — reported One UI 4.x/5.0. | Debugging | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#06#*` | Display IMEI; some devices may also show MEID or serial number. Alternate syntax as supplied; unverified. | Info / Other | Imported sources: 1.txt, 4.txt, To Add.txt. |
-| `*#73#` | Service Modes Master Menu? | Engineering/Service Menu | Imported sources: 1.txt, 4.txt, To Add.txt. |
-| `#78` | Testing mode (short form rarely used; mostly carrier-modified) | Diagnostics | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#*#88#*#*` | Test Mode | Diagnostics | Imported sources: 1.txt, 4.txt, To Add.txt. |
-| `*#135#` | Own Number Check Displays the device's own mobile number. | Info / Other | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `#272*IMEI#` | DANGER: Reported CSC/sales code change associated with data wipe; syntax/template and behavior unverified. | **DANGEROUS / Reset** | Imported sources: 5.txt. |
-| `#272IMEI#` | DANGER: Reported CSC/sales code change associated with data wipe; syntax/template and behavior unverified. | **DANGEROUS / Reset** | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#0514#` | Sysdump (Alternate Access) Alternate method to access the System Dump menu (same as *#9900#) for system logs, trace files, and debugging tools. | Debugging | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#0523#` | Display color calibration test | Diagnostics | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#0588#` | Proximity Sensor Test A diagnostic test to check the functionality and calibration of the proximity sensor. | Diagnostics | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#0589#` | Light Sensor Test Mode A diagnostic test for the Ambient Light Sensor for automatic brightness control. | Diagnostics | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#0763#` | Sensorhub firmware service (rare) | Firmware/Info | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#0782#` | RTC (Real-Time Clock) Test Used to test or check the status of the device's Real-Time Clock settings. | Configuration | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#0808#*` | USB configuration menu; reported options include MTP, PTP, ADB, modem, RNDIS and mass storage, depending on firmware. Configuration changes possible. Alternate syntax as supplied; unverified. | Firmware/Info | Imported sources: 1.txt, 4.txt, To Add.txt. |
-| `*#0827#` | Auto hardware test (select builds only) | Diagnostics | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `##0842##*` | Test vibration & backlight | Diagnostics | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `##0842#*` | Vibration & Backlight Test Initiates a manual test for the device's vibration motor and backlight functionality. | Diagnostics | Imported sources: 5.txt. |
-| `#0842#` | Vibration & Backlight Test Initiates a manual test for the device's vibration motor and backlight functionality. | Diagnostics | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#1106#` | Grip Sensor Test Used on devices with edge detection or grip sensors to test their functionality and feedback. | Diagnostics | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#1111#` | FTA Hardware/Software Version Displays the FTA (Factory Test Application) Hardware and/or Software versions. | Firmware/Info | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `##1575##` | Advanced GPS testing | Diagnostics | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#2222#` | FTA Hardware/Software Version Displays the FTA (Factory Test Application) Hardware and/or Software versions. | Firmware/Info | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#2263#` | RF Band Selection Accesses the Band Selection menu, allowing technicians to lock the device to specific cellular bands (2G/3G/4G/5G). | Configuration | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `##2627##` | Cell Broadcast Test Mode (messaging signal test) | Diagnostics | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#*#2627#*#*` | Cell Broadcast Test Mode | Diagnostics | Imported sources: 1.txt, 4.txt, To Add.txt. |
-| `*#2929#` | Network Unlock Test Submenu Accesses a specific test submenu used by carriers/Samsung tools related to Network Unlock status and features. | Configuration | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#3588#` | Engineering/QA menu on select firmware | Firmware/Info | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `##4636##` | Android testing/phone information menu (Lenovo also listed); battery, usage statistics and network information reported. ADB enablement not established. | Diagnostics | Imported sources: 2.txt, 3.txt. |
-| `*#7284#` | USB I2C Mode Control Accesses the menu to control the USB I2C Mode, which is crucial for internal modem diagnostics. | Diagnostics | Imported sources: 5.txt. |
-| `##7594##` | Direct Power OFF configuration toggle | Configuration | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#7594#` | Power Button Behavior Toggles the device setting to enable direct power off without the shutdown screen. | Configuration | Imported sources: 5.txt. |
-| `*#7676#` | Sample Management SN | Info / Other | Imported sources: 1.txt, 4.txt, To Add.txt. |
-| `##7780##*` | DANGER: Reported factory reset. Source claims a confirmation prompt; do not assume a prompt will appear. | **DANGEROUS / Reset** | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `##7780#*` | DANGER: Reported factory reset. Source claims a confirmation prompt; do not assume a prompt will appear. | **DANGEROUS / Reset** | Imported sources: 5.txt. |
-| `#7780#` | DANGER: Reported factory reset. Source claims a confirmation prompt; do not assume a prompt will appear. | **DANGEROUS / Reset** | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#7785#` | DANGER: conflicting source descriptions: firmware update/reset sequence (wakeup/RTK timer) versus factory reset; may wipe data. Exact behavior unverified. | **DANGEROUS / Reset** | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `##8255##` | GTalk Service Monitor | Info / Other | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `##8255###` | GTalk Service Monitor Launches the Google Talk Service Monitor (often still works for general Google service diagnostics). | Diagnostics | Imported sources: 5.txt. |
-| `*#8888#` | FTA Hardware Version Displays the FTA (Factory Test Application) Hardware Version. | Firmware/Info | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#9999#` | Software Version Check An older or alternative code to display the primary Software Version. | Firmware/Info | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#15987#` | Color LCD Test Used in some Samsung devices, often in conjunction with the color balance settings, for an internal LCD Color Calibration test. | Configuration | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#32489#` | Ciphering Information | Info / Other | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#35789#` | MCD Component Diagnostic Accesses the menu for MCD (Multi-Component Diagnostic) testing. | Diagnostics | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#66336#` | CP Debug Level Accesses settings to view or adjust the CP (Core Processor) debug logging level. | Debugging | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#77467#` | IMS Settings Viewer Displays the configuration settings for IMS (IP Multimedia Subsystem), used for VoLTE, VoWiFi, and RCS messaging. | Configuration | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#77692#` | Proximity Test (Alternative) An alternative or supplementary test for the proximity sensor. | Diagnostics | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `#77694#` | Analog-to-digital converter (ADC) configuration or diagnostic menu. | Debugging | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#77694#*` | Analog-to-digital converter (ADC) configuration or diagnostic menu. Alternate syntax as supplied; unverified. | Debugging | Imported sources: 1.txt, 4.txt, To Add.txt. |
-| `*#278886#` | Auto Answer settings | Configuration | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#663366#` | Debug switch test | Debugging | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#727728#` | Call Receive Mode Test A diagnostic tool for testing different modes of call reception. | Diagnostics | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#872564#` | USB Logging Toggle Enables or disables USB logging (ADB debugging logs) for system diagnostics. | Debugging | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `##1472365##` | GPS Test | Diagnostics | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#2683662#` | Advanced engineering/service mode; network diagnostics. The shorter form is also described as Service Mode Command 1000. | Engineering/Service Menu | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#4562580#` | OIS Auto Test Initiates an automatic test of the Optical Image Stabilization (OIS) system in the camera module. | Diagnostics | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#6628378#` | OMC Feature Menu (CSC Config) Accesses the OMC (One UI Configuration) menu, which controls carrier-dependent features and regional settings (CSC). | Configuration | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `#7412365` | Camera/internal module version check; GPS, light and audio modules are also mentioned. | Firmware/Info | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#7412365#` | Camera/internal module version check; GPS, light and audio modules are also mentioned. | Firmware/Info | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#7412365*` | Camera/internal module version check; GPS, light and audio modules are also mentioned. Alternate syntax as supplied; unverified. | Firmware/Info | Imported sources: 1.txt, 4.txt, To Add.txt. |
-| `*#7412365*#` | Camera/internal module version check; GPS, light and audio modules are also mentioned. Alternate syntax as supplied; unverified. | Firmware/Info | Imported sources: 5.txt. |
-| `*#7465625#` | Phone Lock Status Displays the device's network lock status (e.g., Network Lock, Subset Lock, SP Lock). | Configuration | Imported sources: 5.txt. |
-| `#8827766#` | Galaxy Apps / Galaxy Store diagnostic or debug toggle ON. | Debugging | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#88277*66#` | Galaxy Apps / Galaxy Store diagnostic or debug toggle ON. | Debugging | Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#8928378#` | Ranging Test Initiates a ranging test for certain network or sensor functionalities. | Diagnostics | Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `#12580369#` | Detailed hardware/software versions and RF calibration date. | Firmware/Info | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#19242022#` | CDSP Restriction Check Checks the status or settings related to the Cellular Digital Signal Processor (CDSP) restriction. | Configuration | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#22558463#` | Reset Total Call Time Resets the recorded total usage time for voice calls on the device. | Info / Other | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#26833662#` | Advanced engineering/service mode; network diagnostics. The shorter form is also described as Service Mode Command 1000. | Engineering/Service Menu | Imported sources: 2.txt, 3.txt, 4.txt. |
-| `2767*3855#` | DANGER: Reported immediate full factory reset without confirmation; firmware reinstallation claim unverified. | **DANGEROUS / Reset** | Imported sources: 5.txt. |
-| `27673855#` | DANGER: Reported immediate full factory reset without confirmation; firmware reinstallation claim unverified. | **DANGEROUS / Reset** | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `#88277633#` | Galaxy Apps / Galaxy Store diagnostic or debug toggle OFF. | Debugging | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#88277*633#` | Galaxy Apps / Galaxy Store diagnostic or debug toggle OFF. | Debugging | Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `#0111*0000000#` | SIM Unlock (After Insert) Used in older or specific carrier models to initiate a manual SIM network unlock sequence after inserting a new SIM card. | Configuration | Imported sources: 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#3214789650#` | LBS Test Mode Accesses the LBS (Location-Based Service) Test Mode menu for GPS and location testing. | Diagnostics | Imported sources: 5.txt. |
-| `7465625638*#` | Network Subset/Region Lock info | Configuration | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `+30012012732+` | DRParser Mode Type this sequence into the Samsung Calculator app to launch the advanced internal debug and system manipulation menu. | Debugging | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `#2732832553282#` | Data dump/upload/test menu | Debugging | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `746562577*/27*/782*/228#` | Reported abbreviated SIM-lock syntax for SP, CP, subset and ACTIVA. Source notation is ambiguous/incomplete; preserved verbatim, not an executable recommendation. | Configuration | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#0*#` | Samsung factory hardware test panel for display, touch, sensors, audio and other fitted components; menu options depend on the device. | Test | **Documented** | [samsung][samsung], [ftl][ftl] | 1.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#0011#` | Samsung radio service screen showing serving cell, signal measurements and radio configuration; available fields vary by modem and firmware. | Mixed | **Reported** | [tech][tech], [beebom][beebom], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#0228#` | Battery fuel-gauge readings, including voltage, temperature and charge level; some builds include a fuel-gauge reset, not a battery repair. | Mixed | **Reported** | [ftl][ftl], [beebom][beebom] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#06#` | Presents the device IMEI; some phones also display serial, MEID or multiple SIM-slot identifiers. | View | **Documented** | [std][std], [imei][imei] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#0808#` | Samsung USB interface configuration, e.g. selecting media transfer or diagnostic interfaces. Changing the mode may disrupt USB connectivity. | Change | **Reported** | [tech][tech], [beebom][beebom], [a56][a56] | 5.txt |
+| `*#1234#` | Shows Samsung installed firmware identifiers such as AP (application processor), CP (baseband) and CSC (regional/carrier configuration). | View | **Reported** | [tech][tech], [ftl][ftl], [a56][a56] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#12580*369#` | Reports firmware identifiers, hardware revision and RF calibration date; calibration date is not necessarily the exact manufacture date. | View | **Reported** | [tech][tech], [ftl][ftl] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `*#197328640#` | Legacy Samsung service-mode menu for diagnostics and engineering settings; observed on older Galaxy firmware. | Mixed | **Reported** | [s2][s2] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#2663#` | Component firmware screen for touch panel, touch keys and, on applicable models, sensor hub, Wi-Fi and Bluetooth; update actions may be present. | Change | **Reported** | [ftl][ftl], [tech][tech] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `*#34971539#` | Camera-module firmware identification and status menu; firmware-management options can vary by build. | Mixed | **Reported** | [tech][tech], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#44336#` | Displays software build/version data, which may include compilation date and change-list number. | View | **Reported** | [tech][tech], [guru][guru] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#7353#` | Quick diagnostic menu on older Galaxy devices for a selection of hardware tests. | Test | **Reported** | [quick][quick], [guide][guide] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#9090#` | Diagnostic interface routing and logging configuration; some builds expose modem diagnostic output routing between USB and serial interfaces. | Change | **Reported** | [tech][tech], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#9900#` | Samsung SysDump log-collection and troubleshooting utility; may also expose log deletion, debug-level and other settings. | Mixed | **Documented** | [knox][knox] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*2767*3855#` | Legacy master reset reported to erase user/device data immediately. Do not infer that it reinstalls Android; no confirmation or recovery is guaranteed. | Destructive | **Reported** | [beebom][beebom], [s2][s2] | Prior master list |
+| `*#*#4636#*#*` | AOSP Testing Settings shortcut; handset/network information and other diagnostic pages vary by Android build. Not an ADB enable command. | Mixed | **Documented** | [settings][settings], [dial][dial] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `*#*#7780#*#*` | Reported factory-data-reset shortcut on older devices; scope and prompting are firmware dependent. Treat all stored data as at risk. | Destructive | **Reported** | [tech][tech], [beebom][beebom] | Prior master list |
+| `#0#` | Reported abbreviated hardware-test shortcut; exact sequence not established. Samsung documents the distinct sequence in `*#0*#` entry. | Unknown | **Unverified** | [samsung][samsung] | 2.txt, 5.txt, To Add.txt |
+| `*#0283#` | Audio-path loopback checks receiver, speaker and headset/microphone paths on supported Samsung devices. | Test | **Reported** | [ftl][ftl], [tech][tech] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#0289#` | Legacy melody or audio-output test; exact test options depend on model. | Test | **Reported** | [guru][guru] | Prior master list |
+| `*#0673#` | Factory sound-output test selecting receiver, speaker or headset and playing test tones. | Test | **Reported** | [ftl][ftl], [guru][guru] | Prior master list |
+| `*#07#` | Electronic regulatory marking on devices implementing 3GPP e-marking; may show SAR and other compliance data, not a live RF measurement. | View | **Documented** | [std][std] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#1575#` | Legacy Samsung GPS control/test menu used to inspect or adjust positioning diagnostics. | Mixed | **Reported** | [guru][guru], [pdf][pdf] | Prior master list |
+| `*#232331#` | Bluetooth radio diagnostic test menu on legacy handsets. | Test | **Reported** | [guru][guru] | 5.txt |
+| `*#232337#` | Displays the Bluetooth adapter address on supported legacy firmware; privacy restrictions may apply. | View | **Reported** | [guru][guru], [s2][s2] | Prior master list |
+| `*#232338#` | Displays WLAN hardware MAC address on supported legacy firmware; not necessarily the randomized MAC used for a particular network. | View | **Reported** | [guru][guru] | 5.txt |
+| `*#232339#` | WLAN radio test mode for diagnostic checks on supported older devices. | Test | **Reported** | [guru][guru] | 5.txt |
+| `*#301279#` | Legacy HSDPA/HSUPA control screen for 3G radio data behavior; not relevant to all modern 4G/5G deployments. | Change | **Reported** | [guru][guru], [guide][guide] | Prior master list |
+| `*#3264#` | Displays RAM version or module information, rather than a universal live memory-use or health test. | View | **Reported** | [ftl][ftl], [pdf][pdf] | 5.txt |
+| `*#*#426#*#*` | Google Play services Firebase Cloud Messaging diagnostics for push connection state and events; not Pixel-specific. | View | **Reported** | [fcm][fcm] | Prior master list |
+| `*#*#0842#*#*` | Reported legacy vibration and backlight test for checking basic display illumination and haptic hardware. | Test | **Reported** | [guide][guide], [legacy][legacy] | Prior master list |
+| `*#*#2664#*#*` | Reported legacy touchscreen diagnostic screen for checking touch response. | Test | **Reported** | [guide][guide] | Prior master list |
+| `#00rtsp00` | Password for the Smart View About-screen developer menu on certain versions; not a normal dialer code. Availability varies. | Change | **Reported** | [smart][smart] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `#00sv00` | Older Smart View developer-menu password; not a normal dialer code. Later versions may reject it. | Change | **Reported** | [smartold][smartold] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#06#*` | Unverified extra-trailing-star variant of the standardized IMEI-display sequence; not documented as equivalent. | Unknown | **Unverified** | [std][std], [dial][dial] | 1.txt, 4.txt, To Add.txt |
+| `*#73#` | Reported engineering/service entry on select US carrier Galaxy builds, including radio-band options; firmware registration does not guarantee user access. | Mixed | **Reported** | [tech][tech], [a56][a56] | 1.txt, 4.txt, To Add.txt |
+| `#78` | Unverified short carrier or test sequence. No independent handset-specific diagnostic behavior established. | Unknown | **Unverified** | [dial][dial] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#*#88#*#*` | Firmware keystring points to Samsung factory-keystring handler on a manufacturer-specific build category; exact test and availability remain unverified. | Unknown | **Firmware only** | [a56][a56], [note][note] | 1.txt, 4.txt, To Add.txt |
+| `*#135#` | Claimed own-number query; comparison source documents `*135#` instead, a carrier-dependent USSD request. This exact form is not independently established. | Unknown | **Unverified** | [tech][tech] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `#272*IMEI#` | Unverified CSC/sales-code template lacking the documented initial star; CSC changes may reset a device. Do not execute this form. The comparison source documents `*#272*IMEI#` as a model-dependent template. | Destructive | **Unverified** | [tech][tech] | 5.txt |
+| `#272IMEI#` | Unverified incomplete CSC template; separators differ from the documented form. Treat as unsafe, not an executable code. | Destructive | **Unverified** | [tech][tech] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#0514#` | Reported legacy alternate entry to system dump/log diagnostics; current availability unknown. | Mixed | **Reported** | [sysalt][sysalt] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#0523#` | Legacy Samsung display adjustment/contrast menu reported on pre-Android models (SGH-2100); Android LCD calibration equivalence is unverified. | Change | **Reported** | [contrast][contrast] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#0588#` | Proximity sensor diagnostic used to check whether nearby objects are detected. | Test | **Reported** | [ftl][ftl], [guru][guru] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#0589#` | Ambient-light sensor diagnostic for lux/brightness response on compatible Samsung phones. | Test | **Reported** | [ftl][ftl], [beebom][beebom] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#0763#` | Claimed sensor-hub firmware maintenance shortcut; exact sequence unsupported by located evidence. Known component-firmware menu is separately listed. | Unknown | **Unverified** | [ftl][ftl] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#0782#` | Shows device/PDA real-time clock information such as date and time, on supported firmware. | View | **Reported** | [ftl][ftl], [beebom][beebom] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#0808#*` | Unverified extra-star variant of Samsung USB settings; evidence supports the separate normal USB configuration sequence. | Unknown | **Unverified** | [a56][a56] | 1.txt, 4.txt, To Add.txt |
+| `*#0827#` | Claimed automatic hardware-test shortcut; no reliable evidence links this exact sequence to a specific handset or function. | Unknown | **Unverified** | [samsung][samsung] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `##0842##*` | Unverified compressed vibration/backlight-test spelling. The Android secret-code format and legacy test reports use different delimiters. | Unknown | **Unverified** | [guide][guide], [dial][dial] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `##0842#*` | Unverified truncated vibration/backlight-test spelling; do not assume it opens the reported test. | Unknown | **Unverified** | [guide][guide], [dial][dial] | 5.txt |
+| `#0842#` | Unverified shortened vibration-test sequence. The comparison factory list documents a different exact form. | Unknown | **Unverified** | [guide][guide], [ftl][ftl] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#1106#` | Factory grip-sensor enable/disable control, rather than just a passive grip test; availability depends on hardware. | Change | **Reported** | [ftl][ftl], [ftl2][ftl2], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#1111#` | FTA software version identifier on compatible Galaxy firmware; not a dependable universal flash-counter interpretation. | View | **Reported** | [tech][tech], [a56][a56] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `##1575##` | Unverified compressed spelling of a GPS test/control code; exact behavior not established. | Unknown | **Unverified** | [guide][guide], [dial][dial] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#2222#` | Factory hardware revision identifier; a displayed revision is not by itself proof of a repair or replaced part. | View | **Reported** | [tech][tech], [beebom][beebom], [a56][a56] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#2263#` | Samsung radio-frequency band selection menu; adjusting enabled bands may affect registration, coverage and service. | Change | **Reported** | [guru][guru], [s2][s2] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `##2627##` | Unverified shortened CMAS/cell-broadcast sequence; Android's documented form is a separate row. | Unknown | **Unverified** | [cmas][cmas], [dial][dial] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#*#2627#*#*` | Android CellBroadcast CMAS test-mode shortcut on supported implementations; enables access to test emergency-alert options rather than sending an alert. | Change | **Documented** | [cmas][cmas], [a56][a56] | 1.txt, 4.txt, To Add.txt |
+| `*#2929#` | Claimed carrier/network unlock test menu; no reliable source confirms this exact code. Network unlocking is carrier-authorized and separate from SIM PIN/PUK management. | Unknown | **Unverified** | [lock][lock] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#3588#` | Claimed engineering/QA entry on selected builds; exact receiver and function not independently identified. | Unknown | **Unverified** | [samsung][samsung] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `##4636##` | Compressed rendering of the Android Testing Settings shortcut; independent AOSP documentation supports the distinct full syntax, not this spelling. | Unknown | **Unverified** | [settings][settings], [dial][dial] | 2.txt, 3.txt |
+| `*#7284#` | Legacy USB/I2C interface-control menu on Samsung hardware; current availability and exact effect are model-dependent. | Change | **Reported** | [guru][guru] | 5.txt |
+| `##7594##` | Unverified shortened spelling of a legacy shutdown-setting sequence; not established as a working Android secret code. | Unknown | **Unverified** | [ftl][ftl], [dial][dial] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#7594#` | Factory shutdown behavior settings, including single-key power/reset behavior on older models; can modify settings. | Change | **Reported** | [ftl][ftl], [guru][guru] | 5.txt |
+| `*#7676#` | Registered Samsung factory-keystring sequence. Source list called it sample-management SN, but the displayed screen and serial-number behavior remain unconfirmed. | Unknown | **Firmware only** | [a56][a56], [note][note] | 1.txt, 4.txt, To Add.txt |
+| `##7780##*` | Unverified compressed factory-reset-like sequence; do not dial or assume any confirmation prompt. | Destructive | **Unverified** | [tech][tech], [dial][dial] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `##7780#*` | Unverified truncated factory-reset-like sequence; actual action and prompt are unknown. | Destructive | **Unverified** | [tech][tech], [dial][dial] | 5.txt |
+| `#7780#` | Unverified shortened reset-like spelling; distinct from the legacy factory-reset sequence documented elsewhere. | Destructive | **Unverified** | [tech][tech], [dial][dial] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#7785#` | Samsung firmware registers this sequence, but the claimed firmware update versus reset behavior cannot be substantiated. Treat as potentially destructive. | Destructive | **Firmware only** | [a56][a56], [note][note] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `##8255##` | Compressed spelling of the retired Google Talk service-monitor shortcut; no evidence of a modern working receiver for this exact spelling. | Unknown | **Unverified** | [legacy][legacy], [dial][dial] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `##8255###` | Malformed/extra-hash spelling associated with the historic Google Talk monitor; behavior not independently found. | Unknown | **Unverified** | [legacy][legacy], [dial][dial] | 5.txt |
+| `*#8888#` | Reported legacy Samsung hardware-version display; applies to older models and may differ from current FTA revision screen. | View | **Reported** | [gsmforum][gsmforum] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#9999#` | Samsung factory software-version display reported for T-Mobile builds (AP/CP/FTA software identifiers); not necessarily universal. | View | **Reported** | [ftl][ftl], [ftl2][ftl2] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#15987#` | Exact sequence appears in a community-posted Galaxy Note20 keystring table routed to factory diagnostics; claimed LCD color test not independently established. | Unknown | **Firmware only** | [note][note] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#32489#` | Legacy service-mode ciphering information screen, reporting cellular encryption status where supported; not a means of decrypting traffic. | View | **Reported** | [guru][guru], [tech][tech] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#35789#` | Samsung factory diagnostic entry commonly identified as MCD test; reported password-protected. Exact subtests and acronym expansion not established. | Mixed | **Reported** | [a56][a56], [mcd][mcd] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#66336#` | Sequence registered to Samsung ServiceMode app; contributor label says CP debug level (communications/baseband processor). Actual settings/behavior not independently confirmed. | Change | **Firmware only** | [a56][a56], [note][note] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#77467#` | IMS information or registration-test entry used in a documented telecom test workflow. Available menus vary by firmware; not guaranteed to enable VoLTE or RCS. | Mixed | **Reported** | [patent][patent] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#77692#` | Proximity/light sensor test reported on some Galaxy builds; community reports that availability changed with One UI 7. | Test | **Reported** | [prox][prox], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `#77694#` | Claimed ADC menu but exact initial/trailing delimiters differ from the registered Samsung keystring; no independent behavior established. | Unknown | **Unverified** | [a56][a56] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#77694#*` | Unverified extra-star spelling of the reported ADC sequence. The firmware table registers a different ending. | Unknown | **Unverified** | [a56][a56] | 1.txt, 4.txt, To Add.txt |
+| `*#278886#` | Claimed automatic call-answer settings; comparison report has different digits. No independently verified function for this exact string. | Unknown | **Unverified** | [tech][tech] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#663366#` | Claimed debug switch; no matching exact keystring or independent functional report located. | Unknown | **Unverified** | [a56][a56] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#727728#` | Samsung keystring registration exists; claimed call-reception test remains unverified from the handler mapping. | Unknown | **Firmware only** | [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#872564#` | Legacy Samsung USB logging control; changes diagnostic logging and is not equivalent to authorizing ADB. | Change | **Reported** | [guru][guru], [tech][tech] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `##1472365##` | Compressed legacy GPS-test spelling; exact sequence not established by authoritative Android sources. | Unknown | **Unverified** | [guide][guide], [dial][dial] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#2683662#` | Advanced Samsung service-mode entry for radio/engineering diagnostics; menus and modification privileges depend on firmware. | Mixed | **Reported** | [tech][tech], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#4562580#` | Camera optical-image-stabilization diagnostic on supported Galaxy camera modules; tests mechanical stabilization. | Test | **Reported** | [ois][ois], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#6628378#` | Firmware routes to Samsung OMC agent (regional/carrier customization management); exact exposed screen and writable options unconfirmed. | Mixed | **Firmware only** | [a56][a56], [note][note] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `#7412365` | Incomplete alternate camera module-version spelling; no evidence of equivalence to the registered camera keystring. | Unknown | **Unverified** | [guru][guru], [a56][a56] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#7412365#` | Legacy Samsung camera firmware/version menu; do not initiate firmware updates merely to check versions. | Mixed | **Reported** | [guru][guru] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#7412365*` | Exact Samsung keystring routes to the factory camera package; camera module/version functionality is plausible but exact screen not confirmed. | Mixed | **Firmware only** | [a56][a56], [note][note] | 1.txt, 4.txt, To Add.txt |
+| `*#7412365*#` | Unverified additional-hash variant of the factory-camera keystring; distinct syntax, unknown behavior. | Unknown | **Unverified** | [a56][a56], [guru][guru] | 5.txt |
+| `*#7465625#` | Legacy phone personalization/network-lock status screen; can display lock categories but does not unlock a phone. | View | **Reported** | [guru][guru], [gsmforum][gsmforum] | 5.txt |
+| `#8827766#` | Unverified abbreviated Galaxy Apps debug-ON spelling; not the exact registered keystring. | Unknown | **Unverified** | [a56][a56] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#88277*66#` | Exact keystring registered on Samsung firmware; contributor describes Galaxy Store debug enable. Switch target and effects not independently confirmed. | Change | **Firmware only** | [a56][a56], [note][note] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `*#8928378#` | Samsung Ultra-Wideband (UWB) diagnostic/ranging application on devices with compatible hardware; not a generic cellular ranging test. | Test | **Reported** | [uwb][uwb], [a56][a56] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `#12580369#` | Unverified collapsed hardware/RF calibration version spelling; known firmware-information sequence uses additional separators. | Unknown | **Unverified** | [ftl][ftl] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#19242022#` | Exact Samsung service keystring registered; contributor label says CDSP restriction, but meaning and associated action are not independently established. | Unknown | **Firmware only** | [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#22558463#` | Resets the Galaxy call-duration usage counter on reported firmware. Does not erase call records or alter carrier billing records. | Change | **Reported** | [tech][tech], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#26833662#` | Unverified alternate digits for advanced ServiceMode; known registered sequence differs by one digit. | Unknown | **Unverified** | [tech][tech], [a56][a56] | 2.txt, 3.txt, 4.txt |
+| `2767*3855#` | Unverified reset-like spelling missing the initial star from legacy master reset. Never treat as a harmless alternative. | Destructive | **Unverified** | [beebom][beebom] | 5.txt |
+| `27673855#` | Unverified fully collapsed master-reset-like string; effect unknown, retain only for provenance. | Destructive | **Unverified** | [beebom][beebom] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `#88277633#` | Unverified abbreviated Galaxy Apps debug-OFF spelling; exact registered keystring differs. | Unknown | **Unverified** | [a56][a56] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#88277*633#` | Exact Samsung keystring registered; contributor reports Galaxy Store debug disable. Switch target and effect not independently established. | Change | **Firmware only** | [a56][a56], [note][note] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `#0111*0000000#` | Unverified carrier-unlock-looking sequence with a placeholder-like numeric value; not an established unlock method. Contact the original provider. | Unknown | **Unverified** | [lock][lock] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#3214789650#` | Location-based-services (LBS) test mode on older Samsung firmware for positioning diagnostics. | Mixed | **Reported** | [tech][tech], [guru][guru] | 5.txt |
+| `7465625638*#` | Incomplete network-personalization-looking syntax; no reliable function confirmed for this exact sequence. | Unknown | **Unverified** | [lock][lock] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `+30012012732+` | Incomplete calculator factory-mode entry. Samsung documents `(+30012012732+` (including the opening parenthesis). The supplied row omits it; not a dialer code. | Unknown | **Unverified** | [knox][knox] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `#2732832553282#` | Malformed or shortened data-creation/dump menu string; legacy documented forms differ in separators and digits. Unknown behavior. | Unknown | **Unverified** | [tech][tech] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `746562577*/27*/782*/228#` | Ambiguous slash-separated shorthand for several reported phone-lock operations, not a complete executable sequence. No verified effect. | Unknown | **Unverified** | [lock][lock] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#*#7262626#*#*` | Legacy Android field-test shortcut reported for some devices; ASUS-specific support and exact diagnostic fields are not established. | Test | **Reported** | [guide][guide] | Prior master list |
 
 ***
 
@@ -167,110 +181,231 @@ This list is provided under the **Creative Commons Attribution 4.0 International
 
 ### Google Pixel (Stock Android)
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `*#*#7287#*#*` | **Pixel Diagnostics App** | Dedicated Diagnostics | Opens the built-in Pixel diagnostics application. |
-| `*#*#2845#*#*` | **RIL (Radio Interface Layer) Test** | Network/Service Menu | Advanced testing for the communication stack. |
-| `*#*#284#*#*` | **Save Snapshot Log** | Debugging | Forces the creation of a bug report (log file). |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#*#7287#*#*` | Google Pixel Repair Diagnostics application for hardware/function checks before or after repair; supported on Pixel 3 and later with internet access. | Test | **Documented** | [pixel][pixel] | Prior master list |
+| `*#*#2845#*#*` | Claimed Pixel radio-interface-layer test; no reliable source confirms this exact Pixel code. Official diagnostics are documented separately. Do not assume a radio test is available. | Unknown | **Unverified** | [pixel][pixel] | Prior master list |
 
 ### ASUS (Zenfone / ROG Phone)
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `.12345+=` | **Open Engineering Mode** | Engineering/Service Menu | **Must be entered in the stock Calculator app.** |
-| `*#*#7262626#*#*` | **Field Test Mode** | Network/Diagnostics | Shows network/cell tower data. |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `.12345+=` | ASUS calculator SMMI self-test application shortcut on documented ROG/Zenfone service models; not a normal phone dialer sequence. | Test | **Documented** | [asus][asus] | Prior master list |
 
 ### Xiaomi (MIUI / HyperOS)
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `*#*#6484#*#*` | **Hardware Test Menu** (CIT Menu) | Hardware/System Diagnostics | The official Xiaomi quality control test suite. Imported description: Xiaomi: reported QC/CIT hardware test menu. ADB enablement not established. Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#*#6485#*#*` | Charging and Battery Info | Power/Diagnostics | Detailed battery health and charging parameters. |
-| `*#*#86583#*#*` | **Enable VoLTE Carrier Check** | Network/Configuration | Forces the device to check for VoLTE support. |
-| `##6484##` | Xiaomi: reported QC/CIT hardware test menu. ADB enablement not established. | Diagnostics | Imported sources: 2.txt, 3.txt. |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#*#284#*#*` | Xiaomi MIUI developer-documented bug-report collection shortcut. Generates diagnostic logs on supported builds; Pixel attribution is not supported. | Mixed | **Documented** | [miBug][miBug] | Prior master list |
+| `*#*#6484#*#*` | Xiaomi/Redmi/POCO hardware detection (CIT) interface for component and quality-control checks; supported models differ. | Test | **Documented** | [xiaomi][xiaomi] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `*#*#6485#*#*` | Xiaomi battery/charging information page with firmware-dependent voltage, cycle or health fields; not a universally standardized battery-health measurement. | View | **Reported** | [battery][battery] | Prior master list |
+| `*#*#86583#*#*` | Toggles Xiaomi VoLTE carrier-eligibility checking. It does not itself provision IMS service or guarantee carrier VoLTE support. | Change | **Documented** | [volte][volte] | Prior master list |
+| `##6484##` | Compressed CIT spelling; Xiaomi's documentation gives the fully delimited sequence in the separate entry. | Unknown | **Unverified** | [xiaomi][xiaomi], [dial][dial] | 2.txt, 3.txt |
 
 ### OnePlus / Realme
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `*#808#` | **Engineering Mode** (Hardware Diagnostics) | Engineering/Service Menu | Access to the main component testing suite. |
-| `*#*#2947322243#*#*` | **Wipes Internal Memory** | **DANGEROUS / Reset** | **IMMEDIATELY** and fully wipes the device. Use with extreme caution. Existing report is unverified; do not assume a confirmation prompt will appear. |
-| `##2346579##` | OnePlus: reported diagnostics/engineering menu. ADB enablement not established. | Engineering/Service Menu | Imported sources: 2.txt, 3.txt. |
-| `*#*#2346579#*#*` | OnePlus: reported diagnostics/engineering menu. ADB enablement not established. | Engineering/Service Menu | Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#808#` | OnePlus factory/engineering diagnostic menu on some models. Access restrictions vary; do not assume service authorization from menu availability. | Mixed | **Reported** | [oneplus][oneplus] | Prior master list |
+| `*#*#2947322243#*#*` | Reported OnePlus internal-storage wipe command. Device/OS applicability and potential confirmation are not established; treat as destructive. | Destructive | **Reported** | [oneplus][oneplus] | Prior master list |
+| `##2346579##` | Unverified shortened OnePlus diagnostic-looking code; no credible independent evidence establishes specific functionality. | Unknown | **Unverified** | [oneplus][oneplus], [dial][dial] | 2.txt, 3.txt |
+| `*#*#2346579#*#*` | Claimed OnePlus diagnostic/engineering shortcut; exact code not substantiated by reliable public documentation. | Unknown | **Unverified** | [oneplus][oneplus] | 1.txt, 4.txt, 5.txt, To Add.txt |
 
 ### LG
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `3845#*\[Model No.]#` | **Secret Menu / Service Menu** | Service Menu |  |
-| `*#*#372733#*#*` | Service Mode / FQC (Factory Quality Check) Menu | Service Menu |  |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `3845#*\[Model No.]#` | Model-dependent LG service-menu template. A service manual confirms this pattern for the E405; replace the placeholder only with model-specific verified documentation. | Mixed | **Documented** | [lg][lg] | Prior master list |
+| `*#*#372733#*#*` | Claimed LG factory quality-check menu; exact sequence not established by located LG service documentation. | Unknown | **Unverified** | [lg][lg] | Prior master list |
 
 ### Huawei / Honor
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `*#*#2846579#*#*` | **Project Menu / Engineering Mode** | Engineering/Service Menu | The main hidden configuration menu for Huawei/Honor. Imported description: Huawei: reported Project Menu / engineering menu. ADB enablement not established. Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `##2345##` | Honor: reported diagnostic menu. ADB enablement not established. | Diagnostics | Imported sources: 2.txt, 3.txt. |
-| `*#*#2345#*#*` | Honor: reported diagnostic menu. ADB enablement not established. | Diagnostics | Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `##2846579##` | Huawei: reported Project Menu / engineering menu. ADB enablement not established. | Engineering/Service Menu | Imported sources: 2.txt, 3.txt. |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#*#2846579#*#*` | Huawei ProjectMenu/background settings for maintenance and diagnostics, including AP logging on supported firmware. Not an ADB enable command. | Mixed | **Documented** | [huawei][huawei], [huaweiCommunity][huaweiCommunity] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `##2345##` | Compressed HONOR diagnostic-looking spelling; exact sequence not confirmed. Official Smart Diagnosis is a separate supported tool. | Unknown | **Unverified** | [honorOfficial][honorOfficial], [dial][dial] | 2.txt, 3.txt |
+| `*#*#2345#*#*` | Reported HONOR diagnostic shortcut in repair lists; no authoritative exact syntax or behavior established. | Unknown | **Unverified** | [honor][honor], [honorOfficial][honorOfficial] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `##2846579##` | Compressed Huawei ProjectMenu spelling reported by a secondary compilation; OEM documentation uses the fully delimited separate entry. | Unknown | **Unverified** | [huawei][huawei], [cash][cash] | 2.txt, 3.txt |
 
 ### Motorola
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `*#*#2486#*#*` | Engineering Mode / Service Menu | Engineering | Imported description: Motorola: reported engineering mode. ADB enablement not established. Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `##3424#` | Diagnostic Mode | Diagnostics |  |
-| `##2486##` | Motorola: reported engineering mode. ADB enablement not established. | Engineering/Service Menu | Imported sources: 2.txt, 3.txt. |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#*#2486#*#*` | Motorola CQA factory test suite on documented supported models; service manual confirms access for hardware/function checks. | Test | **Documented** | [moto][moto] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `##3424#` | Reported legacy diagnostic-mode command; HTC documents a different DIAG syntax, and Motorola-specific applicability is not established. | Mixed | **Reported** | [redmond][redmond], [htc][htc] | Prior master list |
+| `##2486##` | Unverified compressed Motorola CQA spelling; service manual documents the fully delimited separate entry. | Unknown | **Unverified** | [moto][moto], [dial][dial] | 2.txt, 3.txt |
 
 ### TCL / Alcatel / BlackBerry (TCL-made Android Phones)
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `*#2886#` | **Test Menu** (General hardware diagnostics) | Diagnostics | TCL/Alcatel common code. Imported description: ALCATEL: Reported engineering/diagnostic or ADB-related menu Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*#*#2886#*#*` | Hardware Test Mode (BlackBerry Android) | Diagnostics |  |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#2886#` | Alcatel/TCL service-manual MMI hardware test interface; also reported on BlackBerry KEYone. Scope varies by model. | Test | **Documented** | [alcatel][alcatel], [blackberry][blackberry] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#*#2886#*#*` | Unverified wrapped variant of TCL/BlackBerry test code; model-specific evidence supports the shorter, distinct sequence. | Unknown | **Unverified** | [alcatel][alcatel], [blackberry][blackberry] | Prior master list |
 
 ### Sony
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `*#*#737378423#*#*` | Service Menu (Specific Models) | Service | Imported description: Sony: reported service menu on older models. ADB enablement not established. Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
-| `##737378423##` | Sony: reported service menu on older models. ADB enablement not established. | Engineering/Service Menu | Imported sources: 2.txt, 3.txt. |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#*#737378423#*#*` | Likely transcription error; the documented older Xperia SERVICE shortcut is *#*#7378423#*#*, with service info, tests and settings. Supplied digits differ. | Unknown | **Unverified** | [sony][sony] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `##737378423##` | Compressed and likely mistyped Xperia service-menu code; source confirms different digits and delimiters. Not established as executable. | Unknown | **Unverified** | [sony][sony], [dial][dial] | 2.txt, 3.txt |
 
 ### Vivo
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `##225##` | Vivo: reported calendar/debug information menu. ADB enablement not established. | Debugging | Imported sources: 2.txt, 3.txt. |
-| `*#*#225#*#*` | Vivo: reported calendar/debug information menu. ADB enablement not established. | Debugging | Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `##225##` | Compressed calendar-information spelling in some secondary lists; exact dialer interpretation unverified. | Unknown | **Unverified** | [calendar][calendar], [cash][cash] | 2.txt, 3.txt |
+| `*#*#225#*#*` | Calendar diagnostics on supported Android/GMS devices, displaying event/calendar counts; not Vivo-specific and unrelated to ADB enablement. | View | **Reported** | [calendar][calendar], [fcm][fcm] | 1.txt, 4.txt, 5.txt, To Add.txt |
 
 ### Infinix / Tecno
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `##49##` | Infinix / Tecno: reported engineering or diagnostic menu; alternate code reported. ADB enablement not established. | Engineering/Service Menu | Imported sources: 2.txt, 3.txt. |
-| `*#85#` | Infinix / Tecno: reported engineering or diagnostic menu; alternate code reported. ADB enablement not established. | Engineering/Service Menu | Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `##49##` | Claimed compressed Infinix/Tecno engineering shortcut; no dependable exact-format documentation found. | Unknown | **Unverified** | [infinix][infinix], [dial][dial] | 2.txt, 3.txt |
+| `*#85#` | Claimed Infinix/Tecno engineering shortcut; exact handler and model compatibility not independently confirmed. | Unknown | **Unverified** | [infinix][infinix] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*#*#49#*#*` | Claimed Infinix/Tecno engineering shortcut; no reliable independent exact-sequence verification. Not evidence of ADB enablement. | Unknown | **Unverified** | [infinix][infinix] | 1.txt, 4.txt, 5.txt, To Add.txt |
 
 ### Other Manufacturers (Misc.)
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `*#899#` | Engineering Mode | Engineering | Manufacturer: **OPPO**. Imported description: OPPO: Reported engineering/diagnostic or ADB-related menu Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt. |
-| `*983*3641#` | Run Automatic Hardware Functional Test | Diagnostics | Manufacturer: **ZTE**. |
-| `*#*#49#*#*` | Engineer Mode / Testing | Engineering | Manufacturer: **INFINIX/TECNO**. Imported description: Infinix / Tecno: reported engineering or diagnostic menu; alternate code reported. ADB enablement not established. Imported sources: 1.txt, 4.txt, 5.txt, To Add.txt. |
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#899#` | OPPO factory EngineerMode/after-sales diagnostic interface, also reported on some related Realme/OnePlus models; access varies. | Mixed | **Reported** | [oppo][oppo], [oneplus][oneplus] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
+| `*983*3641#` | ZTE C230 CDMA service-manual hardware functional-test entry, covering screen, audio, vibration and other basic checks. Not established on modern Android ZTE models. | Test | **Documented** | [zte][zte] | Prior master list |
 
 ***
 
-## III. Universal MMI Codes (Network & Call Management)
+## III. Network Supplementary Service (MMI) Codes
 
-| Code | Function | Category | Notes |
-| :--- | :--- | :--- | :--- |
-| `*#21#` | Check Unconditional Call Forwarding Status | Network Settings; Call Management | Press Call as required. See where calls are diverted to immediately. Also listed in the original Samsung / General Android section(s). Imported description: Check unconditional call forwarding; press Call if required. Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#62#` | Check Call Forwarding When Unreachable Status | Call Management | See where calls go when the phone is off or out of range. Imported description: Check forwarding when unreachable; press Call if required. Imported sources: 1.txt, 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*43#` | **Enable** Call Waiting | Call Management | Enables notification for an incoming second call. |
-| `#43#` | **Disable** Call Waiting | Call Management | Disables the second incoming call notification. Imported description: Call waiting: sources list disable/check and also claim an enable function, but repeat the same check syntax for enable. Exact enable code not supplied; verify with carrier. Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `#31#` | Hide Caller ID (Temporary) | Call Management | Prevents your number from showing on the next outgoing call. Imported description: Caller ID presentation controls; hide/show mapping and temporary versus persistent effect are not established by the supplied files. Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*31#` | Show Caller ID (Temporary) | Call Management | Ensures your number shows on the next outgoing call. Imported description: Caller ID presentation controls; hide/show mapping and temporary versus persistent effect are not established by the supplied files. Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `##004#` | Reported conditional call forwarding erasure/reset. | Call Management | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `#004#` | Reported conditional call forwarding deactivation. | Call Management | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#004#` | Reported conditional call forwarding status check. | Call Management | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. |
-| `*#43#` | Call waiting: sources list disable/check and also claim an enable function, but repeat the same check syntax for enable. Exact enable code not supplied; verify with carrier. | Call Management | Imported sources: 2.txt, 3.txt, 4.txt, To Add.txt. Original repository separately lists enable and disable entries; the uploaded sources repeat this syntax and are internally inconsistent. |
+These requests depend on carrier implementation, subscriptions and network support. They are not hidden Android engineering menus.
+
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#21#` | Interrogates unconditional call forwarding to learn whether the network forwards all incoming calls. | View | **Documented** | [std][std], [gsm][gsm], [ims][ims] | 1.txt, 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#62#` | Interrogates call-forwarding-on-unreachable, e.g. when the handset is off or has no network service. | View | **Documented** | [std][std], [gsm][gsm], [ims][ims] | 1.txt, 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*43#` | Requests activation of network call waiting on supported subscriptions. | Change | **Documented** | [std][std], [gsm][gsm], [ims][ims] | Prior master list |
+| `#43#` | Requests deactivation of call waiting on supported subscriptions. | Change | **Documented** | [std][std], [gsm][gsm], [ims][ims] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `#31#` | CLIR standalone deactivation requests number presentation when supported; as a prefix before a destination number it requests restriction for that single call. Carrier rules apply. | Change | **Documented** | [std][std], [gsm][gsm] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*31#` | CLIR standalone activation requests restricted number presentation when supported; as a prefix before a destination number it requests presentation for that single call. Carrier rules apply. | Change | **Documented** | [std][std], [gsm][gsm] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `##004#` | Erases registered conditional forwarding settings (busy, unanswered, unreachable); may disrupt voicemail forwarding. | Change | **Documented** | [std][std], [gsm][gsm], [ims][ims] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `#004#` | Disables conditional forwarding without necessarily erasing registered forwarding destinations; may affect voicemail. | Change | **Documented** | [std][std], [gsm][gsm], [ims][ims] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#004#` | Interrogates combined conditional forwarding status; network implementation may reject aggregate queries. | View | **Documented** | [std][std], [gsm][gsm], [ims][ims] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#43#` | Interrogates network call-waiting status; unlike activation or deactivation, it does not request a settings change. | View | **Documented** | [std][std], [gsm][gsm], [ims][ims] | 2.txt, 3.txt, 4.txt, To Add.txt |
+
+***
+
+## Research sources
+
+The reference links below include primary documentation, model-specific service manuals, secondary reports and publicly posted firmware excerpts. Firmware excerpts and community reports are not manufacturer endorsements. For unverified entries, the link provides comparative evidence or background only.
+
+- [samsung][samsung] — How Do I perform a hardware test on my Samsung Galaxy S5? – Samsung South Africa
+- [ftl][ftl] — system3/factory_ftl_default.xml at main · wr3cckl3ss/system3 · GitHub
+- [tech][tech] — Samsung Secret Codes List (2026) - Download PDF - Technastic
+- [beebom][beebom] — Samsung Secret Codes: Complete List of Test, Diagnostic and Reset Codes (2026) – Beebom Gadgets
+- [a56][a56] — Samsung A56 5G CAU disassembled and decrypted full service codes list (OneUI 8.5 July 2026 update) · GitHub
+- [std][std] — TS 122 030 - V18.0.1 - Digital cellular telecommunications system (Phase 2+) (GSM); Universal Mobile Telecommunications System (UMTS); LTE; Man-Machine Interface (MMI) of the User Equipment (UE)  (3GPP TS 22.030 version 18.0.1 Release 18)
+- [imei][imei] — Find your Samsung phone or tablet's IMEI, model, or serial number
+- [s2][s2] — Samsung Galaxy S2 Secret Codes – CellUnlocker.net
+- [guru][guru] — List of Android Secret Codes 2019 » AndroidGuru.eu
+- [quick][quick] — Galaxy S5 - Quick Test Menu - iFixit Repair Guide
+- [guide][guide] — Unlock Your Android Features with Secret Codes – Guidantech – Smart Gadgets, Tech Reviews & How-To Guides
+- [knox][knox] — How to Collect Dumpstate Logs on Samsung Phone – Samsung Gulf
+- [settings][settings] — AndroidManifest.xml - platform/packages/apps/Settings - Git at Google
+- [dial][dial] — java/com/android/dialer/dialpadview/SpecialCharSequenceMgr.java - platform/packages/apps/Dialer - Git at Google
+- [pdf][pdf] — - *#526# → WLAN Engineering Mode
+- [fcm][fcm] — Secret Short Codes For Android, Explained: What They're For
+- [legacy][legacy] — Working Android Secret Codes - Samsung Members
+- [smart][smart] — ‫Smart view‬ – ‫Samsung MENA Community‬
+- [smartold][smartold] — Smart view developer option - Samsung Members
+- [note][note] — Samsung Galaxy Note20 / Note20 Ultra (Snapdragon) - Обсуждение - 4PDA
+- [sysalt][sysalt] — - *#526# → WLAN Engineering Mode
+- [contrast][contrast] — Samsung SGH-2100:
+- [ftl2][ftl2] — 三星手机测试指令大全，整理常用拨号指令模式解析（适用于工程调试） – ROM中国
+- [cmas][cmas] — CellBroadcast  –  Android OS core topics  –  Android Open Source Project
+- [lock][lock] — SIM card is asking for a PIN or network unlock code on Samsung phone – Samsung UK
+- [gsmforum][gsmforum] — All SamSung Secret Code!!! - GSM-Forum
+- [mcd][mcd] — Password for MCD test? - GSM-Forum
+- [patent][patent] — Product validation based on simulated enhanced calling or messaging communications services in telecommunications network
+- [prox][prox] — [INFORMACJA] Kod *#77692# usunięty w One UI 7 - brak dostępu do testu czujników - Samsung Community
+- [ois][ois] — Dot.: KONIEC Z SAMSUNGAMI - Samsung Community
+- [uwb][uwb] — S E C U R I T Y A N A LY S I S O F S A M S U N G ’ S U LT R A - W I D E B A N D E C O S Y S T E M
+- [pixel][pixel] — Repair your own Pixel device - Pixel Phone Help
+- [miBug][miBug] — 文档中心
+- [asus][asus] — AI2401_SMMI_Function_Test_SOP_V1.0
+- [xiaomi][xiaomi] — How does the phone get into hardware detection?
+- [battery][battery] — Xiaomi 6485 Battery Code: How to Read MB_06 and MF_05
+- [volte][volte] — Xiaomi / Redmi / Poco Phones (Connection / Call Issues) :
+- [oneplus][oneplus] — List of OnePlus Secret Codes and Hidden Settings - Technastic
+- [lg][lg] — Hidden Menu - LG -E405 Service Manual [Page 157] – ManualsLib
+- [huawei][huawei] — Huawei developer Quick App FAQ — debug logs
+- [huaweiCommunity][huaweiCommunity] — [Tips &amp; Tricks] 5 Secret Menu Codes That Unlock Hidden Features on Your HUAWEI Smartphone - HUAWEI Community
+- [honorOfficial][honorOfficial] — HONOR Checkup – 19 Self-Tests to Troubleshoot Your Phone
+- [honor][honor] — All Mobile Hardware Check Codes List [2026] - Secret Test Codes for Samsung, Xiaomi, Vivo, Oppo.. ~ Shri Telecom
+- [cash][cash] — 35+ Must-Know Android Secret Codes To Unlock Hidden Features – Cashify Mobile Phones Blog
+- [moto][moto] — Motorola edge 70  Level 2 – Service and Repair Manual
+- [redmond][redmond] — Hidden Android Secret Codes For Samsung, HTC, Motorola, Sony, LG And Other Devices – Redmond Pie
+- [htc][htc] — How to use the Diagnostic Tool
+- [alcatel][alcatel] — Product Maintenance Steps - Alcatel A3A XL 4G Service Manual [Page 20] – ManualsLib
+- [blackberry][blackberry] — Special Hardware Test Mode *#2886# (BB KeyOne) - BlackBerry Forums at CrackBerry.com
+- [sony][sony] — Sony Xperia Phone - Service / Test Menu - iFixit Repair Guide
+- [calendar][calendar] — The top Android secret codes that everyone should know
+- [infinix][infinix] — Phone test codes for Samsung, Xiaomi, Oppo, Realme, Tecno and Infinix
+- [oppo][oppo] — Oppo Secret Codes: Full List of Network, Test, Reset Codes and How to Check (2026) – Beebom Gadgets
+- [zte][zte] — Microsoft Word - ZTE C230 CDMA 1X After.doc
+- [gsm][gsm] — src/java/com/android/internal/telephony/gsm/GsmMmiCode.java - platform/frameworks/opt/telephony - Git at Google
+- [ims][ims] — src/java/com/android/internal/telephony/imsphone/ImsPhoneMmiCode.java - platform/frameworks/opt/telephony - Git at Google
+
+[samsung]: https://www.samsung.com/za/support/mobile-devices/how-do-i-perform-a-hardware-test-on-my-samsung-galaxy-s5/
+[ftl]: https://github.com/wr3cckl3ss/system3/blob/main/factory_ftl_default.xml
+[tech]: https://technastic.com/samsung-secret-codes/
+[beebom]: https://gadgets.beebom.com/guides/samsung-secret-codes-list
+[a56]: https://gist.github.com/oldzoomer-ru/81d6d089fb2c8de2401771054ad9e41b
+[std]: https://www.etsi.org/deliver/etsi_ts/122000_122099/122030/18.00.01_60/ts_122030v180001p.pdf#page=24
+[imei]: https://www.samsung.com/us/support/answer/ANS10002504/?msockid=2ed2a682b9706dfc00e2b0efb8236c0c
+[s2]: https://www.cellunlocker.net/cellphonenews/2011/07/samsung-galaxy-s2-secret-codes/
+[guru]: https://www.androidguru.eu/list-of-android-secret-codes-2019/
+[quick]: https://www.ifixit.com/Guide/Galaxy%2BS5%2B-%2BQuick%2BTest%2BMenu/48159
+[guide]: https://guidantech.com/unlock-your-android-features-with-secret-codes/
+[knox]: https://www.samsung.com/ae/b2b-faqs/samsung-knox/how-do-i-collect-dumpstate-logs-from-samsung-mobile-device/?msockid=3f5d432a828e6c7e293455cb83866dfd
+[settings]: https://android.googlesource.com/platform/packages/apps/Settings/%2B/refs/heads/android11-gsi/AndroidManifest.xml
+[dial]: https://android.googlesource.com/platform/packages/apps/Dialer/%2B/master/java/com/android/dialer/dialpadview/SpecialCharSequenceMgr.java
+[pdf]: https://technastic.com/wp-content/uploads/2020/08/Samsung-Secret-Codes-List.pdf#page=3
+[fcm]: https://www.slashgear.com/1627658/secret-short-codes-explained-android-what-they-are-for/
+[legacy]: https://r2.community.samsung.com/t5/Others/Working-Android-Secret-Codes/td-p/1932022
+[smart]: https://community.samsung.com/ae/conversations/galaxy-s/Smart-view/r2_15215655
+[smartold]: https://r2.community.samsung.com/t5/Galaxy-S/Smart-view-developer-option/td-p/14019215
+[note]: https://4pda.to/forum/index.php?showtopic=1004281&st=2440
+[sysalt]: https://technastic.com/wp-content/uploads/2020/08/Samsung-Secret-Codes-List.pdf#page=3
+[contrast]: https://www.mined.gob.ni/biblioteca/wp-content/uploads/2025/10/Manual-de-Reparacion-de-Celulares.pdf#page=102
+[ftl2]: https://www.cnroms.com/samsung-factory-ftl.html
+[cmas]: https://source.android.google.cn/docs/core/ota/modular-system/cellbroadcast?hl=en
+[lock]: https://www.samsung.com/uk/support/mobile-devices/i-inserted-a-new-sim-card-and-now-it-is-asking-me-for-a-pin-or-unlock-code-to-unlock-it/?msockid=1a43965ece8b681e398080a8cfa86959
+[gsmforum]: https://forum.gsmhosting.com/vbb/f200/all-samsung-secret-code-550855/
+[mcd]: https://forum.gsmhosting.com/vbb/f777/password-mcd-test-3078206/
+[patent]: https://patents.google.com/patent/US11509704B1/en
+[prox]: https://eu.community.samsung.com/t5/aplikacje-i-us%C5%82ugi/informacja-kod-77692-usuni%C4%99ty-w-one-ui-7-brak-dost%C4%99pu-do-testu/td-p/12461845
+[ois]: https://eu.community.samsung.com/t5/pozosta%C5%82e-smartfony-serii-galaxy/koniec-z-samsungami/m-p/5981455
+[uwb]: https://tuprints.ulb.tu-darmstadt.de/24378/1/Thesis_Martin_Heyden_Final.pdf#page=54
+[pixel]: https://support.google.com/pixelphone/answer/14257407?hl=en
+[miBug]: https://dev.mi.com/console/doc/detail?pId=946
+[asus]: https://dlcdnets.asus.com/pub/ASUS/ZenFone/AI2401/AI2401_SMMI_Function_Test_SOP_V1.0.pdf?model=ROG+Phone+8#page=2
+[xiaomi]: https://www.mi.com/uk/support/article/KA-06314/
+[battery]: https://itigic.com/access-secret-menu-of-battery-cycles-on-xiaomi-mobiles/
+[volte]: https://helpdesk.mobal.com/support/solutions/articles/205000042812-xiaomi-redmi-poco-phones-connection-call-issues-
+[oneplus]: https://technastic.com/oneplus-secret-codes-hidden-settings/
+[lg]: https://www.manualslib.com/manual/1227053/Lg-Lg-E405.html?page=157
+[huawei]: https://developer.huawei.com/consumer/en/doc/quickApp-Guides/quickapp-faq-0000001129279483
+[huaweiCommunity]: https://consumer.huawei.com/za/community/details/topicId-147360/
+[honorOfficial]: https://iknow-dl.service.hihonor.com/ctkbfm/applet/simulator/en-us15859050/index.html
+[honor]: https://www.shritelecommobilerepairing.com/2026/06/all-mobile-hardware-check-codes-list.html
+[cash]: https://www.cashify.in/must-know-android-secret-codes-to-unlock-hidden-features
+[moto]: https://www.replacebase.co.uk/media/wysiwyg/pdf/motorola-edge-70-Equator/XT2601-X_%28Moto_edge_70%29_Service_and_Repair_Manual_V1.0.pdf#page=161
+[redmond]: https://www.redmondpie.com/hidden-android-secret-codes-for-samsung-htc-motorola-sony-lg-and-other-devices/amp/
+[htc]: https://www.htc.com/mm/contact/productissue/htc/84976e25-1a41-9fad-abe7-5811b1913edf/
+[alcatel]: https://www.manualslib.com/manual/1569091/Alcatel-A3a-Xl-4g.html?page=20
+[blackberry]: https://forums.crackberry.com/blackberry-android-os-f456/special-hardware-test-mode-2886-bb-keyone-1141725/
+[sony]: https://www.ifixit.com/Guide/Sony%2BXperia%2BPhone%2B-%2BService%2B-%2BTest%2BMenu/24223
+[calendar]: https://tech.yahoo.com/phones/articles/top-android-secret-codes-everyone-131410375.html
+[infinix]: https://usergc101.github.io/guide/phone-test-codes.html
+[oppo]: https://gadgets.beebom.com/guides/oppo-secret-check-codes
+[zte]: https://www.ubuntusway.com/Service%20Manuals/ZTE/C230/C230.pdf#page=5
+[gsm]: https://android.googlesource.com/platform/frameworks/opt/telephony/%2B/master/src/java/com/android/internal/telephony/gsm/GsmMmiCode.java
+[ims]: https://android.googlesource.com/platform/frameworks/opt/telephony/%2B/master/src/java/com/android/internal/telephony/imsphone/ImsPhoneMmiCode.java

@@ -2,7 +2,7 @@
 
 A continuously curated, comprehensive archive of hidden **MMI (Man-Machine Interface)** and **USSD codes** for Android devices, including manufacturer-specific diagnostics, hidden service menus, and deep system controls.
 
-The codes listed are primarily **MMI codes** (processed locally for menus) or **Supplementary Service codes** (standard call features).
+The catalog includes local Android secret codes, manufacturer keystrings, network supplementary-service MMI/USSD requests, and a small number of non-dialer inputs or templates. They are not all interchangeable.
 
 ---
 
@@ -25,19 +25,26 @@ The scope has been expanded **beyond Samsung** to include Google, Xiaomi, LG, an
 Some codes will reboot your phone, reset network configurations, or access secure hardware menus. **Do not execute any code you do not fully understand.**
 
 ### 📝 Code Syntax Variations
-**IMPORTANT:** Due to firmware, carrier, and model variations, the exact code format required can change. If a code fails, **try these variations**:
-
-| If Listed As: | Try This Variation: |
-| :--- | :--- |
-| `*#XXXX#` | `*#*#XXXX#*#*` |
-| `*#*#XXXX#*#*` | `*#XXXX#` |
-| `##XXXX##` | `*#*#XXXX#*#*` |
+**IMPORTANT:** Exact syntax matters. Do not substitute a different wrapper or attempt an unverified code. Some entries are retained as historical reports, incomplete templates, or likely transcription errors. Consult the master list's evidence and risk classifications before use.
 
 #### ⚖️ LIABILITY AND INDEMNITY DISCLAIMER
 **THIS LIST IS PROVIDED "AS IS," WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR, CONTRIBUTORS, OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE USE OF THIS LIST OR THE CODES CONTAINED WITHIN.**
 
 * **Assumption of Risk:** By using any code from this list, the user **voluntarily assumes all risks** associated with such use, including, but not limited to, data loss, device malfunction, voiding of warranties, and potential legal complications.
 * **User Responsibility:** The user is solely and entirely responsible for verifying the safety and functionality of any code before execution.
+
+---
+
+## Research status (2026-12-28)
+
+All **155 entries** have been reviewed against public documentation and each now has a definition, risk rating, evidence status, and linked sources:
+
+- **26 Documented** — official documentation, standard, source code or model-specific service manual.
+- **61 Reported** — secondary technical or community report.
+- **11 Firmware only** — keystring registration confirmed in a published firmware excerpt; operation not confirmed.
+- **57 Unverified** — exact syntax or function not established; included for provenance, not as recommendations.
+
+No entries were physically tested during this research. We welcome model-, carrier-, and software-build-specific test results.
 
 ---
 
