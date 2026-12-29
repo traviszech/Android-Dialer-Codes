@@ -9,7 +9,7 @@
 [![Duplicates](https://img.shields.io/badge/duplicate_entries-0-16a34a)](ANDROID_SECRET_CODES_MASTER_LIST.md)
 [![License](https://img.shields.io/badge/license-CC_BY_4.0-eab308)](LICENSE)
 
-[**Browse the catalog**](ANDROID_SECRET_CODES_MASTER_LIST.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
+[**Browse the catalog**](ANDROID_SECRET_CODES_MASTER_LIST.md) · [**Discover codes on your phone**](tools/README.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
 </div>
 
@@ -29,6 +29,7 @@ The catalog includes local Android secret codes, manufacturer keystrings, networ
 | [Manufacturer-specific entries](ANDROID_SECRET_CODES_MASTER_LIST.md#ii-manufacturer-specific-engineering-and-diagnostic-codes) | Google Pixel, ASUS, Xiaomi, OnePlus, LG, Huawei, Honor, Motorola, and more |
 | [Network supplementary service codes](ANDROID_SECRET_CODES_MASTER_LIST.md#iii-network-supplementary-service-mmi-codes) | Carrier-dependent call management |
 | [Research sources](ANDROID_SECRET_CODES_MASTER_LIST.md#research-sources) | Sources used in the verification audit |
+| [Discover codes on your phone](tools/README.md) | SecretCodes extractor, USB/wireless ADB, Windows/Bash, and local catalog comparison |
 | [Contribution guide](CONTRIBUTING.md) | How to report findings and submit corrections |
 | [Changelog](CHANGELOG.md) | Catalog and documentation revision history |
 
@@ -44,6 +45,14 @@ The catalog includes local Android secret codes, manufacturer keystrings, networ
 The scope has been expanded **beyond Samsung** to include Google, Xiaomi, LG, and many other manufacturers, aiming for a truly universal resource.
 
 ---
+
+## 🔎 Discover codes on your Android device
+
+Help expand the catalog with **[SecretCodes](tools/README.md)**, created by [Douglas Fresh Habian / Fresh Forensics, LLC](https://github.com/DouglasFreshHabian/SecretCodes). Our [companion fork](https://github.com/traviszech/SecretCodes) supports USB and wireless ADB, Bash and Windows batch scripts, and CSV/JSON exports. No root is required on supported devices.
+
+Extract candidate package authorities from your own or authorized devices, use the local comparison helper to identify possible additions, and submit reviewed findings for inclusion. Extraction alone does not prove a code works, and not every firmware/carrier code is discoverable this way.
+
+**[Get started with the extractor and submission workflow](tools/README.md)** · [Report a finding](https://github.com/traviszech/Android-Dialer-Codes/issues/new?template=code-report.md)
 
 ## How to use the catalog
 

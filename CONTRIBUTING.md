@@ -15,6 +15,12 @@ Thank you for helping improve the catalog maintained by Travis L. Zech. The aim 
 > [!WARNING]
 > Do not test unknown or destructive commands simply to establish what they do. Firmware, reset, radio configuration, USB routing, network personalization and other settings may have serious consequences. A successful menu launch is not proof that every setting inside it is safe or authorized.
 
+## Discover codes with SecretCodes
+
+Use the [companion extraction and comparison workflow](tools/README.md) to find potential new codes from an Android device you own or are authorized to service. SecretCodes supports USB and wireless ADB, Linux/Bash and Windows, and CSV or JSON exports. The catalog includes an optional local comparison helper.
+
+When reporting a candidate from the extractor, include the package name, exact authority or candidate wrapper, device model and build, and any independently reviewed evidence of the actual `android_secret_code` registration. The current extractor can report unrelated package authorities; mark unconfirmed candidates as such. Do not claim that a registration establishes actual device behavior or safe execution. Review output for private values before sharing, and never upload raw exports. Do not add duplicate sequences: update existing compatibility evidence instead.
+
 ## What makes a useful submission?
 
 | Field | What to include |

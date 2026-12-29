@@ -2,6 +2,14 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — SecretCodes companion integration
+
+- Linked Douglas Fresh Habian's SecretCodes utility through the maintainer's fork and pinned companion submodule, preserving original attribution and keeping software separate from the catalog license.
+- Added a USB/wireless ADB workflow for Bash and Windows with structured exports, an original offline CSV/JSON comparison helper, and a reviewed contribution workflow.
+- Documented the extractor's authority-filtering limitations; registrations and candidate matches are not proof of working codes.
+- Updated README, master navigation, contribution guide and issue template. Added local-export ignore rules. No automatic upload or code execution.
+- Catalog remains at 212 entries; no existing code row was changed.
+
 ## 2026-12-29 — Web research and catalog expansion
 
 - Added 57 distinct exact code strings; the catalog grew from 155 to 212.

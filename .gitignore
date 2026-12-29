@@ -1,0 +1,6 @@
+# SecretCodes exports and local comparison reports
+Secret_Codes_*.csv
+Secret_Codes_*.json
+Secret_Codes_*.txt
+secretcodes-candidates.md
+__pycache__/

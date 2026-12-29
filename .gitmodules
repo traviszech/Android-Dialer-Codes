@@ -1,0 +1,3 @@
+[submodule "tools/SecretCodes"]
+	path = tools/SecretCodes
+	url = https://github.com/traviszech/SecretCodes.git

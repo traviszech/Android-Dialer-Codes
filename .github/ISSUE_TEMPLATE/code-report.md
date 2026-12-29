@@ -15,6 +15,7 @@ assignees: ''
 - [ ] New entry
 - [ ] Verification of an existing entry
 - [ ] Additional compatibility information
+- [ ] SecretCodes extraction candidate (not functionally verified)
 
 ## Device and software
 
@@ -33,7 +34,7 @@ Describe what happened, including any error or unsupported response. If this is 
 
 ## Evidence
 
-Link the relevant public documentation, source, or redacted observation.
+Link the relevant public documentation, source, or redacted observation. If using [SecretCodes](https://github.com/traviszech/Android-Dialer-Codes/blob/main/tools/README.md), provide the package name and state whether the actual `android_secret_code` registration was confirmed. Do not attach raw exports; unrelated authorities may be present.
 
 ## Risk or limitations
 

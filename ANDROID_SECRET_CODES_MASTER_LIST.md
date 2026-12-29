@@ -14,6 +14,7 @@ A categorized, deduplicated reference of Android dialer sequences, MMI (Man-Mach
 | [Manufacturer-specific codes](#ii-manufacturer-specific-engineering-and-diagnostic-codes) | Brand-specific codes and service menus |
 | [Network supplementary services](#iii-network-supplementary-service-mmi-codes) | Carrier MMI requests for call management |
 | [Research sources](#research-sources) | Linked standards, manuals, technical documentation, and reports |
+| [Discover codes on your phone](tools/README.md) | SecretCodes ADB extractor and local comparison workflow |
 | [Contribution guide](CONTRIBUTING.md) | Submit corrections, new codes, or model/build-specific verification |
 | [Change history](CHANGELOG.md) | Repository updates and historical revisions |
 
