@@ -111,8 +111,16 @@ To test the IMEI information screen on one authorized phone:
 python tools/test_dialpad.py --execute --code '*#06#' --prepare-seconds 15
 ```
 
-Type `TEST` only when ready. After launch, open the keypad and clear any existing digits before the countdown expires. The script requires an idle dialer with an accessible, empty digit field and all twelve unambiguous keypad keys. It checks the foreground app, key layout and entered prefix before each tap; an unfamiliar layout causes it to stop rather than guess. Stay on that screen until the sequence is completed. The program reads the foreground activity afterward, not the result-screen hierarchy or a screenshot. An unchanged activity may still show a dialog. Observe the result yourself, then return to Termux to answer the prompt. Do not share IMEI information.
+Type `TEST` only when ready. After launch, open the keypad and clear any existing digits before the countdown expires. The script requires an idle dialer with an accessible, empty digit field and all twelve unambiguous keypad keys. In standard mode it checks the foreground activity, key layout and entered prefix before each tap; an unfamiliar layout causes it to stop rather than guess. The original empty keypad is checked before the first tap. Stay on that screen until the sequence is completed. The program reads the foreground activity afterward, not the result-screen hierarchy or a screenshot. An unchanged activity may still show a dialog. Observe the result yourself, then return to Termux to answer the prompt. Do not share IMEI information.
+
+### Optional fast mode
+
+```bash
+python tools/test_dialpad.py --execute --code '*#06#' --fast
+```
+
+Fast mode keeps the 250 ms intentional pause between taps, confirms the first entered digit and the full prefix immediately before the final key, and checks the foreground activity before every tap. It skips UI hierarchy dumps for intermediate digits and reuses the verified coordinates there. Actual intervals include ADB overhead; fast mode has less intermediate verification than standard mode. It remains restricted to the same allowlisted codes, OEM role checks, and interactive approval. Do not touch or rotate the device during testing. Standard mode remains the default.
 
 Optional `--report dialpad-test.json` writes a new local JSON file with the exact approved code, before/after activity names and user-reported outcome. It excludes serials, IMEIs and result screen contents. No automatic uploads occur. Temporary pre-tap UI hierarchy dumps are removed from the device; never test while displaying unrelated private content.
 
-The tool was tested with a simulated ADB target. Real-device layout support and whether the diagnostic handler triggers remain unverified.
+Standard mode was successfully tested by the maintainer with the `*#06#` information code on a Samsung Galaxy S21 Ultra (SM-G998U, Android 15), with Samsung Phone selected as default, via wireless ADB from another Android device. Fast mode has passed offline tests but has not yet been physically tested.

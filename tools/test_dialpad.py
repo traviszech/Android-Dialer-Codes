@@ -263,6 +263,32 @@ def eligible_codes(path):
             if hosts is None or code.replace("*", "").replace("#", "") in hosts]
 
 
+def enter_approved_code(device, code, original, package, before, fast=False):
+    """Enter one fixed allowlisted code on an already-validated empty dialpad."""
+    if code not in APPROVED:
+        raise ValueError("Code is not approved for this test.")
+    prefix = ""
+    for index, digit in enumerate(code):
+        # An activity change invalidates the originally verified keypad.
+        if device.foreground() != before:
+            raise RuntimeError("Dialer activity changed; stopped before remaining taps.")
+        # Standard checks each prefix. Fast checks the initial digit and
+        # the entire prefix before the final #, avoiding middle-digit dumps.
+        # The initial empty field and keypad were validated by the caller.
+        verify = index > 0 and (not fast or index == 1 or index == len(code) - 1)
+        if verify:
+            hierarchy = device.hierarchy()
+            if keypad(hierarchy, package) != original:
+                raise RuntimeError("Keypad layout changed; stopped before remaining taps.")
+            if dialed_digits(hierarchy, package) != prefix:
+                raise RuntimeError("Dialed prefix differs from the approved sequence; stopped.")
+        x, y = original[digit]
+        device.shell("input", "tap", str(x), str(y))
+        prefix += digit
+        if index < len(code) - 1:
+            time.sleep(0.25)
+
+
 def execute(args):
     device = Device(args.serial)
     label, manufacturer = APPROVED[args.code]
@@ -273,6 +299,9 @@ def execute(args):
         raise RuntimeError("This approved code is restricted to Samsung devices.")
     print("Target device: {} {}. Dialer: {}.".format(actual_manufacturer, model, package))
     print("Test: {} ({}).".format(args.code, label))
+    print("Mode: {}.".format("fast" if args.fast else "standard"))
+    if args.fast:
+        print("Fast mode checks the first digit and the full prefix before the final key; middle taps reuse the initial keypad coordinates. Keep the screen untouched.")
     print("End any active call before starting. The test opens the dialer.")
     print("After launch you have {} seconds to show the keypad and clear its digits.".format(args.prepare_seconds))
     print("Then keep the phone unlocked and do not interact during automated taps.")
@@ -290,22 +319,7 @@ def execute(args):
     if dialed_digits(hierarchy, package) != "":
         raise RuntimeError("The keypad is not empty; refusing to tap.")
     print("Verified an empty dialpad and all twelve keypad positions. Entering one approved sequence...")
-    prefix = ""
-    for digit in args.code:
-        if device.foreground().split("/", 1)[0] != package:
-            raise RuntimeError("Dialer lost foreground; stopped before remaining taps.")
-        # Revalidate the keypad before each tap, so an unexpected screen,
-        # overlay, rotation, or layout change cannot silently reuse coordinates.
-        hierarchy = device.hierarchy()
-        current = keypad(hierarchy, package)
-        if current != original:
-            raise RuntimeError("Keypad layout changed; stopped before remaining taps.")
-        if dialed_digits(hierarchy, package) != prefix:
-            raise RuntimeError("Dialed prefix differs from the approved sequence; stopped.")
-        x, y = current[digit]
-        device.shell("input", "tap", str(x), str(y))
-        prefix += digit
-        time.sleep(0.25)
+    enter_approved_code(device, args.code, original, package, before, args.fast)
 
     time.sleep(1)
     after = device.foreground()
@@ -316,7 +330,8 @@ def execute(args):
     response = input("Observed diagnostic screen? [y/n/u (unsure)]: ").strip().casefold()
     observed = {"y": "triggered", "n": "not_triggered"}.get(response, "unknown")
     if args.report:
-        report = {"code": args.code, "before_activity": before, "after_activity": after,
+        report = {"code": args.code, "mode": "fast" if args.fast else "standard",
+                  "before_activity": before, "after_activity": after,
                   "observation": observed}
         with args.report.open("x", encoding="utf-8") as stream:
             json.dump(report, stream, indent=2)
@@ -333,6 +348,7 @@ def main():
     parser.add_argument("--code", choices=APPROVED, default="*#06#", help="One exact approved code")
     parser.add_argument("--serial", help="ADB target serial or connected wireless endpoint")
     parser.add_argument("--execute", action="store_true", help="Enable one test, with interactive confirmation.")
+    parser.add_argument("--fast", action="store_true", help="Skip middle-digit UI dumps; validate first digit and pre-final prefix.")
     parser.add_argument("--prepare-seconds", type=int, choices=range(2, 61), default=12,
                         metavar="2-60", help="Seconds to open/clear the keypad after launch (default 12).")
     parser.add_argument("--report", type=Path, help="Optional new local JSON result file (no identifiers).")

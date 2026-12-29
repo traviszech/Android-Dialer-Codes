@@ -2,6 +2,12 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — Fast dialpad mode and physical verification
+
+- Maintainer successfully triggered the approved IMEI information code on a Samsung Galaxy S21 Ultra (SM-G998U, Android 15) via individual ADB keypad taps using the stock Samsung Phone app as default. No IMEI values were collected.
+- Added optional `--fast` mode with 250 ms pauses, first-digit and pre-final-prefix verification, and foreground activity checks. Middle-digit UI hierarchy dumps are skipped. Standard mode remains default, and the same fixed allowlist and interactive approval apply.
+- Six offline regression tests passed for fast/standard check scheduling, incorrect prefix, activity changes and unknown-code rejection. Fast physical retest is pending.
+
 ## 2026-12-29 — OEM-only dialpad testing
 
 - Samsung field test entered the approved sequence in Google Phone, which was selected as the default but was not the phone's original manufacturer dialer. Restrict testing to the mapped system OEM phone app (Samsung Phone on Samsung; system Google Phone on Motorola), check the actual active user's default Phone role and resolve/launch that exact package. No automatic role changes or fallback.
