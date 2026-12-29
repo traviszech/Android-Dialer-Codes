@@ -1,9 +1,9 @@
 # 📱 Android Secret Codes (MMI/USSD/Dialer Codes) Master List
 
-A categorized, deduplicated reference of Android dialer sequences, MMI (Man-Machine Interface), USSD, manufacturer-specific diagnostics, hidden menus, and testing tools. Entries are reported by the original list and subsequently contributed source files; device-level behavior has not been independently verified.
+A categorized, deduplicated reference of Android dialer sequences, MMI (Man-Machine Interface), USSD, manufacturer-specific diagnostics, hidden menus, and testing tools. Entries originate from the original list, contributed source files and subsequent web research; device-level behavior has not been independently verified except where a firsthand observation is attributed.
 
 > [!IMPORTANT]
-> **155 catalog entries • 56 research references • 0 duplicate entries.** This is a reference catalog, not a guaranteed list of executable commands. Review the risk and evidence columns before using any entry.
+> **212 catalog entries • 74 research references • 0 duplicate entries.** This is a reference catalog, not a guaranteed list of executable commands. Review the risk and evidence columns before using any entry.
 
 ## Catalog navigation
 
@@ -55,19 +55,21 @@ All **155** previously catalogued input strings/templates have been reviewed aga
 
 | Evidence status | Entries | Meaning |
 | :--- | ---: | :--- |
-| Documented | 26 | A relevant standard, official software or vendor/carrier documentation, or a model-specific service manual supports the definition (sometimes a template rather than an executable string). |
-| Reported | 62 | Public technical or community reports, including firsthand maintainer observations, describe this exact form; not equivalent to independent device testing or OEM certification. |
-| Firmware only | 10 | Exact keystring appears in a community-published firmware excerpt; the registration or target package is evidence of existence, not proof of the claimed operation or accessibility. |
+| Documented | 49 | A relevant standard, official software or vendor/carrier documentation, or a model-specific service manual supports the definition (sometimes a template rather than an executable string). |
+| Reported | 76 | Public technical or community reports, including firsthand maintainer observations, describe this exact form; not equivalent to independent device testing or OEM certification. |
+| Firmware only | 30 | Exact keystring appears in a community-published firmware excerpt; the registration or target package is evidence of existence, not proof of the claimed operation or accessibility. |
 | Unverified | 57 | Exact spelling or claimed functionality could not be substantiated; references, where supplied, are comparisons or context, **not** evidence that the entry works. |
-| **Total** | **155** | No source-code strings removed or silently corrected. |
+| **Total** | **212** | All original strings retained; 57 new exact strings added. |
 
 **2026-12-29 update:** One firmware-only entry was promoted to Reported after firsthand maintainer verification of the diagnostics-menu launch on Galaxy A16 and Galaxy A03s. The original research audit did not include physical testing; this observation is separately attributed.
+
+**2026-12-29 expansion:** Compared the 155-entry catalog with OEM support pages, service instructions, AOSP/3GPP references, carrier documentation, technical reports and a community-published Samsung factory-test XML. Added 57 distinct exact strings (23 Documented, 14 Reported, 20 Firmware only), without removing or modifying the existing records. Added 18 named research references. No new code was physically executed; applicability remains model/build/carrier dependent.
 
 Risk: **View** = information display; **Test** = diagnostic action; **Mixed** = may expose writable settings or sensitive information; **Change** = modifies settings, logging or network service; **Destructive** = possible data loss/reset; **Unknown** = actual effect not established. No category guarantees safety.
 
 ### Data provenance
 
-- All 155 distinct source strings/templates from the prior master are retained once. Reported syntax errors are explicitly identified; documented alternatives appear in the definitions for comparison, not as additional rows.
+- All 155 distinct source strings/templates from the prior master are retained once, along with 57 independently sourced additional strings (including supported alternatives to earlier unverified spellings). Reported syntax errors remain explicitly identified; exact variants remain separate records.
 - The Import column retains the contributed filenames where available (source labels, not files in this repository). The [pre-audit master list](https://github.com/traviszech/Android-Dialer-Codes/blob/d7117e8403da65465b193ac75918bc69398236b8/ANDROID_SECRET_CODES_MASTER_LIST.md) preserves the original wording and detailed contributor claims.
 - AOSP secret-code dispatch uses a specific syntax; manufacturer keystrings, Calculator passwords, carrier MMI/USSD, and templates are different mechanisms. See [Android dialer source][dial] and [3GPP MMI standard][std].
 - Model, carrier, region, dialer, and build can block or change behavior. Engineering menu access does not establish ADB access or service authorization.
@@ -83,10 +85,10 @@ For a known sequence, use your browser’s Find command to search the exact code
 
 | Browse by risk | Entries |
 | :--- | ---: |
-| [Information and status](#information-and-status) | 16 |
-| [Hardware and diagnostic tests](#hardware-and-diagnostic-tests) | 16 |
-| [Engineering and mixed-access menus](#engineering-and-mixed-access-menus) | 16 |
-| [Configuration-changing commands](#configuration-changing-commands) | 17 |
+| [Information and status](#information-and-status) | 24 |
+| [Hardware and diagnostic tests](#hardware-and-diagnostic-tests) | 28 |
+| [Engineering and mixed-access menus](#engineering-and-mixed-access-menus) | 24 |
+| [Configuration-changing commands](#configuration-changing-commands) | 18 |
 | [Reset and destructive operations](#reset-and-destructive-operations) | 10 |
 | [Unknown or unresolved behavior](#unknown-or-unresolved-behavior) | 38 |
 
@@ -112,6 +114,14 @@ Readouts for identity, firmware, device status, and network information.
 | `*#9999#` | Samsung factory software-version display reported for T-Mobile builds (AP/CP/FTA software identifiers); not necessarily universal. | View | **Reported** | [ftl][ftl], [ftl2][ftl2] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
 | `*#32489#` | Legacy service-mode ciphering information screen, reporting cellular encryption status where supported; not a means of decrypting traffic. | View | **Reported** | [guru][guru], [tech][tech] | 2.txt, 3.txt, 4.txt, To Add.txt |
 | `*#7465625#` | Legacy phone personalization/network-lock status screen; can display lock categories but does not unlock a phone. | View | **Reported** | [guru][guru], [gsmforum][gsmforum] | 5.txt |
+| `*#5238973#` | Samsung factory-test XML identifies a screen for the installed LCD/display type. | View | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#99732#` | Samsung factory-test XML identifies build timestamp and change-list information; not necessarily device manufacture date. | View | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#877#` | Registered factory-test entry for viewing touch-panel test results. | View | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#1105#` | Registered Samsung factory-test entry for viewing recorded failure history; not a complete component-health assessment. | View | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#7547#` | Samsung factory-test XML describes viewing test-history records stored in nonvolatile memory. | View | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#272447#` | Registered Samsung AP-chip test information, including silicon characterization fields (PVS and IDDQ); model-dependent. | View | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#3282*727336#` | Reported legacy Samsung screen for system, storage and data-usage information. Do not assume the same fields on modern Galaxy builds. | View | **Reported** | [pdf][pdf] | Web research (2026-12-29) |
+| `*#*#8255#*#*` | Historic Google Talk service monitor shortcut on early Android/Google apps. Google Talk is retired; current availability is not established. | View | **Reported** | [askvg][askvg] | Web research (2026-12-29) |
 
 [Back to Samsung code index](#samsung-code-index) · [Back to catalog navigation](#catalog-navigation)
 
@@ -137,6 +147,18 @@ Diagnostic operations on device hardware or services.
 | `*#8928378#` | Samsung Ultra-Wideband (UWB) diagnostic/ranging application on devices with compatible hardware; not a generic cellular ranging test. | Test | **Reported** | [uwb][uwb], [a56][a56] | 1.txt, 4.txt, 5.txt, To Add.txt |
 | `*#*#7262626#*#*` | Legacy Android field-test shortcut reported for some devices; ASUS-specific support and exact diagnostic fields are not established. | Test | **Reported** | [guide][guide] | Prior master list |
 | `*#*#88#*#*` | Opens a Samsung diagnostics/test menu on supported models. **Maintainer-verified:** Travis L. Zech confirms this exact sequence works on Galaxy A16 and Galaxy A03s, as well as other unspecified Samsung models (reported 2026-12-29). Published firmware tables also register this keystring with Samsung's factory-keystring handler on a manufacturer-specific build category. The maintainer suspects a MediaTek chipset association: [Galaxy A03s uses MediaTek Helio P35](https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/spec-sheet/Galaxy-A03s-Series-Spec-Sheet-Generic.pdf), while [Galaxy A16 variants use MediaTek Helio G99, Dimensity 6300, or Exynos 1330](https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf#page=185). The maintainer further reports that non-Qualcomm Samsung devices encountered in his repair work appear to favor this code, while Qualcomm-based devices encountered used the `*#0*#` diagnostic code. This is a field-observed pattern, not a verified rule; individual Exynos and Unisoc models and the tested A16 variant have not been identified. Factory firmware may also determine availability. Specific menu functions, firmware builds, carrier variants, and broader compatibility remain unverified. | Test | **Reported** | [a56][a56], [note][note]; maintainer firsthand report (2026-12-29) | 1.txt, 4.txt, To Add.txt |
+| `*#4378873#` | Samsung factory-test XML identifies a gesture sensor readout and direction test on devices with that hardware. | Test | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#1004#` | Factory-test XML lists a speaker test using several audio samples to check left/right or stereo output. | Test | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#7736#` | Registered Samsung S Pen detection/count test; requires compatible digitizer hardware. | Test | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#77368378#` | Registered Samsung S Pen grid test with position and pressure readouts. | Test | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#77361379#` | Registered S Pen diagnostic with accuracy, pressure, straightness and hover test options. | Test | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#3736#` | Registered Samsung S Pen accuracy/pressure and line-detection tests. | Test | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#46837#` | Registered touch-panel sensitivity test for use with gloves on applicable hardware. | Test | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#80#` | Registered Samsung touch-panel electrical-noise test; actual device availability unknown. | Test | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#0775#` | Registered Samsung receiver and speaker test with multiple tone frequencies. | Test | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#4327#` | Registered Samsung HDCP check; exact interface and applicable outputs not established. | Test | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#2664#` | Legacy Samsung touch-screen pointer-location/response test. Distinct exact spelling from the wrapped Android code. | Test | **Reported** | [ftl][ftl], [pdf][pdf] | Web research (2026-12-29) |
+| `*#*#1472365#*#*` | Reported early Android GPS diagnostic shortcut; underlying hardware and firmware determine availability. | Test | **Reported** | [askvg][askvg] | Web research (2026-12-29) |
 
 [Back to Samsung code index](#samsung-code-index) · [Back to catalog navigation](#catalog-navigation)
 
@@ -162,6 +184,14 @@ Menus that may expose diagnostic information, logging, or configuration changes.
 | `*#7412365#` | Legacy Samsung camera firmware/version menu; do not initiate firmware updates merely to check versions. | Mixed | **Reported** | [guru][guru] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
 | `*#7412365*` | Exact Samsung keystring routes to the factory camera package; camera module/version functionality is plausible but exact screen not confirmed. | Mixed | **Firmware only** | [a56][a56], [note][note] | 1.txt, 4.txt, To Add.txt |
 | `*#3214789650#` | Location-based-services (LBS) test mode on older Samsung firmware for positioning diagnostics. | Mixed | **Reported** | [tech][tech], [guru][guru] | 5.txt |
+| `*#0842#` | Legacy Samsung vibration and service LED test; factory XML also describes adjustable test values. Distinct from the wrapped Android sequence. | Mixed | **Reported** | [ftl][ftl], [wikigain][wikigain] | Web research (2026-12-29) |
+| `*#7769#` | Reported legacy Samsung proximity sensor menu. The factory XML describes threshold adjustment as well as sensor readouts; changing values may affect screen behavior. | Mixed | **Reported** | [ftl][ftl], [wikigain][wikigain] | Web research (2026-12-29) |
+| `*#22235#` | Registered Samsung accelerometer X/Y/Z readout and calibration menu; calibration can change sensor behavior. | Mixed | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#435517#` | Registered Samsung grip sensor selection and calibration menu; writable calibration may be present. | Mixed | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#86824#` | Registered Samsung touch-key firmware information and sensitivity menu; firmware update and sensitivity options are listed. | Mixed | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#8778378#` | Registered Samsung touch-panel/hover test with data output to storage; may create logs. | Mixed | **Firmware only** | [ftl][ftl] | Web research (2026-12-29) |
+| `*#526#` | Reported legacy Samsung WLAN engineering mode. May expose radio test controls; not a general Wi-Fi troubleshooting screen. | Mixed | **Reported** | [pdf][pdf] | Web research (2026-12-29) |
+| `*#*#759#*#*` | Reported Google RLZ debugging interface on some GMS devices; may display identifiers and app-installation information. Availability and options depend on software. | Mixed | **Reported** | [iqoo][iqoo], [diagnose][diagnose] | Web research (2026-12-29) |
 
 [Back to Samsung code index](#samsung-code-index) · [Back to catalog navigation](#catalog-navigation)
 
@@ -188,6 +218,7 @@ Entries that request a change to device settings, logging, or service behavior.
 | `*#88277*66#` | Exact keystring registered on Samsung firmware; contributor describes Galaxy Store debug enable. Switch target and effects not independently confirmed. | Change | **Firmware only** | [a56][a56], [note][note] | 1.txt, 4.txt, 5.txt, To Add.txt |
 | `*#22558463#` | Resets the Galaxy call-duration usage counter on reported firmware. Does not erase call records or alter carrier billing records. | Change | **Reported** | [tech][tech], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
 | `*#88277*633#` | Exact Samsung keystring registered; contributor reports Galaxy Store debug disable. Switch target and effect not independently established. | Change | **Firmware only** | [a56][a56], [note][note] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `*#*#2432546#*#*` | Legacy Android Google check-in request (CHECKIN), documented in an older technical guide; requests a service check-in and does not guarantee an OTA update. Modern support unknown. | Change | **Documented** | [ccn][ccn] | Web research (2026-12-29) |
 
 [Back to Samsung code index](#samsung-code-index) · [Back to catalog navigation](#catalog-navigation)
 
@@ -278,6 +309,7 @@ Browse: Google Pixel · ASUS · Xiaomi · OnePlus / Realme · LG · Huawei / Hon
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `*#*#7287#*#*` | Google Pixel Repair Diagnostics application for hardware/function checks before or after repair; supported on Pixel 3 and later with internet access. | Test | **Documented** | [pixel][pixel] | Prior master list |
 | `*#*#2845#*#*` | Claimed Pixel radio-interface-layer test; no reliable source confirms this exact Pixel code. Official diagnostics are documented separately. Do not assume a radio test is available. | Unknown | **Unverified** | [pixel][pixel] | Prior master list |
+| `*#*#7465625#*#*` | Google-documented Pixel SIM-status refresh after the original carrier has already removed a SIM lock; does not independently remove a carrier lock. | Change | **Documented** | [pixelSim][pixelSim] | Web research (2026-12-29) |
 
 ### ASUS (Zenfone / ROG Phone)
 
@@ -294,6 +326,9 @@ Browse: Google Pixel · ASUS · Xiaomi · OnePlus / Realme · LG · Huawei / Hon
 | `*#*#6485#*#*` | Xiaomi battery/charging information page with firmware-dependent voltage, cycle or health fields; not a universally standardized battery-health measurement. | View | **Reported** | [battery][battery] | Prior master list |
 | `*#*#86583#*#*` | Toggles Xiaomi VoLTE carrier-eligibility checking. It does not itself provision IMS service or guarantee carrier VoLTE support. | Change | **Documented** | [volte][volte] | Prior master list |
 | `##6484##` | Compressed CIT spelling; Xiaomi's documentation gives the fully delimited sequence in the separate entry. | Unknown | **Unverified** | [xiaomi][xiaomi], [dial][dial] | 2.txt, 3.txt |
+| `*#*#64663#*#*` | Xiaomi-documented hardware detection/CIT entry on supported phones, including POCO M5 and Mi 11 Pro; alternative to the 6484 code. | Test | **Documented** | [xiaomi][xiaomi], [poco][poco] | Web research (2026-12-29) |
+| `*#66*#` | Xiaomi support documents this alternate hardware detection shortcut on some models; exact star placement matters. | Test | **Documented** | [xiaomi][xiaomi] | Web research (2026-12-29) |
+| `*#*#869434#*#*` | Xiaomi-documented Wi-Fi calling/VoWiFi control shortcut on supported builds, including Redmi Note 9T. May change availability of Wi-Fi calling settings; carrier provisioning is still required. | Change | **Documented** | [miWifi][miWifi] | Web research (2026-12-29) |
 
 ### OnePlus / Realme
 
@@ -303,6 +338,9 @@ Browse: Google Pixel · ASUS · Xiaomi · OnePlus / Realme · LG · Huawei / Hon
 | `*#*#2947322243#*#*` | Reported OnePlus internal-storage wipe command. Device/OS applicability and potential confirmation are not established; treat as destructive. | Destructive | **Reported** | [oneplus][oneplus] | Prior master list |
 | `##2346579##` | Unverified shortened OnePlus diagnostic-looking code; no credible independent evidence establishes specific functionality. | Unknown | **Unverified** | [oneplus][oneplus], [dial][dial] | 2.txt, 3.txt |
 | `*#*#2346579#*#*` | Claimed OnePlus diagnostic/engineering shortcut; exact code not substantiated by reliable public documentation. | Unknown | **Unverified** | [oneplus][oneplus] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `*#800#` | Reported OnePlus/OPPO feedback and diagnostic log collection tool; regional restrictions apply. Logs and screen recordings can contain personal information. | Mixed | **Reported** | [opFeedback][opFeedback], [oneFeedback][oneFeedback] | Web research (2026-12-29) |
+| `*#6776#` | Reported detailed software version readout on OnePlus phones (including OnePlus 12); may show build and region identifiers. | View | **Reported** | [oneCodes][oneCodes], [oneVersion][oneVersion] | Web research (2026-12-29) |
+| `*#888#` | Reported OnePlus PCB/hardware version or serial information screen; may display device identifiers. | View | **Reported** | [oneCodes][oneCodes], [diagnose][diagnose] | Web research (2026-12-29) |
 
 ### LG
 
@@ -341,6 +379,15 @@ Browse: Google Pixel · ASUS · Xiaomi · OnePlus / Realme · LG · Huawei / Hon
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `*#*#737378423#*#*` | Likely transcription error; the documented older Xperia SERVICE shortcut is *#*#7378423#*#*, with service info, tests and settings. Supplied digits differ. | Unknown | **Unverified** | [sony][sony] | 1.txt, 4.txt, 5.txt, To Add.txt |
 | `##737378423##` | Compressed and likely mistyped Xperia service-menu code; source confirms different digits and delimiters. Not established as executable. | Unknown | **Unverified** | [sony][sony], [dial][dial] | 2.txt, 3.txt |
+| `*#*#7378423#*#*` | Sony Xperia Z1 service-test manual identifies this exact service-menu entry. Supported older Xperia devices may expose status, component tests and calibration/settings options. | Mixed | **Documented** | [sonyManual][sonyManual], [sony][sony] | Web research (2026-12-29) |
+
+### HTC
+
+Vendor-documented self-tests on supported HTC Android devices.
+
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#*#3424#*#*` | HTC-documented self-diagnostic tool for hardware checks such as audio, backlight, touchscreen and sensors; supported models include HTC 10 and U12 life. | Test | **Documented** | [htc][htc] | Web research (2026-12-29) |
 
 ### Vivo
 
@@ -348,6 +395,7 @@ Browse: Google Pixel · ASUS · Xiaomi · OnePlus / Realme · LG · Huawei / Hon
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `##225##` | Compressed calendar-information spelling in some secondary lists; exact dialer interpretation unverified. | Unknown | **Unverified** | [calendar][calendar], [cash][cash] | 2.txt, 3.txt |
 | `*#*#225#*#*` | Calendar diagnostics on supported Android/GMS devices, displaying event/calendar counts; not Vivo-specific and unrelated to ADB enablement. | View | **Reported** | [calendar][calendar], [fcm][fcm] | 1.txt, 4.txt, 5.txt, To Add.txt |
+| `*#558#` | Reported vivo/iQOO outgoing-quality-control (OQC) hardware test menu; available checks and firmware restrictions vary. | Test | **Reported** | [vivoCodes][vivoCodes], [vivoCommunity][vivoCommunity] | Web research (2026-12-29) |
 
 ### Infinix / Tecno
 
@@ -366,6 +414,15 @@ Browse: Google Pixel · ASUS · Xiaomi · OnePlus / Realme · LG · Huawei / Hon
 
 ***
 
+### Google Fi (legacy service codes)
+
+Historically reported app-specific service commands; not standard network MMI codes. Current availability is not established.
+
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `*#*#344636#*#*` | Historically reported Project Fi network-information shortcut; app and carrier support may have changed since the original report. | View | **Reported** | [fi][fi] | Web research (2026-12-29) |
+| `*#*#34963#*#*` | Historically reported Project Fi activation/connection repair shortcut. May temporarily interrupt cellular service; use only under carrier guidance and do not assume modern support. | Change | **Reported** | [fi][fi] | Web research (2026-12-29) |
+
 ## III. Network Supplementary Service (MMI) Codes
 
 These requests depend on carrier implementation, subscriptions and network support. They are not hidden Android engineering menus.
@@ -382,6 +439,30 @@ These requests depend on carrier implementation, subscriptions and network suppo
 | `#004#` | Disables conditional forwarding without necessarily erasing registered forwarding destinations; may affect voicemail. | Change | **Documented** | [std][std], [gsm][gsm], [ims][ims] | 2.txt, 3.txt, 4.txt, To Add.txt |
 | `*#004#` | Interrogates combined conditional forwarding status; network implementation may reject aggregate queries. | View | **Documented** | [std][std], [gsm][gsm], [ims][ims] | 2.txt, 3.txt, 4.txt, To Add.txt |
 | `*#43#` | Interrogates network call-waiting status; unlike activation or deactivation, it does not request a settings change. | View | **Documented** | [std][std], [gsm][gsm], [ims][ims] | 2.txt, 3.txt, 4.txt, To Add.txt |
+| `*#61#` | Interrogates no-reply call forwarding and any reported forwarding destination or delay. | View | **Documented** | [std][std], [gsm][gsm], [ims][ims] | Web research (2026-12-29) |
+| `*#67#` | Interrogates call forwarding when busy; not the North American single-call caller-ID prefix *67. | View | **Documented** | [std][std], [gsm][gsm], [ims][ims] | Web research (2026-12-29) |
+| `*#002#` | Interrogates all call-forwarding categories where aggregate queries are supported. | View | **Documented** | [std][std], [gsm][gsm], [ims][ims] | Web research (2026-12-29) |
+| `*#30#` | Interrogates calling line identification presentation (CLIP) service status on supported networks. | View | **Documented** | [std][std], [gsm][gsm] | Web research (2026-12-29) |
+| `*#31#` | Interrogates calling line identification restriction (CLIR) status; does not change the caller-ID setting. | View | **Documented** | [std][std], [gsm][gsm], [ims][ims] | Web research (2026-12-29) |
+| `*#33#` | Interrogates barring of outgoing calls, subject to subscription/carrier support. | View | **Documented** | [std][std], [gsm][gsm] | Web research (2026-12-29) |
+| `*#331#` | Interrogates barring of outgoing international calls. | View | **Documented** | [std][std], [gsm][gsm] | Web research (2026-12-29) |
+| `*#332#` | Interrogates barring of outgoing international calls except those to the home country. | View | **Documented** | [std][std], [gsm][gsm] | Web research (2026-12-29) |
+| `*#35#` | Interrogates incoming call barring status. | View | **Documented** | [std][std], [gsm][gsm] | Web research (2026-12-29) |
+| `*#351#` | Interrogates barring of incoming calls while roaming. | View | **Documented** | [std][std], [gsm][gsm] | Web research (2026-12-29) |
+| `##21#` | Erases unconditional forwarding settings; supported by T-Mobile US and standardized MMI syntax. | Change | **Documented** | [std][std], [gsm][gsm], [tmo][tmo] | Web research (2026-12-29) |
+| `##61#` | Erases no-reply forwarding registration; may stop voicemail forwarding. | Change | **Documented** | [std][std], [gsm][gsm], [tmo][tmo] | Web research (2026-12-29) |
+| `##62#` | Erases unreachable forwarding registration; may stop voicemail forwarding. | Change | **Documented** | [std][std], [gsm][gsm], [tmo][tmo] | Web research (2026-12-29) |
+| `##67#` | Erases busy forwarding registration; may stop voicemail forwarding. | Change | **Documented** | [std][std], [gsm][gsm], [tmo][tmo] | Web research (2026-12-29) |
+| `##002#` | Erases all call-forwarding registrations on supporting networks; may disrupt voicemail and deliberate forwarding arrangements. | Change | **Documented** | [std][std], [gsm][gsm], [ims][ims] | Web research (2026-12-29) |
+
+### Carrier-specific test calls
+
+Carrier service short codes for test calls; implementation depends on the subscription and network.
+
+| Code | Researched definition / compatibility | Risk | Evidence | Sources | Import provenance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `#832` | Verizon US network test-call short code documented by the carrier. Requires compatible Verizon service and placing a call; not a local device test. | Test | **Documented** | [verizon][verizon] | Web research (2026-12-29) |
+
 
 ***
 
@@ -448,6 +529,25 @@ The reference links below include primary documentation, model-specific service 
 - [gsm][gsm] — src/java/com/android/internal/telephony/gsm/GsmMmiCode.java - platform/frameworks/opt/telephony - Git at Google
 - [ims][ims] — src/java/com/android/internal/telephony/imsphone/ImsPhoneMmiCode.java - platform/frameworks/opt/telephony - Git at Google
 
+- [askvg][askvg] — AskVG — early Android secret-code report (legacy GPS and Google Talk)
+- [wikigain][wikigain] — WikiGain — Samsung diagnostic and service code compilation
+- [iqoo][iqoo] — iQOO Community — Android custom dialer code report
+- [diagnose][diagnose] — DiagnoseMyPhone — Android dialer code reference
+- [ccn][ccn] — CCN-CERT — Android security technical guide, historical check-in sequence
+- [pixelSim][pixelSim] — Google Pixel Help — SIM-status refresh after carrier unlock
+- [poco][poco] — Xiaomi — POCO M5 hardware detection FAQ
+- [miWifi][miWifi] — Xiaomi — Redmi Note 9T Wi-Fi calling troubleshooting
+- [opFeedback][opFeedback] — OPPO Community — ColorOS feedback tool
+- [oneFeedback][oneFeedback] — OnePlus Community — regional feedback tool availability
+- [oneCodes][oneCodes] — Beebom Gadgets — OnePlus information and diagnostic codes
+- [oneVersion][oneVersion] — OnePlus Community — OnePlus 12 software-version screen report
+- [sonyManual][sonyManual] — Sony Xperia Z1 Test Instructions, service-test mode (manual mirror)
+- [vivoCodes][vivoCodes] — Beebom Gadgets — vivo OQC diagnosis code
+- [vivoCommunity][vivoCommunity] — vivo Community — vivo/iQOO test sequences
+- [fi][fi] — Google Fi Community — unofficial historical Project Fi dialer-code FAQ
+- [tmo][tmo] — T-Mobile US — self-service and call-forwarding short codes
+- [verizon][verizon] — Verizon US — pound and star codes, including test call
+
 [samsung]: https://www.samsung.com/za/support/mobile-devices/how-do-i-perform-a-hardware-test-on-my-samsung-galaxy-s5/
 [ftl]: https://github.com/wr3cckl3ss/system3/blob/main/factory_ftl_default.xml
 [tech]: https://technastic.com/samsung-secret-codes/
@@ -504,3 +604,21 @@ The reference links below include primary documentation, model-specific service 
 [zte]: https://www.ubuntusway.com/Service%20Manuals/ZTE/C230/C230.pdf#page=5
 [gsm]: https://android.googlesource.com/platform/frameworks/opt/telephony/%2B/master/src/java/com/android/internal/telephony/gsm/GsmMmiCode.java
 [ims]: https://android.googlesource.com/platform/frameworks/opt/telephony/%2B/master/src/java/com/android/internal/telephony/imsphone/ImsPhoneMmiCode.java
+[askvg]: https://www.askvg.com/google-android-hidden-secret-codes/
+[wikigain]: https://www.wikigain.com/wp-content/uploads/2022/11/Samsung-Secret-Codes.pdf#page=3
+[iqoo]: https://community.iqoo.com/in/thread/14692
+[diagnose]: https://www.diagnosemyphone.com/secret-codes/android
+[ccn]: https://www.ccn-cert.cni.es/en/pdf/guias/series-ccn-stic/guias-de-acceso-publico-ccn-stic/11-ccn-stic-453-seguridad-en-android/file.html#page=11
+[pixelSim]: https://support.google.com/pixelphone/answer/7107188?hl=en
+[poco]: https://www.mi.com/global/support/faq/details/KA-11604/
+[miWifi]: https://www.mi.com/pk/support/faq/details/KA-92746/
+[opFeedback]: https://community.oppo.com/thread/2025633407572115457
+[oneFeedback]: https://community.oneplus.com/thread/2247029004051677186
+[oneCodes]: https://gadgets.beebom.com/guides/oneplus-secret-codes-list
+[oneVersion]: https://community.oneplus.com/thread/1733980920295194629
+[sonyManual]: https://www.manualslib.com/manual/2458229/Sony-Xperia-Z1.html?page=8
+[vivoCodes]: https://gadgets.beebom.com/guides/vivo-phone-check-codes-list
+[vivoCommunity]: https://bbs.vivo.com.cn/newbbs/thread/37736409
+[fi]: https://support.google.com/fi/thread/213718/unofficial-faqs-project-fi-dialer-codes?hl=en
+[tmo]: https://www.t-mobile.com/support/plans-features/self-service-short-codes/
+[verizon]: https://www.verizon.com/support/pound-star-codes/

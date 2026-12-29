@@ -2,6 +2,15 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — Web research and catalog expansion
+
+- Added 57 distinct exact code strings; the catalog grew from 155 to 212.
+- Added 23 documented codes, 14 reported codes, and 20 firmware-only codes; preserved all previous 155 rows verbatim.
+- Expanded Samsung display, touch, S Pen, audio, sensor and version diagnostics; added OEM-documented Xiaomi, HTC, Sony and Pixel shortcuts, OnePlus/OPPO and vivo references, historical Google Fi service codes, and standardized network MMI queries and erasure requests.
+- Added 18 named web references (74 total), retained risk and evidence classifications, and updated README and navigation counts.
+- Verified exact-string uniqueness and source-reference integrity. No newly catalogued code was physically executed.
+- Current evidence totals: 49 Documented, 76 Reported, 30 Firmware only, and 57 Unverified.
+
 ## 2026-12-29 — Maintainer device verification
 
 - Travis L. Zech confirmed the exact `*#*#88#*#*` sequence opens diagnostics on Samsung Galaxy A16, Galaxy A03s, and other unspecified Samsung models. Firmware builds, carrier variants, and individual subtests were not supplied. The maintainer identified the A03s specifically and proposed a possible MediaTek association, which remains unverified. He further reported a repair-experience pattern of Qualcomm Samsung devices using `*#0*#` and other chipset devices apparently favoring `*#*#88#*#*`; no universal chipset rule is claimed.
