@@ -84,3 +84,35 @@ The helper counts and holds non-numeric, unusually long (15+ digit), or malforme
 5. [Submit a code report](https://github.com/traviszech/Android-Dialer-Codes/issues/new?template=code-report.md) with the reviewed findings, or [follow the contribution guide](../CONTRIBUTING.md). Existing entries can receive additional compatibility evidence instead of duplicate rows.
 
 **Nothing is uploaded automatically.** Do not attach unreviewed exports, APKs, screenshots or raw package dumps. The catalog maintainer reviews the candidate, evidence, risk and duplication before inclusion.
+
+## 5. Controlled dialpad testing (experimental)
+
+The optional [test utility](test_dialpad.py) tests one explicitly approved read-only information command through ADB touchscreen keypad taps. It does not use a prefilled dialer URI or a call intent, does not press Call, and does not broadcast secret-code actions. It is intentionally not a batch execution tool.
+
+Initial exact commands are `*#06#` (IMEI display), `*#07#` (regulatory information) and `*#1234#` (Samsung-only firmware information). Availability and keypad accessibility vary by model, dialer and firmware. Do not broaden this fixed allowlist based on a CSV.
+
+Install Python 3 and connect an authorized ADB device. To test the phone running Termux itself, first pair/connect to that phone using Wireless debugging (not a different Android target). Review the local target list with `adb devices`. If more than one device is connected, specify the intended endpoint with `--serial`; the tool prints the manufacturer/model before confirmation.
+
+Dry run (no ADB or taps):
+
+```bash
+python tools/test_dialpad.py
+```
+
+Optionally filter the approved list against a local CSV's numeric hosts; this does not establish syntax equivalence:
+
+```bash
+python tools/test_dialpad.py --csv path/to/Secret_Codes.csv
+```
+
+To test the IMEI information screen on one authorized phone:
+
+```bash
+python tools/test_dialpad.py --execute --code '*#06#' --prepare-seconds 15
+```
+
+Type `TEST` only when ready. After launch, open the keypad and clear any existing digits before the countdown expires. The script requires an idle dialer with an accessible, empty digit field and all twelve unambiguous keypad keys. It checks the foreground app, key layout and entered prefix before each tap; an unfamiliar layout causes it to stop rather than guess. Stay on that screen until the sequence is completed. The program reads the foreground activity afterward, not the result-screen hierarchy or a screenshot. An unchanged activity may still show a dialog. Observe the result yourself, then return to Termux to answer the prompt. Do not share IMEI information.
+
+Optional `--report dialpad-test.json` writes a new local JSON file with the exact approved code, before/after activity names and user-reported outcome. It excludes serials, IMEIs and result screen contents. No automatic uploads occur. Temporary pre-tap UI hierarchy dumps are removed from the device; never test while displaying unrelated private content.
+
+The tool was tested with a simulated ADB target. Real-device layout support and whether the diagnostic handler triggers remain unverified.

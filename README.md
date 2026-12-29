@@ -54,6 +54,8 @@ Extract candidate package authorities from your own or authorized devices, use t
 
 **[Get started with the extractor and submission workflow](tools/README.md)** · [Report a finding](https://github.com/traviszech/Android-Dialer-Codes/issues/new?template=code-report.md)
 
+The experimental [controlled dialpad test](tools/README.md#5-controlled-dialpad-testing-experimental) is also available for a small fixed list of approved information-only codes. It tests one code through individual ADB keypad taps; it never executes arbitrary CSV candidates.
+
 ## How to use the catalog
 
 1. Search for the exact sequence rather than only its numeric portion.

@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""One-code, opt-in ADB dialpad proof of concept. Never calls or dials unknown codes."""
+import argparse
+import csv
+import json
+import re
+import subprocess
+import sys
+import time
+import uuid
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+# Exact, read-only public information commands only. Do not populate this
+# allowlist from an export, wrapper guesses, or an unreviewed catalog entry.
+APPROVED = {
+    "*#06#": ("IMEI display", None),
+    "*#07#": ("Regulatory information", None),
+    "*#1234#": ("Samsung firmware information", "samsung"),
+}
+KEYS = "123456789*0#"
+NAMES = {"0": "zero", "1": "one", "2": "two", "3": "three",
+         "4": "four", "5": "five", "6": "six", "7": "seven",
+         "8": "eight", "9": "nine", "*": "star", "#": "pound"}
+ALPHABET = {"2": "abc", "3": "def", "4": "ghi", "5": "jkl",
+            "6": "mno", "7": "pqrs", "8": "tuv", "9": "wxyz"}
+COMPONENT = re.compile(r"([A-Za-z][A-Za-z0-9_.]*/[A-Za-z0-9_.$]+)")
+BOUNDS = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\Z")
+
+
+def run(args):
+    try:
+        p = subprocess.run(args, stdin=subprocess.DEVNULL, capture_output=True,
+                           text=True, timeout=35, check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise RuntimeError("ADB command failed or timed out.") from exc
+    if p.returncode:
+        raise RuntimeError("ADB command failed: " + " ".join(args[-3:]))
+    return p.stdout
+
+
+class Device:
+    def __init__(self, requested):
+        lines = run(["adb", "devices"]).splitlines()
+        online = [p[0] for line in lines if len(p := line.split()) >= 2 and p[1] == "device"]
+        if requested:
+            if requested not in online:
+                raise RuntimeError("Requested device is not connected and authorized.")
+            self.serial = requested
+        elif len(online) == 1:
+            self.serial = online[0]
+        else:
+            raise RuntimeError("Connect exactly one authorized device or specify --serial.")
+
+    def shell(self, *args):
+        return run(["adb", "-s", self.serial, "shell", *args])
+
+    def resolved_dialer(self):
+        result = self.shell("cmd", "package", "resolve-activity", "--brief",
+                            "-a", "android.intent.action.DIAL")
+        matches = COMPONENT.findall(result)
+        if not matches:
+            raise RuntimeError("No default dialer is resolved.")
+        component = matches[-1]
+        if "ResolverActivity" in component or "ChooserActivity" in component:
+            raise RuntimeError("Choose a default phone app before testing.")
+        return component.split("/", 1)[0]
+
+    def foreground(self):
+        output = self.shell("dumpsys", "activity", "activities")
+        for marker in ("topResumedActivity", "mResumedActivity", "ResumedActivity"):
+            for line in output.splitlines():
+                if marker in line:
+                    match = COMPONENT.search(line)
+                    if match:
+                        return match.group(1)
+        raise RuntimeError("Unable to identify the active activity; stopping.")
+
+    def hierarchy(self):
+        path = "/data/local/tmp/dialpad_test_" + uuid.uuid4().hex + ".xml"
+        try:
+            self.shell("uiautomator", "dump", path)
+            return ET.fromstring(self.shell("cat", path))
+        except ET.ParseError as exc:
+            raise RuntimeError("Could not read the dialpad UI hierarchy.") from exc
+        finally:
+            self.shell("rm", "-f", path)
+
+
+def center(node):
+    match = BOUNDS.fullmatch(node.get("bounds", ""))
+    if not match:
+        return None
+    x1, y1, x2, y2 = map(int, match.groups())
+    if x2 <= x1 or y2 <= y1:
+        return None
+    return ((x1 + x2) // 2, (y1 + y2) // 2)
+
+
+def label_matches(value, key):
+    value = " ".join(value.casefold().split())
+    aliases = {key, NAMES[key]}
+    if key == "*":
+        aliases |= {"asterisk"}
+    elif key == "#":
+        aliases |= {"hash", "number sign", "hash sign"}
+    elif key == "0":
+        aliases |= {"0+", "0 +", "0 plus", "zero plus"}
+    elif key in ALPHABET:
+        aliases |= {key + " " + ALPHABET[key], key + ", " + ALPHABET[key],
+                    key + " " + " ".join(ALPHABET[key])}
+    return value in aliases
+
+
+def id_matches(value, key):
+    name = value.rsplit("/", 1)[-1].casefold()
+    alternatives = {NAMES[key]}
+    if key in "0123456789":
+        alternatives |= {key}
+    elif key == "#":
+        alternatives |= {"hash"}
+    else:
+        alternatives |= {"asterisk"}
+    return name in {prefix + token for token in alternatives
+                    for prefix in ("", "key_", "digit_", "dialpad_", "dialpad_key_", "button_")}
+
+
+def keypad(root, package):
+    parents = {child: parent for parent in root.iter() for child in parent}
+    positions = {key: {} for key in KEYS}
+    for node in root.iter("node"):
+        if node.get("package") != package or node.get("enabled") != "true":
+            continue
+        if node.get("visible-to-user") == "false":
+            continue
+        target = node
+        # A label may be a child of the actual clickable key.
+        while target is not None and target.get("clickable") != "true":
+            target = parents.get(target)
+        if (target is None or target.get("package") != package
+                or target.get("enabled") != "true"):
+            continue
+        point = center(target)
+        if point is None:
+            continue
+        for key in KEYS:
+            score = 0
+            if id_matches(node.get("resource-id", ""), key):
+                score = 2
+            elif any(label_matches(node.get(attr, ""), key) for attr in ("text", "content-desc")):
+                score = 1
+            if score:
+                positions[key][point] = max(positions[key].get(point, 0), score)
+    result = {}
+    for key in KEYS:
+        points = positions[key]
+        if not points:
+            raise RuntimeError("Dialpad key not found: " + key)
+        best = max(points.values())
+        unique = [p for p, score in points.items() if score == best]
+        if len(unique) != 1:
+            raise RuntimeError("Ambiguous dialpad key: " + key)
+        result[key] = unique[0]
+    if len(set(result.values())) != 12:
+        raise RuntimeError("Dialpad keys overlap; refusing to tap.")
+    # Require a consistent four-row, three-column keypad layout; never guess
+    # at coordinates on an unknown screen.
+    rows = [[result[k] for k in KEYS[i:i+3]] for i in (0, 3, 6, 9)]
+    if not all(row[0][0] < row[1][0] < row[2][0] for row in rows):
+        raise RuntimeError("Unexpected keypad column order.")
+    if not all(rows[i][j][1] < rows[i+1][j][1] for i in range(3) for j in range(3)):
+        raise RuntimeError("Unexpected keypad row order.")
+    return result
+
+
+def dialed_digits(root, package):
+    """Read only the editable dialpad field before tapping; never log its contents."""
+    ids = {"digits", "dialpad_digits", "dialpad_input", "digits_edit_text",
+           "dialpad_edit_text", "dialpad_number", "dialpad_digits_text",
+           "phone_number", "input_digits"}
+    matches = []
+    for node in root.iter("node"):
+        if node.get("package") != package or node.get("enabled") != "true":
+            continue
+        if node.get("visible-to-user") == "false":
+            continue
+        resource_id = node.get("resource-id", "").rsplit("/", 1)[-1].casefold()
+        if resource_id in ids and "EditText" in node.get("class", ""):
+            matches.append(node.get("text", ""))
+    if len(matches) != 1:
+        raise RuntimeError("Cannot identify a unique editable dialpad field; refusing to tap.")
+    return matches[0]
+
+
+def csv_hosts(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if "secret_code" not in (reader.fieldnames or []):
+            raise ValueError("CSV must contain a secret_code column.")
+        return {r["secret_code"] for r in reader}
+
+
+def eligible_codes(path):
+    hosts = csv_hosts(path) if path else None
+    # CSV contains numeric authority hosts, not the actual dialer spelling.
+    # This is only a filter over fixed, independently reviewed exact codes.
+    return [code for code in APPROVED
+            if hosts is None or code.replace("*", "").replace("#", "") in hosts]
+
+
+def execute(args):
+    device = Device(args.serial)
+    package = device.resolved_dialer()
+    label, manufacturer = APPROVED[args.code]
+    actual_manufacturer = device.shell("getprop", "ro.product.manufacturer").strip()
+    model = device.shell("getprop", "ro.product.model").strip()
+    if manufacturer and actual_manufacturer.casefold() != manufacturer:
+        raise RuntimeError("This approved code is restricted to Samsung devices.")
+    print("Target device: {} {}. Dialer: {}.".format(actual_manufacturer, model, package))
+    print("Test: {} ({}).".format(args.code, label))
+    print("End any active call before starting. The test opens the dialer.")
+    print("After launch you have {} seconds to show the keypad and clear its digits.".format(args.prepare_seconds))
+    print("Then keep the phone unlocked and do not interact during automated taps.")
+    if input("Type TEST to open the dialer and start the controlled test: ").strip() != "TEST":
+        print("Cancelled. No keypad taps sent.")
+        return 0
+    device.shell("am", "start", "-a", "android.intent.action.DIAL")
+    time.sleep(args.prepare_seconds)
+    before = device.foreground()
+    if before.split("/", 1)[0] != package:
+        raise RuntimeError("Default dialer is not in the foreground.")
+    hierarchy = device.hierarchy()
+    original = keypad(hierarchy, package)
+    if dialed_digits(hierarchy, package) != "":
+        raise RuntimeError("The keypad is not empty; refusing to tap.")
+    print("Verified an empty dialpad and all twelve keypad positions. Entering one approved sequence...")
+    prefix = ""
+    for digit in args.code:
+        if device.foreground().split("/", 1)[0] != package:
+            raise RuntimeError("Dialer lost foreground; stopped before remaining taps.")
+        # Revalidate the keypad before each tap, so an unexpected screen,
+        # overlay, rotation, or layout change cannot silently reuse coordinates.
+        hierarchy = device.hierarchy()
+        current = keypad(hierarchy, package)
+        if current != original:
+            raise RuntimeError("Keypad layout changed; stopped before remaining taps.")
+        if dialed_digits(hierarchy, package) != prefix:
+            raise RuntimeError("Dialed prefix differs from the approved sequence; stopped.")
+        x, y = current[digit]
+        device.shell("input", "tap", str(x), str(y))
+        prefix += digit
+        time.sleep(0.25)
+
+    time.sleep(1)
+    after = device.foreground()
+    print("Activity before: " + before)
+    print("Activity after:  " + after)
+    print("No Call button was pressed, and no screenshot or result-screen UI dump was taken.")
+    print("An unchanged activity may still contain a diagnostic dialog.")
+    response = input("Observed diagnostic screen? [y/n/u (unsure)]: ").strip().casefold()
+    observed = {"y": "triggered", "n": "not_triggered"}.get(response, "unknown")
+    if args.report:
+        report = {"code": args.code, "before_activity": before, "after_activity": after,
+                  "observation": observed}
+        with args.report.open("x", encoding="utf-8") as stream:
+            json.dump(report, stream, indent=2)
+            stream.write("\n")
+        print("Result saved locally: " + str(args.report))
+    else:
+        print("Observation: " + observed)
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--csv", type=Path, help="Only offer approved codes whose digits occur in this CSV.")
+    parser.add_argument("--code", choices=APPROVED, default="*#06#", help="One exact approved code")
+    parser.add_argument("--serial", help="ADB target serial or connected wireless endpoint")
+    parser.add_argument("--execute", action="store_true", help="Enable one test, with interactive confirmation.")
+    parser.add_argument("--prepare-seconds", type=int, choices=range(2, 61), default=12,
+                        metavar="2-60", help="Seconds to open/clear the keypad after launch (default 12).")
+    parser.add_argument("--report", type=Path, help="Optional new local JSON result file (no identifiers).")
+    args = parser.parse_args()
+    try:
+        eligible = eligible_codes(args.csv)
+        if not args.execute:
+            print("Plan only; no ADB commands or keypad taps were sent.")
+            print("Eligible exact commands:")
+            for code in eligible:
+                print("  {} - {}".format(code, APPROVED[code][0]))
+            print("Use --execute --code 'CODE' for a single interactive test.")
+            return 0
+        if args.code not in eligible:
+            raise ValueError("Selected code was not in the CSV-filtered approved list.")
+        if args.report and args.report.exists():
+            raise ValueError("Report already exists; choose a different filename.")
+        return execute(args)
+    except (OSError, ValueError, RuntimeError, csv.Error, EOFError, KeyboardInterrupt) as exc:
+        print("Stopped: {}".format(exc), file=sys.stderr)
+        print("If digits were entered, clear the dialpad manually.", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -2,6 +2,13 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — Controlled dialpad testing proof of concept
+
+- Added an opt-in Python tool for testing one fixed, allowlisted read-only information code through ADB keypad taps rather than a prefilled dialer intent.
+- Requires explicit confirmation, verifies the default dialer, empty digit field, twelve keys, unchanged layout and expected prefix; never presses Call or automatically executes CSV discoveries.
+- Optional local result report captures foreground activities and the user's observed outcome, without recording identifiers or result-screen UI dumps.
+- Simulated tests passed for dry run, CSV filtering, cancellation, tap sequence, nonempty keypad refusal and rejecting arbitrary codes. Actual Moto/Samsung layout and handler behavior are pending physical testing. The master catalog and extractor are unchanged.
+
 ## 2026-12-29 — ADB scan regression fix
 
 - Maintainer's Galaxy S21 (Android 15) wireless test exposed a scan that stopped after the first package. Reproduced this with a mock ADB subprocess consuming stdin; isolated ADB stdin and added a regression test in the companion fork.
