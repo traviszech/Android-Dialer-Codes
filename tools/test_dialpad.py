@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""One-code, opt-in ADB dialpad proof of concept. Never calls or dials unknown codes."""
+"""Opt-in ADB dialpad testing for fixed read-only information codes. Never calls or dials unknown codes."""
 import argparse
 import csv
 import json
+import os
+import tempfile
 import re
 import subprocess
 import sys
@@ -18,7 +20,9 @@ APPROVED = {
     "*#06#": ("IMEI display", None),
     "*#07#": ("Regulatory information", None),
     "*#1234#": ("Samsung firmware information", "samsung"),
+    "*#9999#": ("Reported Samsung software-version information (not verified on this model)", "samsung"),
 }
+WORKFLOW = ("*#06#", "*#9999#")
 OEM_DIALERS = {"samsung": "com.samsung.android.dialer",
                "motorola": "com.google.android.dialer"}
 KEYS = "123456789*0#"
@@ -317,30 +321,13 @@ def confirmed(value):
     return value.strip().casefold() == "test"
 
 
-def execute(args):
-    device = Device(args.serial)
-    label, manufacturer = APPROVED[args.code]
-    actual_manufacturer = device.shell("getprop", "ro.product.manufacturer").strip()
-    model = device.shell("getprop", "ro.product.model").strip()
-    package, user = device.oem_dialer(actual_manufacturer)
-    if manufacturer and actual_manufacturer.casefold() != manufacturer:
-        raise RuntimeError("This approved code is restricted to Samsung devices.")
-    print("Target device: {} {}. Dialer: {}.".format(actual_manufacturer, model, package))
-    print("Test: {} ({}).".format(args.code, label))
-    print("Mode: {}.".format("fast" if args.fast else "standard"))
-    if args.fast:
-        print("Fast mode checks the first digit and the full prefix before the final key; middle taps reuse the initial keypad coordinates. Keep the screen untouched.")
-    print("End any active call before starting. The test opens the dialer.")
-    print("After launch, the test waits up to {} seconds for a visible, empty keypad and starts as soon as it is ready.".format(args.prepare_seconds))
-    print("Then keep the phone unlocked and do not interact during automated taps.")
-    if not confirmed(input("Type test to open the dialer and start the controlled test: ")):
-        print("Cancelled. No keypad taps sent.")
-        return 0
+def run_one_test(device, args, code, package, user, next_code=None):
+    print("Test: {} ({}).".format(code, APPROVED[code][0]))
     device.check_default_role(user, package)
     device.shell("am", "start", "--user", user, "-a", "android.intent.action.DIAL", "-p", package)
     before, original = wait_for_ready_dialpad(device, package, args.prepare_seconds)
     print("Verified an empty dialpad and all twelve keypad positions. Entering one approved sequence...")
-    enter_approved_code(device, args.code, original, package, before, args.fast)
+    enter_approved_code(device, code, original, package, before, args.fast)
 
     time.sleep(1)
     after = device.foreground()
@@ -348,27 +335,90 @@ def execute(args):
     print("Activity after:  " + after)
     print("No Call button was pressed, and no screenshot or result-screen UI dump was taken.")
     print("An unchanged activity may still contain a diagnostic dialog.")
-    response = input("Observed diagnostic screen? [y/n/u (unsure)]: ").strip().casefold()
-    observed = {"y": "triggered", "n": "not_triggered"}.get(response, "unknown")
-    if args.report:
-        report = {"code": args.code, "mode": "fast" if args.fast else "standard",
-                  "before_activity": before, "after_activity": after,
-                  "observation": observed}
-        with args.report.open("x", encoding="utf-8") as stream:
-            json.dump(report, stream, indent=2)
-            stream.write("\n")
-        print("Result saved locally: " + str(args.report))
+    if next_code:
+        print("After observing the result, dismiss any dialog and return the target to its home screen.")
+        prompt = "Observed diagnostic screen? [y = run " + next_code + "; n/u = review before continuing]: "
     else:
-        print("Observation: " + observed)
+        prompt = "Observed diagnostic screen? [y/n/u (unsure)]: "
+    response = input(prompt).strip().casefold()
+    observed = {"y": "triggered", "n": "not_triggered"}.get(response, "unknown")
+    print("Observation: " + observed)
+    return {"code": code, "mode": "fast" if args.fast else "standard",
+            "before_activity": before, "after_activity": after, "observation": observed}
+
+
+def save_results(path, results, workflow):
+    """Keep a valid local JSON file after each completed step."""
+    document = {"workflow": "samsung_information", "results": results} if workflow else results[0]
+    if len(results) == 1:
+        with path.open("x", encoding="utf-8") as stream:
+            json.dump(document, stream, indent=2)
+            stream.write("\n")
+        return
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=".dialpad-report-", delete=False) as stream:
+            temp = Path(stream.name)
+            json.dump(document, stream, indent=2)
+            stream.write("\n")
+        os.replace(temp, path)
+    finally:
+        if temp is not None and temp.exists():
+            temp.unlink()
+
+
+def run_workflow(device, args, codes, package, user):
+    results = []
+    for index, code in enumerate(codes):
+        next_code = codes[index + 1] if index + 1 < len(codes) else None
+        result = run_one_test(device, args, code, package, user, next_code)
+        results.append(result)
+        if args.report:
+            save_results(args.report, results, args.workflow)
+            print("Result saved locally: " + str(args.report))
+        if next_code and result["observation"] != "triggered":
+            print("Code did not trigger or result is uncertain. Clear any remaining digits and return home.")
+            if not confirmed(input("Type test to continue with " + next_code + ", or anything else to stop: ")):
+                print("Workflow stopped. No further codes entered.")
+                break
+    return results
+
+
+def execute(args):
+    device = Device(args.serial)
+    codes = WORKFLOW if args.workflow else (args.code,)
+    actual_manufacturer = device.shell("getprop", "ro.product.manufacturer").strip()
+    model = device.shell("getprop", "ro.product.model").strip()
+    package, user = device.oem_dialer(actual_manufacturer)
+    for code in codes:
+        manufacturer = APPROVED[code][1]
+        if manufacturer and actual_manufacturer.casefold() != manufacturer:
+            raise RuntimeError("This approved code or workflow is restricted to Samsung devices.")
+    print("Target device: {} {}. Dialer: {}.".format(actual_manufacturer, model, package))
+    print("Planned sequence: " + " -> ".join(codes))
+    print("Mode: {}.".format("fast" if args.fast else "standard"))
+    if args.fast:
+        print("Fast mode checks the first digit and the full prefix before the final key; middle taps reuse the initial keypad coordinates. Keep the screen untouched.")
+    print("End any active call before starting. The test opens the dialer.")
+    print("After each launch, the test waits up to {} seconds for a visible, empty keypad and starts as soon as it is ready.".format(args.prepare_seconds))
+    print("Then keep the phone unlocked and do not interact during automated taps.")
+    if not confirmed(input("Type test to open the dialer and start the controlled test: ")):
+        print("Cancelled. No keypad taps sent.")
+        return 0
+    results = run_workflow(device, args, codes, package, user)
+    print("Completed {} of {} planned test(s).".format(len(results), len(codes)))
     return 0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, help="Only offer approved codes whose digits occur in this CSV.")
-    parser.add_argument("--code", choices=APPROVED, default="*#06#", help="One exact approved code")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--code", choices=APPROVED, default="*#06#", help="One exact approved code")
+    selection.add_argument("--workflow", action="store_true", help="Fixed Samsung flow: *#06# then *#9999#.")
     parser.add_argument("--serial", help="ADB target serial or connected wireless endpoint")
-    parser.add_argument("--execute", action="store_true", help="Enable one test, with interactive confirmation.")
+    parser.add_argument("--execute", action="store_true", help="Enable selected test or fixed workflow, with interactive confirmation.")
     parser.add_argument("--fast", action="store_true", help="Skip middle-digit UI dumps; validate first digit and pre-final prefix.")
     parser.add_argument("--prepare-seconds", type=int, choices=range(2, 61), default=12,
                         metavar="2-60", help="Maximum readiness polling window (default 12 seconds; starts when empty).")
@@ -381,10 +431,11 @@ def main():
             print("Eligible exact commands:")
             for code in eligible:
                 print("  {} - {}".format(code, APPROVED[code][0]))
-            print("Use --execute --code 'CODE' for a single interactive test.")
+            print("Use --execute --code 'CODE' for a single interactive test, or --execute --workflow for the fixed Samsung flow.")
             return 0
-        if args.code not in eligible:
-            raise ValueError("Selected code was not in the CSV-filtered approved list.")
+        codes = WORKFLOW if args.workflow else (args.code,)
+        if not all(code in eligible for code in codes):
+            raise ValueError("One or more selected codes were not in the CSV-filtered approved list.")
         if args.report and args.report.exists():
             raise ValueError("Report already exists; choose a different filename.")
         return execute(args)

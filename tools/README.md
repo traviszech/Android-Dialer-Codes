@@ -87,9 +87,9 @@ The helper counts and holds non-numeric, unusually long (15+ digit), or malforme
 
 ## 5. Controlled dialpad testing (experimental)
 
-The optional [test utility](test_dialpad.py) tests one explicitly approved read-only information command through ADB touchscreen keypad taps. It does not use a prefilled dialer URI or a call intent, does not press Call, and does not broadcast secret-code actions. It is intentionally not a batch execution tool.
+The optional [test utility](test_dialpad.py) tests an explicitly approved read-only information command, or a fixed two-code Samsung workflow, through ADB touchscreen keypad taps. It does not use a prefilled dialer URI or a call intent, does not press Call, and does not broadcast secret-code actions. It does not batch-execute arbitrary CSV discoveries.
 
-Initial exact commands are `*#06#` (IMEI display), `*#07#` (regulatory information) and `*#1234#` (Samsung-only firmware information). Availability and keypad accessibility vary by model, dialer and firmware. The utility accepts only the mapped system dialer that holds the current Android user's default Phone role: Samsung Phone on Samsung, and system-installed Google Phone on Motorola. Other OEMs are not assumed supported. Set the OEM app as default manually (Settings > Apps > Default apps > Phone app) if necessary. The tool never changes roles or falls back to another dialer. Do not broaden this fixed allowlist based on a CSV.
+Initial exact commands are `*#06#` (IMEI display), `*#07#` (regulatory information) and `*#1234#` (Samsung-only firmware information), as well as `*#9999#` (reported Samsung software-version display, not verified on this model). Availability and keypad accessibility vary by model, dialer and firmware. The utility accepts only the mapped system dialer that holds the current Android user's default Phone role: Samsung Phone on Samsung, and system-installed Google Phone on Motorola. Other OEMs are not assumed supported. Set the OEM app as default manually (Settings > Apps > Default apps > Phone app) if necessary. The tool never changes roles or falls back to another dialer. Do not broaden this fixed allowlist based on a CSV.
 
 Install Python 3 and connect an authorized ADB device. To test the phone running Termux itself, first pair/connect to that phone using Wireless debugging (not a different Android target). Review the local target list with `adb devices`. If more than one device is connected, specify the intended endpoint with `--serial`; the tool prints the manufacturer/model before confirmation.
 
@@ -121,6 +121,14 @@ python tools/test_dialpad.py --execute --code '*#06#' --fast
 
 Fast mode keeps the 250 ms intentional pause between taps, confirms the first entered digit and the full prefix immediately before the final key, and checks the foreground activity before every tap. It skips UI hierarchy dumps for intermediate digits and reuses the verified coordinates there. Actual intervals include ADB overhead; fast mode has less intermediate verification than standard mode. It remains restricted to the same allowlisted codes, OEM role checks, and interactive approval. Do not touch or rotate the device during testing. Standard mode remains the default.
 
-Optional `--report dialpad-test.json` writes a new local JSON file with the exact approved code, before/after activity names and user-reported outcome. It excludes serials, IMEIs and result screen contents. No automatic uploads occur. Temporary pre-tap UI hierarchy dumps are removed from the device; never test while displaying unrelated private content.
+### Fixed Samsung two-code workflow
+
+```bash
+python tools/test_dialpad.py --execute --workflow --fast
+```
+
+The workflow tests `*#06#` followed by `*#9999#`, both using the original Samsung Phone app. The latter is reported as a software-version screen on some Samsung firmware, not independently verified on this model. After observing the first result, dismiss any result dialog and return to the home screen. Answer `y` to advance directly; if the dialer cleared the code automatically, no manual clearing confirmation is needed. Answer `n` or `u` to review an unsuccessful/uncertain result, manually clear any leftover digits, and type `test` to continue or anything else to stop. Every new run still checks the OEM role, keypad and empty field before entering a code. No unknown codes are generated from the CSV.
+
+Optional `--report dialpad-test.json` writes a new local JSON file with the exact approved code, before/after activity names and user-reported outcome; in workflow mode it preserves the completed results after each step. It excludes serials, IMEIs and result screen contents. No automatic uploads occur. Temporary pre-tap UI hierarchy dumps are removed from the device; never test while displaying unrelated private content.
 
 Standard mode was successfully tested by the maintainer with the `*#06#` information code on a Samsung Galaxy S21 Ultra (SM-G998U, Android 15), with Samsung Phone selected as default, via wireless ADB from another Android device. The maintainer also reported that fast mode improved speed on the S21. Individual readiness-check timing still needs physical retesting.

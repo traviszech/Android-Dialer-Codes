@@ -2,6 +2,12 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — Controlled two-code Samsung workflow
+
+- Added fixed `--workflow` mode: the previously tested `*#06#` followed by the reported read-only Samsung software-version code `*#9999#`. Both use the OEM-role checks and allowlist; no arbitrary CSV code execution.
+- A positive user observation immediately advances to the next empty verified keypad. A negative or unsure result requests manual clearing and explicit continuation. Optional reports preserve completed results step by step.
+- Five offline workflow tests passed for positive advancement, non-trigger/uncertain stop or continuation, and preserving prior results if a later test fails. Maintainer also reported successful dynamic readiness testing; the new workflow itself awaits a physical test.
+
 ## 2026-12-29 — Start as soon as the dialpad is ready
 
 - Accept lowercase `test` (case-insensitive confirmation).
