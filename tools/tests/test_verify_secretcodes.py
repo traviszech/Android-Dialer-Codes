@@ -22,6 +22,12 @@ RECORDS = [
 
 
 class VerifyTests(unittest.TestCase):
+    def test_enter_confirmation(self):
+        self.assertTrue(verifier.continue_confirmed(""))
+        self.assertTrue(verifier.continue_confirmed("test"))
+        self.assertFalse(verifier.continue_confirmed("q"))
+        self.assertFalse(verifier.continue_confirmed("no"))
+
     def test_default_is_review_only_and_deduplicated(self):
         rows, stats = verifier.plan(RECORDS, "", KNOWN, META)
         self.assertEqual(stats["exact_known_skipped"], 1)
@@ -63,7 +69,7 @@ class VerifyTests(unittest.TestCase):
                  patch.object(verifier.dialpad, "wait_for_ready_dialpad", return_value=("before", {})), \
                  patch.object(verifier.dialpad, "enter_approved_code") as enter, \
                  patch.object(verifier.time, "sleep"), \
-                 patch("builtins.input", side_effect=["test", "y", "q"]):
+                 patch("builtins.input", side_effect=["", "y", "q"]):
                 verifier.execute(args, directory, session, rows, META)
                 self.assertEqual([call.args[1] for call in enter.call_args_list], ["*#06#", "*#9999#"])
             with (directory / "findings_working.csv").open(newline="") as stream:
@@ -74,7 +80,7 @@ class VerifyTests(unittest.TestCase):
                  patch.object(verifier.dialpad, "wait_for_ready_dialpad", return_value=("before", {})), \
                  patch.object(verifier.dialpad, "enter_approved_code") as enter, \
                  patch.object(verifier.time, "sleep"), \
-                 patch("builtins.input", side_effect=["test", "y"]):
+                 patch("builtins.input", side_effect=["", "y"]):
                 verifier.execute(args, directory, saved, rows, META)
                 self.assertEqual([call.args[1] for call in enter.call_args_list], ["*#9999#"])
             with (directory / "findings_working.csv").open(newline="") as stream:
