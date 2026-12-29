@@ -84,7 +84,7 @@ All **155 entries** have been reviewed against public documentation and each now
 | ⚪ **Unverified** | 57 | Exact syntax or function not established; included for provenance, not as recommendations. |
 | **Total** | **155** | All source strings retained. |
 
-No entries were physically tested during the original research audit. On 2026-12-29, the maintainer reported firsthand confirmation of the `*#*#88#*#*` diagnostics menu on Galaxy A16 and A03s. We welcome model-, carrier-, and software-build-specific test results.
+No entries were physically tested during the original research audit. On 2026-12-29, the maintainer reported firsthand confirmation of the `*#*#88#*#*` diagnostics menu on Galaxy A16 and A03s. The maintainer's repair experience suggests Qualcomm-based Samsung devices favor `*#0*#`, while non-Qualcomm devices may favor `*#*#88#*#*`; chipset exclusivity remains unverified. We welcome model-, chipset-, carrier-, and software-build-specific test results.
 
 ---
 
