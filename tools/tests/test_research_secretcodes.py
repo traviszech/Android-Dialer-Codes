@@ -43,7 +43,7 @@ class ResearchTests(unittest.TestCase):
         self.assertTrue(all(r["code"]=="*#*#0000#*#*" for r in rows))
         self.assertEqual(len(research.create_rows(result,META,{},True)),3)
         device = Mock()
-        device.shell.side_effect = ["com.one/.Receiver\ncom.other/.Receiver","No receivers found"]
+        device.shell.side_effect = ["com.one/.Receiver\ncom.other/.Receiver","No receivers found","No receivers found"]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/"report.csv"
             research.inspect(device,"0",rows,path)
@@ -53,11 +53,33 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(saved["com.two"]["receiver_status"],"not_resolved")
             self.assertNotIn("com.other", saved["com.one"]["modern_receivers"])
             self.assertEqual(saved["com.one"]["risk"],"unassessed")
+        self.assertEqual(device.shell.call_count,3)
+
+    def test_samsung_specific_receiver_is_reported_separately(self):
+        device = Mock()
+        device.shell.side_effect = ["No receivers found", "No receivers found", "com.one/.Receiver"]
+        rec = [{"secret_code":"0000","package":"com.one","scheme":"android_secret_code"}]
+        rows = research.create_rows(compare.compare("",rec,{"*#06#"}), META,{},False)
+        with tempfile.TemporaryDirectory() as tmp:
+            research.inspect(device,"0",rows,Path(tmp)/"report.csv")
+        self.assertEqual(rows[0]["receiver_status"],"matching_receiver")
+        self.assertEqual(rows[0]["samsung_receivers"],"com.one/.Receiver")
+        self.assertEqual(rows[0]["modern_receivers"],"")
+        self.assertEqual(device.shell.call_args.args[-3],"com.samsung.android.action.SECRET_CODE")
+
+    def test_other_manufacturers_only_query_android_actions(self):
+        device = Mock()
+        device.shell.side_effect = ["No receivers found", "No receivers found"]
+        rec = [{"secret_code":"0000","package":"com.one","scheme":"android_secret_code"}]
+        rows = research.create_rows(compare.compare("",rec,{"*#06#"}), dict(META,manufacturer="motorola"),{},False)
+        with tempfile.TemporaryDirectory() as tmp:
+            research.inspect(device,"0",rows,Path(tmp)/"report.csv")
         self.assertEqual(device.shell.call_count,2)
+        self.assertEqual(rows[0]["receiver_status"],"not_resolved")
 
     def test_unknown_output_is_not_absence(self):
         device = Mock()
-        device.shell.side_effect = ["Permission denied","No receivers found"]
+        device.shell.side_effect = ["Permission denied","No receivers found","No receivers found"]
         rec = [{"secret_code":"0000","package":"com.one","scheme":"android_secret_code"}]
         rows = research.create_rows(compare.compare("",rec,{"*#06#"}), META,{},False)
         with tempfile.TemporaryDirectory() as tmp:
