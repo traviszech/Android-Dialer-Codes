@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "scope": "Research hypotheses for supplied S21 export; no execution approvals; not a catalog of verified commands.",
+  "entries": {
+    "*#*#0000#*#*": {
+      "hypothesis": "Legacy short-form version inquiry reported; wrapped form unknown.",
+      "risk": "unassessed",
+      "evidence": "different_syntax_legacy_report",
+      "sources": [
+        "https://www.trophydevelopers.com/blog/secret-codes-android/"
+      ]
+    },
+    "*#*#03#*#*": {
+      "hypothesis": "Legacy short-form NAND identifier display reported; wrapped form and modern behavior unknown.",
+      "risk": "unassessed",
+      "evidence": "different_syntax_legacy_report",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#0229#*#*": {
+      "hypothesis": "A community post mentions a battery-related procedure, but does not establish this code's behavior.",
+      "risk": "unassessed",
+      "evidence": "inconclusive_community_report",
+      "sources": [
+        "https://community.samsung.com/pa/conversations/otros/problemas-de-rendimiento-de-cargador-en-a50/r1_5043501"
+      ]
+    },
+    "*#*#250#*#*": {
+      "hypothesis": "Legacy short-form wake-lock disabling reported. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#251#*#*": {
+      "hypothesis": "Legacy short-form wake-lock enabling reported. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#350#*#*": {
+      "hypothesis": "Legacy short-form reboot reported. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#4238378#*#*": {
+      "hypothesis": "Legacy short-form GCF configuration reported. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#4387264636#*#*": {
+      "hypothesis": "Legacy product reporting menu association. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#73876766#*#*": {
+      "hypothesis": "Legacy product reporting option associated with enabling a feature. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#738767633#*#*": {
+      "hypothesis": "Legacy product reporting option associated with disabling a feature. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#7387678378#*#*": {
+      "hypothesis": "Legacy product reporting test-mode association. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#7387677763#*#*": {
+      "hypothesis": "Legacy product reporting mode configuration association. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#745#*#*": {
+      "hypothesis": "Legacy short-form radio log/dump menu association. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#746#*#*": {
+      "hypothesis": "Legacy short-form diagnostic log/dump association. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#8736364#*#*": {
+      "hypothesis": "Legacy short-form software-update menu association. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#272886#*#*": {
+      "hypothesis": "Legacy short-form auto-answer configuration association. Exact extracted spelling unverified.",
+      "risk": "possible_state_change",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#3214789#*#*": {
+      "hypothesis": "Legacy short-form GCF mode status reported; no modern wrapper verification. Exact extracted spelling unverified.",
+      "risk": "unassessed",
+      "evidence": "legacy_numeric_overlap",
+      "sources": [
+        "https://www.droidviews.com/how-to-find-out-the-date-of-manufacture-on-samsung-galaxy-device-secret-codes/",
+        "https://r2.community.samsung.com/t5/Galaxy-M/Engineer-mode/m-p/10079401/highlight/true"
+      ]
+    },
+    "*#*#22268378#*#*": {
+      "hypothesis": "Carrier Wi-Fi internal debug association on a different device.",
+      "risk": "possible_state_change",
+      "evidence": "cross_device_report",
+      "sources": [
+        "https://cn0xroot.wordpress.com/2026/08/29/reverse-engineering-pixel-dialer-hidden-secret-codes/"
+      ]
+    },
+    "*#*#4973867#*#*": {
+      "hypothesis": "Carrier Wi-Fi internal debug association on a different device.",
+      "risk": "possible_state_change",
+      "evidence": "cross_device_report",
+      "sources": [
+        "https://cn0xroot.wordpress.com/2026/08/29/reverse-engineering-pixel-dialer-hidden-secret-codes/"
+      ]
+    },
+    "*#*#2884936#*#*": {
+      "hypothesis": "Google Play services identity/enrollment debug association; reported behavior varies.",
+      "risk": "possible_state_change",
+      "evidence": "cross_device_report",
+      "sources": [
+        "https://cn0xroot.wordpress.com/2026/08/29/reverse-engineering-pixel-dialer-hidden-secret-codes/",
+        "https://techexplorer.de/android-secret-codes-hidden-menu-codes/xiaomi-secret-codes/xiaomi-mi-8-secret-codes-und-versteckte-menues/"
+      ]
+    },
+    "*#*#3436375#*#*": {
+      "hypothesis": "Google Play services internal debug registration; behavior not established.",
+      "risk": "possible_state_change",
+      "evidence": "cross_device_report",
+      "sources": [
+        "https://cn0xroot.wordpress.com/2026/08/29/reverse-engineering-pixel-dialer-hidden-secret-codes/",
+        "https://techexplorer.de/android-secret-codes-hidden-menu-codes/xiaomi-secret-codes/xiaomi-mi-8-secret-codes-und-versteckte-menues/"
+      ]
+    },
+    "*#*#426377962#*#*": {
+      "hypothesis": "Google Play services internal debug registration; diagnostics behavior not established.",
+      "risk": "possible_state_change",
+      "evidence": "cross_device_report",
+      "sources": [
+        "https://cn0xroot.wordpress.com/2026/08/29/reverse-engineering-pixel-dialer-hidden-secret-codes/",
+        "https://techexplorer.de/android-secret-codes-hidden-menu-codes/xiaomi-secret-codes/xiaomi-mi-8-secret-codes-und-versteckte-menues/"
+      ]
+    },
+    "*#*#66382723#*#*": {
+      "hypothesis": "Google Play services internal debug registration; behavior not established.",
+      "risk": "possible_state_change",
+      "evidence": "cross_device_report",
+      "sources": [
+        "https://cn0xroot.wordpress.com/2026/08/29/reverse-engineering-pixel-dialer-hidden-secret-codes/"
+      ]
+    },
+    "*#*#947322243#*#*": {
+      "hypothesis": "Google Play services debug registration; a different device report mentions a restart.",
+      "risk": "possible_state_change",
+      "evidence": "cross_device_report",
+      "sources": [
+        "https://cn0xroot.wordpress.com/2026/08/29/reverse-engineering-pixel-dialer-hidden-secret-codes/",
+        "https://techexplorer.de/android-secret-codes-hidden-menu-codes/xiaomi-secret-codes/xiaomi-mi-8-secret-codes-und-versteckte-menues/"
+      ]
+    }
+  }
+}
