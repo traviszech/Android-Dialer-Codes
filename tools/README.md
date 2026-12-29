@@ -178,3 +178,18 @@ python tools/verify_secretcodes.py ~/storage/downloads/Secret_Codes_YYYY-MM-DD_H
 ```
 
 The resume operation verifies the original export digest and rechecks current eligibility. A completed observation is not repeated; use the same target device/firmware. Clear any leftover digits before resuming an interrupted test. The working CSV contains only user-observed working results; unknown candidates remain in the full review CSV. Review the files locally before submitting anything to GitHub. The program never uploads them. Seven offline tests, including mocked ADB execution and resume, passed; real-device validation of this new orchestrator remains pending.
+
+## Read-only receiver research for uncataloged candidates
+
+`research_secretcodes.py` classifies the new numeric candidates in an existing CSV/JSON export. It also annotates them with the 24 initial research leads in [candidate_evidence.json](research/candidate_evidence.json), distinguishing reports about other wrappers or devices from established behavior. The package-name hints are not verified functions. No new execution approvals are derived from these data.
+
+Run against your authorized connected test device:
+
+```bash
+python tools/research_secretcodes.py ~/storage/downloads/Secret_Codes_YYYY-MM-DD_HH-MM-SS.csv \
+  --refresh-known --output-dir ~/storage/downloads --check-receivers
+```
+
+The tool checks the current device model and Android version against the export, then queries the Android package manager for receivers that can resolve modern and legacy secret-code actions. It does **not** dispatch the broadcast, launch a dialer, press keys, or change device settings. The resulting timestamped `SecretCodes_Research_*` folder contains `receiver_research.csv`, updated after each candidate. `matching_receiver` means a component in the reported package was resolved; a wildcard receiver can match, so this does not prove exact manifest host registration or functionality. `not_resolved` is not proof of absence, since shell visibility varies. `query_error` is kept separate from a negative result. Add `--include-overlaps` to research possible syntax variants too; exact known codes remain excluded. Omit `--check-receivers` for an offline research report.
+
+References: [Android ACTION_SECRET_CODE documentation](https://developer.android.com/reference/android/telephony/TelephonyManager#ACTION_SECRET_CODE), [AOSP package-manager query implementation](https://android.googlesource.com/platform/frameworks/base/+/dbb4bc8012362e32eefbf62ef878ec9400d0b773/services/core/java/com/android/server/pm/PackageManagerShellCommand.java). Four offline tests passed for strict response parsing, non-dispatching queries, deduplication and per-package matching; physical-device testing is pending. Research identifying possible state changes does not authorize functional tests. No unknown command was physically dialed.
