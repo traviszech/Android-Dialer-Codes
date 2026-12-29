@@ -132,3 +132,22 @@ The workflow tests `*#06#` followed by `*#9999#`, both using the original Samsun
 Optional `--report dialpad-test.json` writes a new local JSON file with the exact approved code, before/after activity names and user-reported outcome; in workflow mode it preserves the completed results after each step. It excludes serials, IMEIs and result screen contents. No automatic uploads occur. Temporary pre-tap UI hierarchy dumps are removed from the device; never test while displaying unrelated private content.
 
 Standard mode was successfully tested by the maintainer with the `*#06#` information code on a Samsung Galaxy S21 Ultra (SM-G998U, Android 15), with Samsung Phone selected as default, via wireless ADB from another Android device. The maintainer also reported that fast mode improved speed on the S21. Individual readiness-check timing still needs physical retesting.
+
+## Known-code index and device observation CSVs
+
+[KNOWN_CODES.txt](../KNOWN_CODES.txt) is the machine-readable index of all 212 catalog strings as of 2026-12-29 (one exact spelling per line, including templates). It is downloaded with the repository. Keep it synchronized with the master Markdown file when adding or removing catalog entries. The comparator also checks the local Markdown catalog when present, so recent local additions are included even if the index has not been regenerated.
+
+To compare an export with the latest published index and write a deduplicated local review queue:
+
+```bash
+python tools/compare_secretcodes.py ~/storage/downloads/Secret_Codes_YYYY-MM-DD_HH-MM-SS.csv \
+  --refresh-known --review-csv findings.csv
+```
+
+- Exact catalog matches are excluded from the review CSV. Numeric overlap rows are retained with a separate classification, not treated as equivalent commands.
+- Manufacturer, model, Android version and build are copied when available in the export. Use the corresponding command-line options to supply missing values. Serial numbers and ADB endpoints are not copied.
+- `--refresh-known` fetches the current published index over HTTPS; omit it to use the cloned index offline. If neither the index nor the Markdown catalog is available, comparison stops.
+- To record **previously observed, independently reviewed results**, add `--record-results` to the command. Use y (working), n (no observed response), u (unverified), or q (save and quit). The second file, `findings_working.csv`, contains only entries marked working. Use fresh filenames for each run; existing CSVs are not overwritten.
+- The comparison tool does not send dialer intents, tap keys, or otherwise execute CSV candidates. The separate controlled dialpad tool remains restricted to reviewed information-only codes. Never assume an unknown registered code is safe.
+
+Maintainer observation: on the Galaxy S21 Ultra SM-G998U running Android 15, the OEM Samsung Phone dialer successfully displayed software-version information using the `*#9999#` supervised information workflow on 2026-12-29. Google Phone did not trigger the same OEM behavior.
