@@ -2,6 +2,12 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — Maintainer device verification
+
+- Travis L. Zech confirmed the exact `*#*#88#*#*` sequence opens diagnostics on Samsung Galaxy A16, Galaxy A03, and other unspecified Samsung models. Firmware builds, carrier variants, and individual subtests were not supplied.
+- Promoted the entry from Firmware only to Reported (firsthand maintainer verification), changed its risk grouping from Unknown to Test, and retained the original firmware references and import provenance.
+- Updated evidence totals: 26 Documented, 62 Reported, 10 Firmware only, 57 Unverified. The catalog remains at 155 unique entries.
+
 ## 2026-12-28 — Documentation and navigation refresh
 
 ### Improved

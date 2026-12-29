@@ -79,12 +79,12 @@ All **155 entries** have been reviewed against public documentation and each now
 | Evidence level | Entries | Meaning |
 | :--- | ---: | :--- |
 | 🟢 **Documented** | 26 | Official documentation, standard, source code or model-specific service manual. |
-| 🔵 **Reported** | 61 | Secondary technical or community report. |
-| 🟡 **Firmware only** | 11 | Keystring registration confirmed in a published firmware excerpt; operation not confirmed. |
+| 🔵 **Reported** | 62 | Secondary technical, community, or firsthand maintainer report. |
+| 🟡 **Firmware only** | 10 | Keystring registration confirmed in a published firmware excerpt; operation not confirmed. |
 | ⚪ **Unverified** | 57 | Exact syntax or function not established; included for provenance, not as recommendations. |
 | **Total** | **155** | All source strings retained. |
 
-No entries were physically tested during this research. We welcome model-, carrier-, and software-build-specific test results.
+No entries were physically tested during the original research audit. On 2026-12-29, the maintainer reported firsthand confirmation of the `*#*#88#*#*` diagnostics menu on Galaxy A16 and A03. We welcome model-, carrier-, and software-build-specific test results.
 
 ---
 

@@ -56,10 +56,12 @@ All **155** previously catalogued input strings/templates have been reviewed aga
 | Evidence status | Entries | Meaning |
 | :--- | ---: | :--- |
 | Documented | 26 | A relevant standard, official software or vendor/carrier documentation, or a model-specific service manual supports the definition (sometimes a template rather than an executable string). |
-| Reported | 61 | Public technical or community reports describe this exact form; not equivalent to independent device testing or OEM certification. |
-| Firmware only | 11 | Exact keystring appears in a community-published firmware excerpt; the registration or target package is evidence of existence, not proof of the claimed operation or accessibility. |
+| Reported | 62 | Public technical or community reports, including firsthand maintainer observations, describe this exact form; not equivalent to independent device testing or OEM certification. |
+| Firmware only | 10 | Exact keystring appears in a community-published firmware excerpt; the registration or target package is evidence of existence, not proof of the claimed operation or accessibility. |
 | Unverified | 57 | Exact spelling or claimed functionality could not be substantiated; references, where supplied, are comparisons or context, **not** evidence that the entry works. |
 | **Total** | **155** | No source-code strings removed or silently corrected. |
+
+**2026-12-29 update:** One firmware-only entry was promoted to Reported after firsthand maintainer verification of the diagnostics-menu launch on Galaxy A16 and Galaxy A03. The original research audit did not include physical testing; this observation is separately attributed.
 
 Risk: **View** = information display; **Test** = diagnostic action; **Mixed** = may expose writable settings or sensitive information; **Change** = modifies settings, logging or network service; **Destructive** = possible data loss/reset; **Unknown** = actual effect not established. No category guarantees safety.
 
@@ -82,11 +84,11 @@ For a known sequence, use your browser’s Find command to search the exact code
 | Browse by risk | Entries |
 | :--- | ---: |
 | [Information and status](#information-and-status) | 16 |
-| [Hardware and diagnostic tests](#hardware-and-diagnostic-tests) | 15 |
+| [Hardware and diagnostic tests](#hardware-and-diagnostic-tests) | 16 |
 | [Engineering and mixed-access menus](#engineering-and-mixed-access-menus) | 16 |
 | [Configuration-changing commands](#configuration-changing-commands) | 17 |
 | [Reset and destructive operations](#reset-and-destructive-operations) | 10 |
-| [Unknown or unresolved behavior](#unknown-or-unresolved-behavior) | 39 |
+| [Unknown or unresolved behavior](#unknown-or-unresolved-behavior) | 38 |
 
 ### Information and status
 
@@ -134,6 +136,7 @@ Diagnostic operations on device hardware or services.
 | `*#4562580#` | Camera optical-image-stabilization diagnostic on supported Galaxy camera modules; tests mechanical stabilization. | Test | **Reported** | [ois][ois], [a56][a56] | 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
 | `*#8928378#` | Samsung Ultra-Wideband (UWB) diagnostic/ranging application on devices with compatible hardware; not a generic cellular ranging test. | Test | **Reported** | [uwb][uwb], [a56][a56] | 1.txt, 4.txt, 5.txt, To Add.txt |
 | `*#*#7262626#*#*` | Legacy Android field-test shortcut reported for some devices; ASUS-specific support and exact diagnostic fields are not established. | Test | **Reported** | [guide][guide] | Prior master list |
+| `*#*#88#*#*` | Opens a Samsung diagnostics/test menu on supported models. **Maintainer-verified:** Travis L. Zech confirms this exact sequence works on Galaxy A16 and Galaxy A03, as well as other unspecified Samsung models (reported 2026-12-29). Published firmware tables also register this keystring with Samsung's factory-keystring handler on a manufacturer-specific build category. Specific menu functions, firmware builds, carrier variants, and broader compatibility remain unverified. | Test | **Reported** | [a56][a56], [note][note]; maintainer firsthand report (2026-12-29) | 1.txt, 4.txt, To Add.txt |
 
 [Back to Samsung code index](#samsung-code-index) · [Back to catalog navigation](#catalog-navigation)
 
@@ -222,7 +225,6 @@ Historical claims and unresolved variants; not recommended for execution.
 | `#0#` | Reported abbreviated hardware-test shortcut; exact sequence not established. Samsung documents the distinct sequence in `*#0*#` entry. | Unknown | **Unverified** | [samsung][samsung] | 2.txt, 5.txt, To Add.txt |
 | `*#06#*` | Unverified extra-trailing-star variant of the standardized IMEI-display sequence; not documented as equivalent. | Unknown | **Unverified** | [std][std], [dial][dial] | 1.txt, 4.txt, To Add.txt |
 | `#78` | Unverified short carrier or test sequence. No independent handset-specific diagnostic behavior established. | Unknown | **Unverified** | [dial][dial] | 2.txt, 3.txt, 4.txt, To Add.txt |
-| `*#*#88#*#*` | Firmware keystring points to Samsung factory-keystring handler on a manufacturer-specific build category; exact test and availability remain unverified. | Unknown | **Firmware only** | [a56][a56], [note][note] | 1.txt, 4.txt, To Add.txt |
 | `*#135#` | Claimed own-number query; comparison source documents `*135#` instead, a carrier-dependent USSD request. This exact form is not independently established. | Unknown | **Unverified** | [tech][tech] | 2.txt, 3.txt, 4.txt, 5.txt, To Add.txt |
 | `*#0763#` | Claimed sensor-hub firmware maintenance shortcut; exact sequence unsupported by located evidence. Known component-firmware menu is separately listed. | Unknown | **Unverified** | [ftl][ftl] | 2.txt, 3.txt, 4.txt, To Add.txt |
 | `*#0808#*` | Unverified extra-star variant of Samsung USB settings; evidence supports the separate normal USB configuration sequence. | Unknown | **Unverified** | [a56][a56] | 1.txt, 4.txt, To Add.txt |
