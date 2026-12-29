@@ -289,6 +289,34 @@ def enter_approved_code(device, code, original, package, before, fast=False):
             time.sleep(0.25)
 
 
+def wait_for_ready_dialpad(device, package, max_wait):
+    """Start as soon as the OEM dialpad is visibly ready and empty."""
+    deadline = time.monotonic() + max_wait
+    reason = "OEM dialer is not in the foreground."
+    while True:
+        try:
+            activity = device.foreground()
+            if activity.split("/", 1)[0] != package:
+                raise RuntimeError("OEM default dialer is not in the foreground.")
+            hierarchy = device.hierarchy()
+            mapping = keypad(hierarchy, package)
+            if dialed_digits(hierarchy, package) != "":
+                raise RuntimeError("The keypad is not empty; clear it manually.")
+            if device.foreground() != activity:
+                raise RuntimeError("Dialer activity changed during preparation.")
+            return activity, mapping
+        except RuntimeError as exc:
+            reason = str(exc)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise RuntimeError("Dialpad was not ready before timeout: " + reason)
+        time.sleep(min(0.25, remaining))
+
+
+def confirmed(value):
+    return value.strip().casefold() == "test"
+
+
 def execute(args):
     device = Device(args.serial)
     label, manufacturer = APPROVED[args.code]
@@ -303,21 +331,14 @@ def execute(args):
     if args.fast:
         print("Fast mode checks the first digit and the full prefix before the final key; middle taps reuse the initial keypad coordinates. Keep the screen untouched.")
     print("End any active call before starting. The test opens the dialer.")
-    print("After launch you have {} seconds to show the keypad and clear its digits.".format(args.prepare_seconds))
+    print("After launch, the test waits up to {} seconds for a visible, empty keypad and starts as soon as it is ready.".format(args.prepare_seconds))
     print("Then keep the phone unlocked and do not interact during automated taps.")
-    if input("Type TEST to open the dialer and start the controlled test: ").strip() != "TEST":
+    if not confirmed(input("Type test to open the dialer and start the controlled test: ")):
         print("Cancelled. No keypad taps sent.")
         return 0
     device.check_default_role(user, package)
     device.shell("am", "start", "--user", user, "-a", "android.intent.action.DIAL", "-p", package)
-    time.sleep(args.prepare_seconds)
-    before = device.foreground()
-    if before.split("/", 1)[0] != package:
-        raise RuntimeError("OEM default dialer is not in the foreground.")
-    hierarchy = device.hierarchy()
-    original = keypad(hierarchy, package)
-    if dialed_digits(hierarchy, package) != "":
-        raise RuntimeError("The keypad is not empty; refusing to tap.")
+    before, original = wait_for_ready_dialpad(device, package, args.prepare_seconds)
     print("Verified an empty dialpad and all twelve keypad positions. Entering one approved sequence...")
     enter_approved_code(device, args.code, original, package, before, args.fast)
 
@@ -350,7 +371,7 @@ def main():
     parser.add_argument("--execute", action="store_true", help="Enable one test, with interactive confirmation.")
     parser.add_argument("--fast", action="store_true", help="Skip middle-digit UI dumps; validate first digit and pre-final prefix.")
     parser.add_argument("--prepare-seconds", type=int, choices=range(2, 61), default=12,
-                        metavar="2-60", help="Seconds to open/clear the keypad after launch (default 12).")
+                        metavar="2-60", help="Maximum readiness polling window (default 12 seconds; starts when empty).")
     parser.add_argument("--report", type=Path, help="Optional new local JSON result file (no identifiers).")
     args = parser.parse_args()
     try:

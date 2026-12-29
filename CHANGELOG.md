@@ -2,6 +2,13 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — Start as soon as the dialpad is ready
+
+- Accept lowercase `test` (case-insensitive confirmation).
+- Replace the unconditional preparation sleep with bounded readiness polling. Begin immediately once the OEM dialpad, all keys and blank input are verified; if previous successful entry cleared itself, no extra clearing delay is imposed.
+- Nonempty or unrecognized fields still prevent taps. No automatic erasure or continuous code execution.
+- Four offline readiness/confirmation tests passed. Maintainer reports fast mode improved speed on S21 Ultra; this change still needs hardware retesting.
+
 ## 2026-12-29 — Fast dialpad mode and physical verification
 
 - Maintainer successfully triggered the approved IMEI information code on a Samsung Galaxy S21 Ultra (SM-G998U, Android 15) via individual ADB keypad taps using the stock Samsung Phone app as default. No IMEI values were collected.
