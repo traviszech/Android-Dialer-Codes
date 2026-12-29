@@ -146,6 +146,11 @@ def eligible_now(row, current_eligible, manufacturer):
             and (approval[1] is None or approval[1] == manufacturer.casefold()))
 
 
+def continue_confirmed(value):
+    """Enter or the legacy 'test' confirms an explicitly enabled test."""
+    return value.strip().casefold() in ("", "test")
+
+
 def observe(prompt):
     while True:
         answer = input(prompt).strip().casefold()
@@ -173,7 +178,7 @@ def execute(args, directory, session, freshly_planned, meta):
     print("Only these reviewed exact commands will be entered: " + ", ".join(r["code"] for r in pending))
     print("End active calls, return the target to home, and clear any leftover keypad digits.")
     print("Keep the phone unlocked. No Call button will be pressed.")
-    if not dialpad.confirmed(input("Type test to start, or anything else to cancel: ")):
+    if not continue_confirmed(input("Press Enter to start, or q to cancel: ")):
         return
     session["tested_device"] = actual
     save(directory, session)
@@ -207,7 +212,7 @@ def execute(args, directory, session, freshly_planned, meta):
             save(directory, session)
         print("Saved: " + row["result"])
         if answer != "y" and i < len(pending):
-            if not dialpad.confirmed(input("Clear any remaining digits, return home, then type test to continue: ")):
+            if not continue_confirmed(input("Clear remaining digits, return home, then press Enter to continue (q to stop): ")):
                 break
 
 
