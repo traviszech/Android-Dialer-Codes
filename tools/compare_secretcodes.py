@@ -11,6 +11,8 @@ from pathlib import Path
 ROW = re.compile(r"^\| \x60([^\x60]+)\x60 \|", re.MULTILINE)
 HOST = re.compile(r"[0-9]{1,14}\Z")
 PACKAGE = re.compile(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)*\Z")
+NUMERIC_SEQUENCE = re.compile(r"[*#]*[0-9]+(?:[*#]+[0-9]+)*[*#]*\Z")
+SECRET_SCHEME = "android_secret_code"
 
 
 def read_export(path):
@@ -29,56 +31,106 @@ def read_export(path):
         raise ValueError("Use a SecretCodes --csv or --json export.")
 
 
+def numeric_key(sequence):
+    """Match only literal numeric sequences; never expand templates or guess placeholders."""
+    if not NUMERIC_SEQUENCE.fullmatch(sequence):
+        return None
+    return sequence.replace("*", "").replace("#", "")
+
+
 def compare(catalog, records):
     known = set(ROW.findall(catalog))
     if not known:
         raise ValueError("No catalog rows found; check the --catalog path.")
-    candidates = defaultdict(set)
-    held = 0
+    by_digits = defaultdict(set)
+    for sequence in known:
+        key = numeric_key(sequence)
+        if key is not None:
+            by_digits[key].add(sequence)
+    candidates = defaultdict(lambda: defaultdict(set))
+    held = scoped = legacy = 0
     for row in records:
         if not isinstance(row, dict):
             held += 1
             continue
         host, pkg = row.get("secret_code"), row.get("package")
-        # Do not guess at alphanumeric hosts, format variants, long numeric
-        # values (which could be identifiers), or malformed package strings.
+        scheme = row.get("scheme")
+        # Do not guess at alphanumeric hosts, long values (potential identifiers),
+        # or malformed package names. Explicit non-secret schemes are excluded.
         if not isinstance(host, str) or not HOST.fullmatch(host):
             held += 1
             continue
         if not isinstance(pkg, str) or not PACKAGE.fullmatch(pkg):
             held += 1
             continue
-        candidates["*#*#" + host + "#*#*"].add(pkg)
-    return candidates, known, held
+        if scheme == SECRET_SCHEME:
+            evidence = "scheme-scoped"
+            scoped += 1
+        elif scheme is None or scheme == "":
+            evidence = "legacy/unscoped"
+            legacy += 1
+        else:
+            held += 1
+            continue
+        candidates["*#*#" + host + "#*#*"][pkg].add(evidence)
+
+    exact, variants, new = [], [], []
+    for candidate in sorted(candidates):
+        if candidate in known:
+            exact.append(candidate)
+        elif numeric_key(candidate) in by_digits:
+            variants.append(candidate)
+        else:
+            new.append(candidate)
+    return candidates, by_digits, exact, variants, new, held, scoped, legacy
 
 
-def render(candidates, known, held, total):
-    new = sorted(set(candidates) - known)
-    existing = sorted(set(candidates) & known)
+def render(candidates, by_digits, exact, variants, new, held, scoped, legacy, total):
     lines = [
         "# SecretCodes candidate comparison",
         "",
-        "Local review only. No codes were dialed or verified, and nothing was uploaded.",
-        "The exporter may include unrelated package authorities. Confirm the actual",
-        "android_secret_code scheme and remove any sensitive values before sharing.",
-        "Exact wrapped syntax is compared; other wrappers are not assumed equivalent.",
+        "Local review only. No codes were dialed or functionally verified, and nothing was uploaded.",
+        "Scheme-scoped means the exporter reported an android_secret_code scheme match;",
+        "legacy/unscoped exports may contain unrelated authorities. Neither proves functionality.",
+        "Numeric matches ignore star/hash punctuation, including internal separators;",
+        "they indicate possible syntax overlap, not identical behavior or interchangeable commands.",
+        "Leading zeros are significant. Templates and non-numeric catalog strings are not expanded.",
         "",
         "- Export records: {}".format(total),
         "- Unique numeric candidates: {}".format(len(candidates)),
-        "- Not in catalog (exact string): {}".format(len(new)),
-        "- Already in catalog: {}".format(len(existing)),
+        "- Exact catalog matches: {}".format(len(exact)),
+        "- Possible syntax variants / numeric overlaps: {}".format(len(variants)),
+        "- New numeric candidates (no literal catalog digit match): {}".format(len(new)),
+        "- Accepted scheme-scoped records: {}".format(scoped),
+        "- Accepted legacy/unscoped records: {}".format(legacy),
         "- Records held for manual review: {}".format(held),
         "",
     ]
-    for heading, keys in [("Potential new sequences", new), ("Existing sequences", existing)]:
+    for heading, keys, show_overlap in [
+        ("New numeric candidates", new, False),
+        ("Possible syntax variants / numeric overlaps", variants, True),
+        ("Exact existing sequences", exact, False),
+    ]:
         lines.extend(["## " + heading, ""])
         if not keys:
             lines.extend(["None.", ""])
             continue
-        lines.extend(["| Candidate (unverified) | Reported package(s) |", "| --- | --- |"])
+        if show_overlap:
+            lines.extend(["| Candidate (unverified) | Catalog numeric overlap(s) | Reported package(s) / evidence |",
+                          "| --- | --- | --- |"])
+        else:
+            lines.extend(["| Candidate (unverified) | Reported package(s) / evidence |", "| --- | --- |"])
         for key in keys:
-            packages = ", ".join(sorted(candidates[key]))
-            lines.append("| " + chr(96) + key + chr(96) + " | " + packages + " |")
+            packages = ", ".join(
+                "{} ({})".format(pkg, ", ".join(sorted(evidence)))
+                for pkg, evidence in sorted(candidates[key].items())
+            )
+            cols = [chr(96) + key + chr(96)]
+            if show_overlap:
+                matches = sorted(by_digits[numeric_key(key)])
+                cols.append(", ".join(chr(96) + item + chr(96) for item in matches))
+            cols.append(packages)
+            lines.append("| " + " | ".join(cols) + " |")
         lines.append("")
     lines.extend([
         "Held records are not printed. They remain in your original local export.",
@@ -98,8 +150,8 @@ def main():
     args = parser.parse_args()
     try:
         records = read_export(args.export)
-        candidates, known, held = compare(args.catalog.read_text(encoding="utf-8-sig"), records)
-        print(render(candidates, known, held, len(records)), end="")
+        result = compare(args.catalog.read_text(encoding="utf-8-sig"), records)
+        print(render(*result, len(records)), end="")
     except (OSError, ValueError, csv.Error) as exc:
         print("Comparison failed: {}".format(exc), file=sys.stderr)
         return 1

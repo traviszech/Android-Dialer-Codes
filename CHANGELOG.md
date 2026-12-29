@@ -2,6 +2,14 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — Termux field-test refinements
+
+- After maintainer testing over wireless ADB and Termux, advanced the companion submodule to [683a5d7](https://github.com/traviszech/SecretCodes/commit/683a5d755d9d5578b5aa3af4b81af70201a26061).
+- Bash now scopes literal authority fields to the secret-code scheme within intent-filter blocks, includes scheme evidence in structured output, accepts an explicit output directory and checks completed writes and failed package dumps.
+- The Python comparator separates exact matches, possible syntax variants/numeric overlaps, and new numeric candidates, preserving leading zeros and retaining backward compatibility with legacy exports. Windows batch extraction was not changed.
+- Simulated ADB tests exercised multiple filters, duplicate authorities, CSV/JSON/TXT, wireless selection, output failures and partial/disconnected scans; tested comparison and legacy input against the actual catalog. Physical retesting of the new revision is pending.
+- All 212 catalog entries remain unchanged.
+
 ## 2026-12-29 — SecretCodes companion integration
 
 - Linked Douglas Fresh Habian's SecretCodes utility through the maintainer's fork and pinned companion submodule, preserving original attribution and keeping software separate from the catalog license.

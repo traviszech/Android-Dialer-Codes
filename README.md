@@ -50,7 +50,7 @@ The scope has been expanded **beyond Samsung** to include Google, Xiaomi, LG, an
 
 Help expand the catalog with **[SecretCodes](tools/README.md)**, created by [Douglas Fresh Habian / Fresh Forensics, LLC](https://github.com/DouglasFreshHabian/SecretCodes). Our [companion fork](https://github.com/traviszech/SecretCodes) supports USB and wireless ADB, Bash and Windows batch scripts, and CSV/JSON exports. No root is required on supported devices.
 
-Extract candidate package authorities from your own or authorized devices, use the local comparison helper to identify possible additions, and submit reviewed findings for inclusion. Extraction alone does not prove a code works, and not every firmware/carrier code is discoverable this way.
+Extract candidate package authorities from your own or authorized devices, use the local comparison helper to separate exact matches, possible syntax variants and new numeric candidates, and submit reviewed findings for inclusion. Updated Bash exports carry scheme evidence and support explicit output directories. Extraction alone does not prove a code works, and not every firmware/carrier code is discoverable this way.
 
 **[Get started with the extractor and submission workflow](tools/README.md)** · [Report a finding](https://github.com/traviszech/Android-Dialer-Codes/issues/new?template=code-report.md)
 

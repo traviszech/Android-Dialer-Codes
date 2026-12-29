@@ -6,14 +6,14 @@
 
 **Original developer:** [Douglas Fresh Habian / Fresh Forensics, LLC](https://github.com/DouglasFreshHabian/SecretCodes).  
 **Companion fork:** [traviszech/SecretCodes](https://github.com/traviszech/SecretCodes), with wireless ADB support and a Windows batch edition.  
-**Pinned version:** [`f6bf334`](https://github.com/traviszech/SecretCodes/commit/f6bf3340eae3b224a38d87e0975373c1156dc3c4).
+**Pinned version:** [`683a5d7`](https://github.com/traviszech/SecretCodes/commit/683a5d755d9d5578b5aa3af4b81af70201a26061).
 
 Thank you, Douglas, for creating SecretCodes and making it available to the Android research community. It provides a useful way for device owners and authorized technicians to discover candidates for the master catalog.
 
 The extractor is referenced as a separate Git submodule, not copied into the CC BY 4.0 catalog. No separate software license was found in the fork or upstream repository. The original project's rights and attribution remain separate.
 
 > [!IMPORTANT]
-> SecretCodes explores package-manager dumps from preinstalled/system apps on an authorized connected Android device, without root. The current versions collect authority strings that may include unrelated entries, and they do not reliably prove the authority belongs to the `android_secret_code` scheme. They also cannot discover every OEM proprietary dialer handler or carrier MMI/USSD code. Treat all output as candidates for review, not as working codes or safe commands. The tool does not dial codes.
+> SecretCodes explores package-manager dumps from preinstalled/system apps on an authorized connected Android device, without root. The updated Bash extractor scopes authorities to the `android_secret_code` scheme within the same intent-filter block and labels CSV/JSON records with that scheme. Older Bash and current Windows exports still have the legacy filter and may include unrelated authorities. Scheme registration is evidence of a candidate, not functionality. They also cannot discover every OEM proprietary dialer handler or carrier MMI/USSD code. Treat all output as candidates for review, not as working codes or safe commands. The tool does not dial codes.
 
 ## 1. Get the extractor
 
@@ -44,6 +44,8 @@ Run these commands from the root of your **Android-Dialer-Codes** checkout.
 ```bash
 bash tools/SecretCodes/secretCodes.sh --csv
 bash tools/SecretCodes/secretCodes.sh -wireless --csv
+# Termux: after granting shared storage access
+bash tools/SecretCodes/secretCodes.sh -wireless --csv --output-dir ~/storage/downloads
 ```
 
 ### Windows Command Prompt (USB or wireless)
@@ -57,11 +59,11 @@ For Windows PowerShell, prefix the script path with a dot and backslash (`.\`). 
 
 For wireless debugging, complete the phone's ADB pairing first; the script can connect to a specified debugging endpoint using `-wireless HOST:PORT` after pairing. Use the pairing and connection instructions in the [SecretCodes README](https://github.com/traviszech/SecretCodes#-wireless-adb). Pairing and connection ports are different. Disconnect ADB and disable debugging when finished.
 
-The extractor creates a timestamped `Secret_Codes_*.csv` or `.json` in your current working directory. Keep raw exports local.
+Both extractors create timestamped `Secret_Codes_*.csv` or `.json` in your current working directory by default. Bash supports `--output-dir DIR`, verifies completed writes and reports the absolute path unless quiet mode is selected. Bash returns exit code 2 for a partial export; package dump failures are reported. Keep raw exports local.
 
 ## 3. Compare against the catalog (optional, Python 3)
 
-The original, offline [comparison helper](compare_secretcodes.py) accepts CSV or JSON output from both versions of the extractor. It groups numeric candidates by their reporting packages, compares the exact standard Android wrapper against the master list and produces a local Markdown report. It never connects to the phone, dials codes, changes the catalog or uploads data. It does not print the export's device metadata.
+The original, offline [comparison helper](compare_secretcodes.py) accepts CSV or JSON output from both versions of the extractor. It groups numeric candidates by their reporting packages and evidence, then separates exact catalog matches, possible syntax variants/numeric overlaps, and genuinely new numeric candidates. Numeric comparison preserves leading zeros, compares punctuation-stripped literal sequences (even when internal separators differ), and does not expand placeholder templates. A numeric overlap does not establish equivalence. It distinguishes Bash scheme-scoped records from legacy/unscoped exports and produces a local Markdown report. It never connects to the phone, dials codes, changes the catalog or uploads data. It does not print the export's device metadata.
 
 Replace the example filename with your actual timestamped export:
 
@@ -71,7 +73,7 @@ python3 tools/compare_secretcodes.py Secret_Codes_2026-12-29_12-00-00.csv > secr
 
 On Windows, use `py -3` instead of `python3` if applicable.
 
-The helper counts and holds non-numeric, unusually long (15+ digit), or malformed records without printing them; the input export remains unchanged for manual investigation. Leading zeros are retained. It does not assume a different wrapper, such as a Samsung keystring, is equivalent. Numeric candidates still may be unrelated authorities or sensitive values. Inspect locally and confirm the actual registered scheme before sharing any rows.
+The helper counts and holds non-numeric, unusually long (15+ digit), or malformed records without printing them; the input export remains unchanged for manual investigation. Leading zeros are retained. It does not assume a different wrapper, such as a Samsung keystring, is equivalent. Legacy/unscoped numeric candidates may be unrelated authorities; all candidates could contain sensitive values. Inspect locally and confirm the actual registered scheme before sharing any rows.
 
 ## 4. Contribute reviewed findings
 
