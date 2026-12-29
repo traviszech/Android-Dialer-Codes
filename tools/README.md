@@ -151,3 +151,30 @@ python tools/compare_secretcodes.py ~/storage/downloads/Secret_Codes_YYYY-MM-DD_
 - The comparison tool does not send dialer intents, tap keys, or otherwise execute CSV candidates. The separate controlled dialpad tool remains restricted to reviewed information-only codes. Never assume an unknown registered code is safe.
 
 Maintainer observation: on the Galaxy S21 Ultra SM-G998U running Android 15, the OEM Samsung Phone dialer successfully displayed software-version information using the `*#9999#` supervised information workflow on 2026-12-29. Google Phone did not trigger the same OEM behavior.
+
+## Resumable verification sessions
+
+The new `verify_secretcodes.py` coordinates the comparison and the fixed read-only ADB tester without modifying either original tool. It defaults to discovery planning, excludes exact known codes from the candidate queue, retains numeric overlaps, and marks unreviewed candidates as unverified. With the current allowlist all approved reference codes are already cataloged, so the default discovery queue has no automatically executable unknown codes.
+
+```bash
+python tools/verify_secretcodes.py ~/storage/downloads/Secret_Codes_YYYY-MM-DD_HH-MM-SS.csv \
+  --refresh-known --output-dir ~/storage/downloads
+```
+
+To exercise the reviewed ADB workflow on an authorized target with the stock OEM dialer selected, explicitly opt in to cataloged reference tests:
+
+```bash
+python tools/verify_secretcodes.py ~/storage/downloads/Secret_Codes_YYYY-MM-DD_HH-MM-SS.csv \
+  --refresh-known --output-dir ~/storage/downloads --retest-known --execute
+```
+
+Reference tests use the exact fixed approved spelling only; an extracted numeric host is a filter, not proof of wrapper equivalence. Only scheme-scoped records can qualify, manufacturer restrictions apply, and the target manufacturer, model and Android version must match the export. The verifier obtains the firmware build directly through ADB, never changes the default dialer, never presses Call, and does not collect result-screen data or device serial numbers. Type `test` to start. Fast mode retains the 250 ms delay and existing prefix/foreground checks; `--standard` checks every digit. Use `y`, `n`, `u`, or `q`; after `n/u`, clear the keypad and type `test` to continue. After `y` no extra manual clearing prompt is added, but an empty keypad is still verified before every entry. Add `--notes` for an optional generic observation after a working test.
+
+Each new session has a unique timestamped folder containing `session.json`, `findings.csv`, and `findings_working.csv`. Results are saved atomically after each test; an interrupted attempt remains marked in progress. To resume, supply the original export and the session directory printed by the program:
+
+```bash
+python tools/verify_secretcodes.py ~/storage/downloads/Secret_Codes_YYYY-MM-DD_HH-MM-SS.csv \
+  --resume ~/storage/downloads/SecretCodes_Verification_EXAMPLE --execute --refresh-known
+```
+
+The resume operation verifies the original export digest and rechecks current eligibility. A completed observation is not repeated; use the same target device/firmware. Clear any leftover digits before resuming an interrupted test. The working CSV contains only user-observed working results; unknown candidates remain in the full review CSV. Review the files locally before submitting anything to GitHub. The program never uploads them. Seven offline tests, including mocked ADB execution and resume, passed; real-device validation of this new orchestrator remains pending.
