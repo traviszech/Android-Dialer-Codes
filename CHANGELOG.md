@@ -2,6 +2,11 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — OEM-only dialpad testing
+
+- Samsung field test entered the approved sequence in Google Phone, which was selected as the default but was not the phone's original manufacturer dialer. Restrict testing to the mapped system OEM phone app (Samsung Phone on Samsung; system Google Phone on Motorola), check the actual active user's default Phone role and resolve/launch that exact package. No automatic role changes or fallback.
+- Six offline tests passed for stock Samsung selection, rejecting Google Phone as Samsung's default, mapped Motorola system/default selection, missing system app, wrong activity and unsupported manufacturers. Physical retest is pending.
+
 ## 2026-12-29 — Dialpad empty-field compatibility
 
 - A real Samsung S21 Ultra / Google Dialer test identified the keypad but rejected a visually empty field. Normalize invisible Unicode formatting and common exact empty-field placeholders, or explicit matching nonnumeric hint text, without accepting arbitrary nonnumeric text or dropping actual digits.

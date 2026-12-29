@@ -89,7 +89,7 @@ The helper counts and holds non-numeric, unusually long (15+ digit), or malforme
 
 The optional [test utility](test_dialpad.py) tests one explicitly approved read-only information command through ADB touchscreen keypad taps. It does not use a prefilled dialer URI or a call intent, does not press Call, and does not broadcast secret-code actions. It is intentionally not a batch execution tool.
 
-Initial exact commands are `*#06#` (IMEI display), `*#07#` (regulatory information) and `*#1234#` (Samsung-only firmware information). Availability and keypad accessibility vary by model, dialer and firmware. Do not broaden this fixed allowlist based on a CSV.
+Initial exact commands are `*#06#` (IMEI display), `*#07#` (regulatory information) and `*#1234#` (Samsung-only firmware information). Availability and keypad accessibility vary by model, dialer and firmware. The utility accepts only the mapped system dialer that holds the current Android user's default Phone role: Samsung Phone on Samsung, and system-installed Google Phone on Motorola. Other OEMs are not assumed supported. Set the OEM app as default manually (Settings > Apps > Default apps > Phone app) if necessary. The tool never changes roles or falls back to another dialer. Do not broaden this fixed allowlist based on a CSV.
 
 Install Python 3 and connect an authorized ADB device. To test the phone running Termux itself, first pair/connect to that phone using Wireless debugging (not a different Android target). Review the local target list with `adb devices`. If more than one device is connected, specify the intended endpoint with `--serial`; the tool prints the manufacturer/model before confirmation.
 

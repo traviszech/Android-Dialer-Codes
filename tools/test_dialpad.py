@@ -19,6 +19,8 @@ APPROVED = {
     "*#07#": ("Regulatory information", None),
     "*#1234#": ("Samsung firmware information", "samsung"),
 }
+OEM_DIALERS = {"samsung": "com.samsung.android.dialer",
+               "motorola": "com.google.android.dialer"}
 KEYS = "123456789*0#"
 NAMES = {"0": "zero", "1": "one", "2": "two", "3": "three",
          "4": "four", "5": "five", "6": "six", "7": "seven",
@@ -56,16 +58,32 @@ class Device:
     def shell(self, *args):
         return run(["adb", "-s", self.serial, "shell", *args])
 
-    def resolved_dialer(self):
-        result = self.shell("cmd", "package", "resolve-activity", "--brief",
-                            "-a", "android.intent.action.DIAL")
+    def oem_dialer(self, manufacturer):
+        package = OEM_DIALERS.get(manufacturer.casefold())
+        if package is None:
+            raise RuntimeError("Factory dialer mapping not verified for this manufacturer; refusing to guess.")
+        user = self.shell("am", "get-current-user").strip()
+        if not re.fullmatch(r"[0-9]+", user):
+            raise RuntimeError("Could not determine the active Android user.")
+        system_packages = self.shell("pm", "list", "packages", "-s", "--user", user)
+        if "package:" + package not in system_packages.splitlines():
+            raise RuntimeError("Expected OEM dialer is not an installed system package: " + package)
+        self.check_default_role(user, package)
+        result = self.shell("cmd", "package", "resolve-activity", "--brief", "--user", user,
+                            "-a", "android.intent.action.DIAL", "-p", package)
         matches = COMPONENT.findall(result)
-        if not matches:
-            raise RuntimeError("No default dialer is resolved.")
-        component = matches[-1]
-        if "ResolverActivity" in component or "ChooserActivity" in component:
-            raise RuntimeError("Choose a default phone app before testing.")
-        return component.split("/", 1)[0]
+        if not matches or matches[-1].split("/", 1)[0] != package:
+            raise RuntimeError("OEM Phone app does not resolve an ACTION_DIAL activity.")
+        return package, user
+
+    def check_default_role(self, user, package):
+        holders = self.shell("cmd", "role", "get-role-holders", "--user", user,
+                             "android.app.role.DIALER")
+        roles = [line.strip() for line in holders.splitlines() if line.strip()]
+        if roles != [package]:
+            raise RuntimeError("OEM dialer is not the default Phone app. Set " + package +
+                               " as default in Settings > Apps > Default apps > Phone app, "
+                               "then retry. No default role was changed.")
 
     def foreground(self):
         output = self.shell("dumpsys", "activity", "activities")
@@ -247,10 +265,10 @@ def eligible_codes(path):
 
 def execute(args):
     device = Device(args.serial)
-    package = device.resolved_dialer()
     label, manufacturer = APPROVED[args.code]
     actual_manufacturer = device.shell("getprop", "ro.product.manufacturer").strip()
     model = device.shell("getprop", "ro.product.model").strip()
+    package, user = device.oem_dialer(actual_manufacturer)
     if manufacturer and actual_manufacturer.casefold() != manufacturer:
         raise RuntimeError("This approved code is restricted to Samsung devices.")
     print("Target device: {} {}. Dialer: {}.".format(actual_manufacturer, model, package))
@@ -261,11 +279,12 @@ def execute(args):
     if input("Type TEST to open the dialer and start the controlled test: ").strip() != "TEST":
         print("Cancelled. No keypad taps sent.")
         return 0
-    device.shell("am", "start", "-a", "android.intent.action.DIAL")
+    device.check_default_role(user, package)
+    device.shell("am", "start", "--user", user, "-a", "android.intent.action.DIAL", "-p", package)
     time.sleep(args.prepare_seconds)
     before = device.foreground()
     if before.split("/", 1)[0] != package:
-        raise RuntimeError("Default dialer is not in the foreground.")
+        raise RuntimeError("OEM default dialer is not in the foreground.")
     hierarchy = device.hierarchy()
     original = keypad(hierarchy, package)
     if dialed_digits(hierarchy, package) != "":
