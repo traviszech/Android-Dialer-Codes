@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -173,6 +174,42 @@ def keypad(root, package):
     return result
 
 
+EMPTY_LABELS = {
+    "enter phone number", "enter a phone number", "enter number", "enter a number",
+    "phone number", "dial a number", "type a number", "number",
+    "enter digits", "no digits entered", "no numbers entered", "dialpad",
+    "dial pad", "dialpad input", "dial pad input",
+}
+
+
+def normalize_dialed_field(text, hint=""):
+    """Accept only actual empty content, recognized empty labels, or literal digits."""
+    def visible(value):
+        # UIAutomator can expose bidi marks/zero-width format characters as text.
+        # These are presentation-only; actual digits, stars and hashes are preserved.
+        return "".join(ch for ch in value if unicodedata.category(ch) != "Cf")
+    clean = visible(text).strip()
+    if not clean:
+        return ""
+    compact = "".join(clean.split())
+    if re.fullmatch(r"[0-9*#]+", compact):
+        return compact
+
+    phrase = " ".join(clean.casefold().split())
+    hint_phrase = " ".join(visible(hint).casefold().split())
+    # Never infer emptiness from arbitrary nonnumeric content. Only an explicit
+    # matching hint or a known empty accessibility label is accepted as empty.
+    if not any(ch.isdigit() or ch in "*#" for ch in clean):
+        if phrase in EMPTY_LABELS or (hint_phrase and phrase == hint_phrase):
+            return ""
+    raise RuntimeError(
+        "Unrecognized dialpad field content ({} visible character(s); "
+        "explicit hint={}); stopped without treating it as empty.".format(
+            len(clean), "present" if hint_phrase else "absent"
+        )
+    )
+
+
 def dialed_digits(root, package):
     """Read only the editable dialpad field before tapping; never log its contents."""
     ids = {"digits", "dialpad_digits", "dialpad_input", "digits_edit_text",
@@ -186,10 +223,10 @@ def dialed_digits(root, package):
             continue
         resource_id = node.get("resource-id", "").rsplit("/", 1)[-1].casefold()
         if resource_id in ids and "EditText" in node.get("class", ""):
-            matches.append(node.get("text", ""))
+            matches.append((node.get("text", ""), node.get("hint", "")))
     if len(matches) != 1:
         raise RuntimeError("Cannot identify a unique editable dialpad field; refusing to tap.")
-    return matches[0]
+    return normalize_dialed_field(*matches[0])
 
 
 def csv_hosts(path):

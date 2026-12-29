@@ -2,6 +2,11 @@
 
 This changelog records notable changes to the Android Dialer Codes reference. Dates describe documentation revisions, not device-testing dates. Earlier versions remain available through Git history.
 
+## 2026-12-29 — Dialpad empty-field compatibility
+
+- A real Samsung S21 Ultra / Google Dialer test identified the keypad but rejected a visually empty field. Normalize invisible Unicode formatting and common exact empty-field placeholders, or explicit matching nonnumeric hint text, without accepting arbitrary nonnumeric text or dropping actual digits.
+- Added five offline regression tests for blank fields, placeholders, literal prefixes, unknown content and XML handling. Physical retest is required to determine whether this resolves the device's actual field representation.
+
 ## 2026-12-29 — Controlled dialpad testing proof of concept
 
 - Added an opt-in Python tool for testing one fixed, allowlisted read-only information code through ADB keypad taps rather than a prefilled dialer intent.
